@@ -1,487 +1,1773 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>João Pedro - Campeão das Metas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Portal Natalino do Amigo Secreto da Família — Natal 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
 
-<style>
+      /* Page and snow-inspired surfaces (Sticker joyful pop + festive Christmas) */
+      --background: #f6faf7;
+      --surface-container-low: #ffffff;
+      --surface-container: #eff6f1;
+      --surface-container-high: #e1ede5;
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+      /* Hero nocturnal evergreen surfaces */
+      --hero-bg: #0e2a20;
+      --hero-bg-deep: #081b14;
+      --hero-surface: rgba(255, 255, 255, 0.1);
+      --hero-surface-hover: rgba(255, 255, 255, 0.18);
+      --hero-border: rgba(255, 255, 255, 0.18);
+      --hero-on-surface: #fdfaf3;
+      --hero-on-variant: #cce0d5;
 
-body{
-font-family:Arial,Helvetica,sans-serif;
-background:linear-gradient(135deg,#001938,#004aad,#0e8fff);
-min-height:100vh;
-overflow-x:hidden;
-color:white;
-text-align:center;
-}
+      /* Ink */
+      --on-surface: #172720;
+      --on-surface-variant: #465d52;
 
-header{
-padding:15px;
-}
+      /* Rules */
+      --outline: #7c9689;
+      --outline-variant: #d0dfd6;
 
-.nome{
-font-size:clamp(2.6rem,8vw,5rem);
-color:#FFD700;
-text-shadow:0 0 20px gold;
-animation:brilho 2s infinite;
-}
+      /* Festive Accents */
+      --primary: #c41e3a;
+      --on-primary: #ffffff;
+      --primary-container: #fde2e7;
+      --on-primary-container: #7c1024;
 
-.subtitulo{
-font-size:clamp(1.2rem,4vw,2rem);
-margin-top:10px;
-}
+      --secondary: #146b43;
+      --on-secondary: #ffffff;
+      --secondary-container: #dcf3e6;
+      --on-secondary-container: #0c472c;
 
-.instrumentos{
-font-size:clamp(2rem,8vw,4rem);
-margin:15px 0;
-}
+      --tertiary: #0284c7;
+      --tertiary-container: #e0f2fe;
+      --on-tertiary-container: #075985;
 
-.mensagem{
-background:rgba(255,255,255,.12);
-backdrop-filter:blur(8px);
-padding:20px;
-border-radius:25px;
-margin:12px;
-line-height:1.8;
-font-size:1.15rem;
-}
+      --gold: #a66d00;
+      --gold-bright: #ffd147;
+      --gold-container: #fef3c7;
+      --on-gold-container: #6b4500;
 
-.destaque{
-color:#FFD700;
-font-weight:bold;
-}
+      --berry: #8b2fc9;
+      --berry-container: #f3e8ff;
+      --on-berry-container: #581c87;
 
-.botao{
-display:block;
-width:90%;
-max-width:600px;
-margin:18px auto;
-padding:22px;
-font-size:clamp(1.2rem,5vw,2rem);
-font-weight:bold;
-border:none;
-border-radius:20px;
-cursor:pointer;
-color:white;
-animation:pulsar 1s infinite;
-}
+      /* Semantic */
+      --positive: #146b43;
+      --warning: #a66d00;
+      --error: #b91c1c;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
 
-.principal{
-background:linear-gradient(45deg,#ff6b00,#ff0000);
-}
+      /* Focus */
+      --focus: #c41e3a;
 
-.secundario{
-background:linear-gradient(45deg,#ff1493,#8a2be2);
-}
+      /* Data series */
+      --data-1: #c41e3a;
+      --data-2: #146b43;
+      --data-3: #0284c7;
+      --data-4: #a66d00;
+      --data-context: #b8c9bf;
 
-.info{
-font-size:1rem;
-margin-top:20px;
-background:rgba(255,255,255,.15);
-padding:12px;
-border-radius:15px;
-}
+      /* Holiday flashing bulb colors & glows */
+      --bulb-red: #ff445c;
+      --bulb-green: #34d399;
+      --bulb-gold: #ffd147;
+      --bulb-blue: #38bdf8;
+      --bulb-berry: #e879f9;
+      --wire-color: #214537;
+      --socket-color: #1a3329;
 
-footer{
-padding:30px;
-font-size:1.3rem;
-}
+      --bulb-glow-red: 0 0 12px rgba(255, 68, 92, 0.92), 0 0 26px rgba(255, 68, 92, 0.52);
+      --bulb-glow-green: 0 0 12px rgba(52, 211, 153, 0.92), 0 0 26px rgba(52, 211, 153, 0.52);
+      --bulb-glow-gold: 0 0 12px rgba(255, 209, 71, 0.95), 0 0 26px rgba(255, 209, 71, 0.58);
+      --bulb-glow-blue: 0 0 12px rgba(56, 189, 248, 0.92), 0 0 26px rgba(56, 189, 248, 0.52);
+      --bulb-glow-berry: 0 0 12px rgba(232, 121, 249, 0.92), 0 0 26px rgba(232, 121, 249, 0.52);
 
-.oculto{
-display:none;
-}
+      /* Hero ambient glows & snow */
+      --hero-ambient:
+        radial-gradient(circle at 12% 20%, rgba(196, 30, 58, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(255, 209, 71, 0.16), transparent 38%),
+        radial-gradient(circle at 52% 100%, rgba(52, 211, 153, 0.14), transparent 50%),
+        linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-deep) 100%);
+      --snow-flake-fill: #ffffff;
+      --snow-flake-tint: rgba(2, 132, 199, 0.18);
 
-.telaEspecial{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:linear-gradient(135deg,#000428,#004e92);
-z-index:999;
-overflow:auto;
-padding:25px;
-}
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
 
-.telaEspecial h1{
-font-size:clamp(2.2rem,8vw,5rem);
-color:#FFD700;
-}
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.65rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
 
-.telaEspecial p{
-font-size:clamp(1.1rem,4vw,1.6rem);
-line-height:1.8;
-max-width:900px;
-margin:auto;
-}
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
 
-.fechar{
-background:white;
-color:black;
-padding:12px 20px;
-border:none;
-border-radius:12px;
-font-size:1rem;
-margin-top:25px;
-cursor:pointer;
-}
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
 
-.cartao{
-margin-top:20px;
-padding:20px;
-background:rgba(255,255,255,.15);
-border-radius:20px;
-font-size:1.2rem;
-}
+      /* Tinted Sticker shadows */
+      --shadow-red: 0 6px 20px rgba(196, 30, 58, 0.15);
+      --shadow-red-deep: 0 12px 28px rgba(196, 30, 58, 0.26);
+      --shadow-green: 0 6px 20px rgba(20, 107, 67, 0.15);
+      --shadow-green-deep: 0 12px 28px rgba(20, 107, 67, 0.26);
+      --shadow-gold: 0 6px 20px rgba(166, 109, 0, 0.16);
+      --shadow-gold-deep: 0 12px 28px rgba(166, 109, 0, 0.26);
+      --shadow-berry: 0 6px 20px rgba(139, 47, 201, 0.14);
+      --shadow-berry-deep: 0 12px 28px rgba(139, 47, 201, 0.24);
+      --shadow-hero: 0 14px 36px rgba(8, 27, 20, 0.24);
 
-.nota{
-position:fixed;
-font-size:30px;
-animation:cairNote linear forwards;
-pointer-events:none;
-}
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+    }
 
-.confete{
-position:fixed;
-width:12px;
-height:12px;
-top:-20px;
-animation:cair linear forwards;
-}
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
 
-@keyframes brilho{
-0%{opacity:.7;}
-50%{opacity:1;}
-100%{opacity:.7;}
-}
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
 
-@keyframes pulsar{
-0%{transform:scale(1);}
-50%{transform:scale(1.08);}
-100%{transform:scale(1);}
-}
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
 
-@keyframes cair{
-to{
-transform:translateY(105vh) rotate(720deg);
-}
-}
+    /* Snow canvas overlay */
+    .snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    body.snow-off .snow-canvas {
+      opacity: 0;
+    }
 
-@keyframes cairNote{
-to{
-transform:translateY(105vh);
-}
-}
+    /* Page layout */
+    .page-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
 
-</style>
+    /* Festive Hero Panel */
+    .hero-panel {
+      position: relative;
+      background: var(--hero-ambient);
+      color: var(--hero-on-surface);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-hero);
+      padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+      overflow: hidden;
+    }
+
+    /* Decorative corner snowflake SVG motifs */
+    .hero-motif {
+      position: absolute;
+      pointer-events: none;
+      color: var(--hero-on-surface);
+      opacity: 0.1;
+    }
+    .hero-motif-left {
+      bottom: -1.5rem;
+      left: -1.25rem;
+      width: 11rem;
+      height: 11rem;
+      animation: motif-drift 1.8s var(--ease-in-out) infinite alternate;
+    }
+    .hero-motif-right {
+      top: 3.5rem;
+      right: 1.5rem;
+      width: 8.5rem;
+      height: 8.5rem;
+      opacity: 0.14;
+      color: var(--gold-bright);
+    }
+
+    /* Top Flashing Christmas Lights Garland */
+    .garland-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5rem;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .garland-wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2.25rem;
+      color: var(--wire-color);
+    }
+    .garland-bulbs {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 var(--space-md);
+      position: relative;
+      z-index: 2;
+    }
+    .bulb-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+    }
+    .bulb-unit:nth-child(even) {
+      margin-top: var(--space-xs);
+    }
+    .bulb-socket {
+      width: 0.625rem;
+      height: 0.5rem;
+      background: var(--socket-color);
+      border-radius: 0.15rem 0.15rem 0 0;
+    }
+    .bulb-glass {
+      width: 0.95rem;
+      height: 1.35rem;
+      border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+      transform-origin: top center;
+      will-change: transform, opacity, filter;
+    }
+    .bulb-red .bulb-glass {
+      background: var(--bulb-red);
+      box-shadow: var(--bulb-glow-red);
+      animation: bulb-twinkle 1.35s var(--ease-in-out) infinite alternate;
+    }
+    .bulb-green .bulb-glass {
+      background: var(--bulb-green);
+      box-shadow: var(--bulb-glow-green);
+      animation: bulb-twinkle 1.65s var(--ease-in-out) 0.35s infinite alternate;
+    }
+    .bulb-gold .bulb-glass {
+      background: var(--bulb-gold);
+      box-shadow: var(--bulb-glow-gold);
+      animation: bulb-twinkle 1.45s var(--ease-in-out) 0.7s infinite alternate;
+    }
+    .bulb-blue .bulb-glass {
+      background: var(--bulb-blue);
+      box-shadow: var(--bulb-glow-blue);
+      animation: bulb-twinkle 1.75s var(--ease-in-out) 0.2s infinite alternate;
+    }
+    .bulb-berry .bulb-glass {
+      background: var(--bulb-berry);
+      box-shadow: var(--bulb-glow-berry);
+      animation: bulb-twinkle 1.55s var(--ease-in-out) 0.95s infinite alternate;
+    }
+
+    body.lights-steady .bulb-glass,
+    body.lights-steady .card-bulb {
+      animation: none !important;
+      opacity: 0.92;
+      transform: scale(1);
+      filter: brightness(1);
+    }
+
+    @keyframes bulb-twinkle {
+      0% {
+        opacity: 0.38;
+        transform: scale(0.9);
+        filter: brightness(0.75);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(1.09);
+        filter: brightness(1.22);
+      }
+      100% {
+        opacity: 0.65;
+        transform: scale(0.97);
+        filter: brightness(0.95);
+      }
+    }
+
+    @keyframes motif-drift {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-6px) rotate(8deg); }
+    }
+
+    /* Hero Content Layout */
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+      margin-top: var(--space-md);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--hero-surface);
+      border: 1px solid var(--hero-border);
+      color: var(--gold-bright);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--hero-on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold-bright);
+    }
+
+    .hero-lede {
+      margin: 0;
+      max-width: 60ch;
+      color: var(--hero-on-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Hero Live Stats Panel */
+    .hero-stats {
+      background: var(--hero-surface);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stat-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--hero-on-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--hero-on-surface);
+    }
+    .stat-value-accent {
+      color: var(--gold-bright);
+    }
+
+    .progress-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--hero-on-variant);
+    }
+    .progress-track {
+      height: 0.75rem;
+      background: var(--hero-bg-deep);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--hero-border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-bright);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-green);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .search-field {
+      flex: 1 1 260px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-pill-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: var(--space-md);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) 2.75rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:hover {
+      border-color: var(--outline);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    /* Filter Chips & Action Buttons */
+    .filter-group, .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn, .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover, .chip:hover {
+      transform: var(--pop-scale);
+    }
+    .btn:active, .chip:active {
+      transform: scale(0.97);
+    }
+
+    .chip-filter {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .chip-filter[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-green);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-red);
+    }
+    .btn-primary:hover {
+      box-shadow: var(--shadow-red-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-green);
+    }
+    .btn-secondary:hover {
+      box-shadow: var(--shadow-green-deep);
+    }
+
+    .btn-tonal {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-tonal[aria-pressed="true"] {
+      background: var(--gold-container);
+      color: var(--on-gold-container);
+      border-color: var(--gold);
+    }
+
+    .btn-danger-quiet {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-quiet[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Feedback banner */
+    .feedback-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .feedback-bar.is-visible {
+      display: flex;
+    }
+    .feedback-bar.is-warning {
+      background: var(--gold-container);
+      color: var(--on-gold-container);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Wide Responsive Multi-Column Participant Grid */
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Participant Sticker Card */
+    .participant-card {
+      position: relative;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-red);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+      animation: card-enter var(--dur-long) var(--ease-out) both;
+    }
+    .participant-card:nth-child(4n+2) { box-shadow: var(--shadow-green); }
+    .participant-card:nth-child(4n+3) { box-shadow: var(--shadow-gold); }
+    .participant-card:nth-child(4n+4) { box-shadow: var(--shadow-berry); }
+
+    .participant-card:hover {
+      transform: var(--lift);
+    }
+    .participant-card.is-hidden {
+      display: none;
+    }
+
+    @keyframes card-enter {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Card Mini Twinkling Lights Strip */
+    .card-lights {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .card-bulb {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: var(--rounded-full);
+      will-change: transform, opacity;
+    }
+    .card-bulb-red {
+      background: var(--bulb-red);
+      box-shadow: var(--bulb-glow-red);
+      animation: bulb-twinkle 1.3s var(--ease-in-out) infinite alternate;
+    }
+    .card-bulb-green {
+      background: var(--bulb-green);
+      box-shadow: var(--bulb-glow-green);
+      animation: bulb-twinkle 1.6s var(--ease-in-out) 0.4s infinite alternate;
+    }
+    .card-bulb-gold {
+      background: var(--bulb-gold);
+      box-shadow: var(--bulb-glow-gold);
+      animation: bulb-twinkle 1.45s var(--ease-in-out) 0.8s infinite alternate;
+    }
+
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .avatar-badge {
+      width: 3rem;
+      height: 3rem;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      display: grid;
+      place-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+    }
+    .participant-card:nth-child(4n+2) .avatar-badge {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .participant-card:nth-child(4n+3) .avatar-badge {
+      background: var(--gold-container);
+      color: var(--on-gold-container);
+    }
+    .participant-card:nth-child(4n+4) .avatar-badge {
+      background: var(--berry-container);
+      color: var(--on-berry-container);
+    }
+
+    .participant-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-pill.is-filled {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    /* Textarea Input */
+    .tip-input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .tip-textarea {
+      width: 100%;
+      min-height: 6.75rem;
+      resize: vertical;
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      line-height: 1.5;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tip-textarea:hover {
+      border-color: var(--outline);
+    }
+    .tip-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .tip-textarea::placeholder {
+      color: var(--on-surface-variant);
+      opacity: 0.85;
+    }
+
+    /* Quick-add hint chips */
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-btn {
+      min-height: 34px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .tag-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Card Footer */
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .save-meta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .save-meta.is-saved {
+      color: var(--secondary);
+    }
+    .card-mini-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mini-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .mini-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+
+    /* Empty search state */
+    .empty-filter-state {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-gold);
+      padding: var(--space-xl);
+      text-align: center;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+    .empty-filter-state.is-visible {
+      display: grid;
+    }
+
+    /* Summary / Conference Board Section */
+    .summary-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-gold);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .summary-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      border: 2px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .summary-item:hover {
+      transform: var(--lift);
+      border-color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .summary-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .summary-item-name {
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .summary-item-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .summary-item-badge.has-text {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .summary-item-text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .summary-item-text.has-content {
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .portal-footer {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .participants-grid,
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel {
+        padding: var(--space-2xl) var(--space-md) var(--space-lg);
+      }
+      .participants-grid,
+      .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .controls-panel,
+      .summary-panel {
+        padding: var(--space-md);
+      }
+      .garland-bulbs .bulb-unit:nth-child(n+12) {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-
-<div style="font-size:90px;">🏆</div>
-
-<h1 class="nome">
-JOÃO PEDRO
-</h1>
-
-<div class="instrumentos">
-🥁 🎵 🥁 🎶 🥁
-</div>
-
-<h2 class="subtitulo">
-O BATERISTA DA SUPERAÇÃO
-</h2>
-
-<p style="margin-top:10px;">
-Foco • Coragem • Determinação • Vitória
-</p>
-
-</header>
-
-<button class="botao principal"
-onclick="abrirHomenagem()">
-🚀 JOÃO PEDRO, CLIQUE AQUI! 🚀
-</button>
-
-<button class="botao secundario"
-onclick="abrirAbraco()">
-❤️ RECEBER UM ABRAÇO DA VOVÓ ❤️
-</button>
-
-<div class="mensagem">
-
-<h2 style="margin-bottom:15px;color:gold;">
-🌟 PARABÉNS MEU CAMPEÃO 🌟
-</h2>
-
-<p>
-
-Meu querido
-<span class="destaque">João Pedro</span>,
-
-<br><br>
-
-Você enfrentou um grande desafio neste último trimestre e mostrou a todos a força que existe dentro de você.
-
-<br><br>
-
-Com dedicação, coragem, persistência e muita vontade de vencer, você decidiu mudar o jogo...
-
-<br><br>
-
-<span class="destaque">
-E MUDOU!
-</span>
-
-<br><br>
-
-Cada atividade realizada, cada estudo, cada tentativa e cada conquista foram passos importantes para alcançar as metas desejadas.
-
-<br><br>
-
-Tenho uma admiração enorme por você.
-
-<br><br>
-
-Você foi um menino "brabo", gigante diante dos desafios e merecedor de muitos aplausos.
-
-<br><br>
-
-Que orgulho sinto dessa vitória!
-
-<br><br>
-
-Você é um excelente baterista 🥁 e mostrou que também sabe tocar o instrumento mais importante de todos:
-
-<br><br>
-
-<span class="destaque">
-A determinação.
-</span>
-
-<br><br>
-
-🏆 Parabéns mil vezes! 🏆
-
-</p>
-
-<div class="info">
-📚 ETAPAS DE NOTAS CONCLUÍDAS COM MUITO ESFORÇO, DEDICAÇÃO E SUPERAÇÃO.
-</div>
-
-</div>
-
-<footer>
-
-🥁🏆🎵❤️
-
-<br><br>
-
-Com todo meu amor,
-
-<br>
-
-<strong>Sua Avó Nanci</strong>
-
-</footer>
-
-<div id="homenagem" class="telaEspecial oculto">
-
-<div style="font-size:120px;">🏆</div>
-
-<h1>
-CAMPEÃO DAS METAS!
-</h1>
-
-<br>
-
-<p>
-
-João Pedro,
-
-<br><br>
-
-Você mostrou que talento é maravilhoso,
-mas a determinação é aquilo que transforma sonhos em conquistas.
-
-<br><br>
-
-Sua dedicação neste trimestre encheu o coração da vovó de orgulho.
-
-<br><br>
-
-Continue acreditando na sua força.
-
-<br><br>
-
-Você é inteligente.
-
-Você é capaz.
-
-Você é vencedor.
-
-Você é gigante!
-
-<br><br>
-
-🥁🏆🎵
-
-</p>
-
-<button class="fechar"
-onclick="fecharHomenagem()">
-Fechar
-</button>
-
-</div>
-
-<div id="abraco" class="telaEspecial oculto">
-
-<div style="font-size:120px;">❤️</div>
-
-<h1>
-UM ABRAÇO DA VOVÓ
-</h1>
-
-<br>
-
-<div class="cartao">
-
-Meu querido João Pedro,
-
-<br><br>
-
-Sua vovó vê o quanto você cresceu.
-
-<br><br>
-
-Todos os esforços valeram a pena.
-
-<br><br>
-
-Nunca esqueça:
-
-<br><br>
-
-Você é amado.
-
-Você é admirado.
-
-Você é muito especial.
-
-<br><br>
-
-❤️❤️❤️
-
-<br><br>
-
-TE AMO INFINITAMENTE!
-
-<br><br>
-
-Sua Avó Nanci
-
-</div>
-
-<button class="fechar"
-onclick="fecharAbraco()">
-Fechar
-</button>
-
-</div>
-
-<script>
-
-function abrirHomenagem(){
-document.getElementById('homenagem').classList.remove('oculto');
-
-for(let i=0;i<150;i++){
-setTimeout(criarConfete,i*15);
-}
-}
-
-function fecharHomenagem(){
-document.getElementById('homenagem').classList.add('oculto');
-}
-
-function abrirAbraco(){
-document.getElementById('abraco').classList.remove('oculto');
-}
-
-function fecharAbraco(){
-document.getElementById('abraco').classList.add('oculto');
-}
-
-function criarConfete(){
-
-const c=document.createElement('div');
-
-c.className='confete';
-
-const cores=[
-'#FFD700',
-'#FF0000',
-'#00FFAA',
-'#00BFFF',
-'#FFFFFF',
-'#FF69B4'
-];
-
-c.style.background=
-cores[Math.floor(Math.random()*cores.length)];
-
-c.style.left=Math.random()*100+'vw';
-
-c.style.animationDuration=
-(Math.random()*3+2)+'s';
-
-document.body.appendChild(c);
-
-setTimeout(()=>{
-c.remove();
-},6000);
-
-}
-
-function criarNotas(){
-
-const nota=document.createElement('div');
-
-nota.className='nota';
-
-const notas=['🎵','🎶','🥁'];
-
-nota.innerHTML=
-notas[Math.floor(Math.random()*notas.length)];
-
-nota.style.left=
-Math.random()*100+'vw';
-
-nota.style.top='-50px';
-
-nota.style.animationDuration=
-(Math.random()*6+5)+'s';
-
-document.body.appendChild(nota);
-
-setTimeout(()=>{
-nota.remove();
-},10000);
-
-}
-
-setInterval(criarNotas,500);
-
-</script>
-
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-grid">
+    <!-- Hero Banner with Flashing Christmas Lights & Snow Motifs -->
+    <header class="hero-panel">
+      <!-- Flashing Holiday Lights Garland -->
+      <div class="garland-wrap" aria-hidden="true">
+        <svg class="garland-wire" viewBox="0 0 1200 40" preserveAspectRatio="none">
+          <path d="M0,4 Q100,28 200,4 T400,4 T600,4 T800,4 T1000,4 T1200,4" fill="none" stroke="currentColor" stroke-width="3" />
+        </svg>
+        <div class="garland-bulbs">
+          <div class="bulb-unit bulb-red"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-gold"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-green"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-blue"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-berry"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-red"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-gold"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-green"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-blue"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-berry"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-red"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-gold"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-green"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-blue"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-berry"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-red"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-gold"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+          <div class="bulb-unit bulb-green"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
+        </div>
+      </div>
+
+      <!-- Decorative Snowflake SVG Motifs -->
+      <svg class="hero-motif hero-motif-left" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <line x1="32" y1="4" x2="32" y2="60" />
+        <line x1="4" y1="32" x2="60" y2="32" />
+        <line x1="12" y1="12" x2="52" y2="52" />
+        <line x1="52" y1="12" x2="12" y2="52" />
+        <polyline points="26,10 32,16 38,10" />
+        <polyline points="26,54 32,48 38,54" />
+        <polyline points="10,26 16,32 10,38" />
+        <polyline points="54,26 48,32 54,38" />
+      </svg>
+      <svg class="hero-motif hero-motif-right" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <line x1="32" y1="6" x2="32" y2="58" />
+        <line x1="6" y1="32" x2="58" y2="32" />
+        <line x1="14" y1="14" x2="50" y2="50" />
+        <line x1="50" y1="14" x2="14" y2="50" />
+        <circle cx="32" cy="32" r="7" />
+      </svg>
+
+      <div class="hero-grid">
+        <div>
+          <span class="hero-kicker">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.6 6.2L21 9l-4.8 4.4 1.3 6.6L12 16.7 6.5 20l1.3-6.6L3 9l6.4-.8L12 2z" />
+            </svg>
+            Natal em Família • Edição 2026
+          </span>
+          <h1 class="hero-title">Portal Natalino do <em>Amigo Secreto</em> da Família</h1>
+          <p class="hero-lede">
+            Espaço festivo para cada participante registrar suas dicas de presente — tamanhos, gostos, livros, cores favoritas e sugestões especiais — para ajudar quem tirou você no sorteio.
+          </p>
+        </div>
+
+        <aside class="hero-stats" aria-label="Resumo do andamento das dicas">
+          <div class="stats-row">
+            <div>
+              <span class="stat-label">Participantes</span>
+              <span class="stat-value" id="stat-total">9 familiares</span>
+            </div>
+            <div>
+              <span class="stat-label">Com dicas</span>
+              <span class="stat-value stat-value-accent" id="stat-filled">0 de 9</span>
+            </div>
+          </div>
+          <div class="progress-block">
+            <div class="progress-header">
+              <span>Progresso da lista</span>
+              <span id="stat-percent">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progress-bar-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- Controls, Filters & Festive Toggles -->
+    <section class="controls-panel" aria-label="Controles e filtros dos participantes">
+      <div class="controls-row">
+        <div class="search-field">
+          <label class="field-label" for="search-input">Buscar participante ou palavra-chave</label>
+          <div class="input-pill-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="search-input" class="pill-input" placeholder="Digite um nome (ex.: Vovô Netinho) ou presente..." oninput="applyFilters()">
+          </div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filtrar por preenchimento">
+          <button type="button" class="chip chip-filter" id="filter-all" aria-pressed="true" onclick="setFilterMode('all')">Todos (9)</button>
+          <button type="button" class="chip chip-filter" id="filter-filled" aria-pressed="false" onclick="setFilterMode('filled')">Com dicas (0)</button>
+          <button type="button" class="chip chip-filter" id="filter-empty" aria-pressed="false" onclick="setFilterMode('empty')">Sem dicas (9)</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="actions-group" role="group" aria-label="Efeitos visuais natalinos">
+          <button type="button" class="btn btn-tonal" id="toggle-lights-btn" aria-pressed="true" onclick="toggleLights()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2h6c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"></path>
+            </svg>
+            <span id="toggle-lights-label">Pisca-pisca: Ligado</span>
+          </button>
+          <button type="button" class="btn btn-tonal" id="toggle-snow-btn" aria-pressed="true" onclick="toggleSnow()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="4.9" y1="4.9" x2="19.1" y2="19.1"></line>
+              <line x1="19.1" y1="4.9" x2="4.9" y2="19.1"></line>
+            </svg>
+            <span id="toggle-snow-label">Neve: Ligada</span>
+          </button>
+        </div>
+
+        <div class="actions-group" role="group" aria-label="Exportar ou limpar dicas">
+          <button type="button" class="btn btn-secondary" onclick="copyAllTips()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copiar lista completa
+          </button>
+          <button type="button" class="btn btn-primary" onclick="downloadTipsFile()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Baixar resumo (.txt)
+          </button>
+          <button type="button" class="btn btn-danger-quiet" id="reset-all-btn" data-armed="false" onclick="handleResetAll(this)">
+            Limpar tudo
+          </button>
+        </div>
+      </div>
+
+      <div id="action-feedback" class="feedback-bar" role="status" aria-live="polite">
+        <span id="feedback-message"></span>
+        <button type="button" class="mini-btn" onclick="hideFeedback()">Fechar</button>
+      </div>
+    </section>
+
+    <!-- Main 9-Participant Cards Grid -->
+    <section aria-labelledby="participants-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="participants-heading">Participantes e Dicas de Presente</h2>
+        <p class="section-subtitle">Escreva diretamente no campo de cada familiar — tudo fica salvo automaticamente.</p>
+      </div>
+
+      <div id="participants-grid" class="participants-grid"></div>
+
+      <div id="empty-filter-state" class="empty-filter-state">
+        <p class="section-title">Nenhum participante encontrado neste filtro</p>
+        <p class="section-subtitle">Limpe a busca ou volte para todos os 9 participantes da família.</p>
+        <button type="button" class="btn btn-primary" onclick="clearSearchAndFilters()">Mostrar todos os 9 participantes</button>
+      </div>
+    </section>
+
+    <!-- Conference Overview Board -->
+    <section class="summary-panel" aria-labelledby="summary-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="summary-heading">Mural de Conferência Rápida</h2>
+          <p class="section-subtitle">Visão geral dos pedidos de todos os 9 participantes. Clique em um nome para editar suas dicas.</p>
+        </div>
+      </div>
+      <div id="summary-grid" class="summary-grid"></div>
+    </section>
+
+    <footer class="portal-footer">
+      Portal Natalino do Amigo Secreto da Família • Natal 2026 — Participantes: Nancy, Edilene, Melissa, Camila, Lúcio, Márcio, Ian, João Pedro e Vovô Netinho.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PARTICIPANTS = [
+      { id: `nancy`, name: `Nancy`, motif: `star` },
+      { id: `edilene`, name: `Edilene`, motif: `tree` },
+      { id: `melissa`, name: `Melissa`, motif: `gift` },
+      { id: `camila`, name: `Camila`, motif: `bell` },
+      { id: `lucio`, name: `Lúcio`, motif: `snowflake` },
+      { id: `marcio`, name: `Márcio`, motif: `holly` },
+      { id: `ian`, name: `Ian`, motif: `candy` },
+      { id: `joao-pedro`, name: `João Pedro`, motif: `stocking` },
+      { id: `vovo-netinho`, name: `Vovô Netinho`, motif: `snowman` }
+    ];
+
+    const QUICK_SUGGESTIONS = [
+      `Roupas / Calçados`,
+      `Livros`,
+      `Perfume / Beleza`,
+      `Chocolates / Café`,
+      `Casa / Decoração`
+    ];
+
+    let appState = {
+      tips: {},
+      lightsFlashing: true,
+      snowEnabled: true
+    };
+    let currentFilter = `all`;
+    let saveTimer = null;
+    let resetArmTimer = null;
+
+    function getMotifSvg(motif) {
+      switch (motif) {
+        case `star`:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.7 6.3 6.8.6-5.1 4.5 1.5 6.6L12 16.5 6.1 20l1.5-6.6L2.5 8.9l6.8-.6L12 2z"/></svg>`;
+        case `tree`:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2"/><line x1="12" y1="18" x2="12" y2="22"/></svg>`;
+        case `gift`:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`;
+        case `bell`:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+        case `snowflake`:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/></svg>`;
+        case `holly`:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="2.5"/><circle cx="15" cy="15" r="2.5"/><circle cx="13" cy="10" r="2.5"/><path d="M4 11c2-4 5-6 8-6"/><path d="M20 11c-2-4-5-6-8-6"/></svg>`;
+        case `candy`:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 21V8a4 4 0 0 0-8 0v1"/></svg>`;
+        case `stocking`:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z"/><path d="M8 7v6l-3 3a3 3 0 0 0 4.2 4.2L16 14V7"/></svg>`;
+        default:
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><circle cx="12" cy="16.5" r="5"/><line x1="7" y1="11.5" x2="17" y2="11.5"/></svg>`;
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderParticipantCards() {
+      const grid = document.getElementById(`participants-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = PARTICIPANTS.map((person, index) => {
+        const value = appState.tips[person.id] || ``;
+        const hasTips = value.trim().length > 0;
+        const statusText = hasTips ? `Com dicas` : `Aguardando`;
+        const quickTagHtml = QUICK_SUGGESTIONS.map((tag) => {
+          return `<button type="button" class="tag-btn" onclick="appendQuickHint('${person.id}', '${tag}')">+ ${tag}</button>`;
+        }).join(``);
+
+        return `
+          <article class="participant-card" id="card-${person.id}" data-participant-id="${person.id}" style="animation-delay: ${index * 45}ms">
+            <div class="card-lights" aria-hidden="true">
+              <span class="card-bulb card-bulb-red"></span>
+              <span class="card-bulb card-bulb-green"></span>
+              <span class="card-bulb card-bulb-gold"></span>
+            </div>
+
+            <div class="card-top-bar">
+              <div class="card-identity">
+                <span class="avatar-badge">${getMotifSvg(person.motif)}</span>
+                <h3 class="participant-name">${escapeHtml(person.name)}</h3>
+              </div>
+              <span class="status-pill ${hasTips ? `is-filled` : ``}" id="status-${person.id}">${statusText}</span>
+            </div>
+
+            <div class="tip-input-group">
+              <label class="field-label" for="tip-${person.id}">Dicas de presente para ${escapeHtml(person.name)}</label>
+              <textarea
+                id="tip-${person.id}"
+                class="tip-textarea"
+                rows="4"
+                placeholder="Ex.: tamanho de roupa ou calçado, livro favorito, perfume, cor preferida ou o que evitar…"
+                oninput="handleTipInput('${person.id}', this.value)"
+              >${escapeHtml(value)}</textarea>
+            </div>
+
+            <div class="quick-tags" aria-label="Atalhos de categorias para ${escapeHtml(person.name)}">
+              ${quickTagHtml}
+            </div>
+
+            <div class="card-footer">
+              <span class="save-meta ${hasTips ? `is-saved` : ``}" id="meta-${person.id}">${hasTips ? `${value.trim().length} caracteres • Salvo` : `Nenhuma dica digitada`}</span>
+              <div class="card-mini-actions">
+                <button type="button" class="mini-btn" onclick="copySingleTip('${person.id}')">Copiar</button>
+                <button type="button" class="mini-btn" onclick="clearSingleTip('${person.id}')">Limpar</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function updateCardUI(id) {
+      const value = appState.tips[id] || ``;
+      const trimmed = value.trim();
+      const hasTips = trimmed.length > 0;
+
+      const statusEl = document.getElementById(`status-${id}`);
+      if (statusEl) {
+        statusEl.textContent = hasTips ? `Com dicas` : `Aguardando`;
+        statusEl.classList.toggle(`is-filled`, hasTips);
+      }
+
+      const metaEl = document.getElementById(`meta-${id}`);
+      if (metaEl) {
+        metaEl.textContent = hasTips ? `${trimmed.length} caracteres • Salvo` : `Nenhuma dica digitada`;
+        metaEl.classList.toggle(`is-saved`, hasTips);
+      }
+    }
+
+    function renderSummaryBoard() {
+      const summaryGrid = document.getElementById(`summary-grid`);
+      if (!summaryGrid) return;
+
+      summaryGrid.innerHTML = PARTICIPANTS.map((person) => {
+        const raw = (appState.tips[person.id] || ``).trim();
+        const hasContent = raw.length > 0;
+        const display = hasContent ? escapeHtml(raw) : `Ainda sem dicas registradas. Clique para escrever.`;
+
+        return `
+          <button type="button" class="summary-item" onclick="focusParticipant('${person.id}')">
+            <div class="summary-item-header">
+              <span class="summary-item-name">${escapeHtml(person.name)}</span>
+              <span class="summary-item-badge ${hasContent ? `has-text` : ``}">${hasContent ? `Preenchido` : `Pendente`}</span>
+            </div>
+            <p class="summary-item-text ${hasContent ? `has-content` : ``}">${display}</p>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function updateProgressAndCounts() {
+      const total = PARTICIPANTS.length;
+      const filledCount = PARTICIPANTS.filter((p) => (appState.tips[p.id] || ``).trim().length > 0).length;
+      const emptyCount = total - filledCount;
+      const percent = Math.round((filledCount / total) * 100);
+
+      const statFilled = document.getElementById(`stat-filled`);
+      if (statFilled) statFilled.textContent = `${filledCount} de ${total}`;
+
+      const statPercent = document.getElementById(`stat-percent`);
+      if (statPercent) statPercent.textContent = `${percent}%`;
+
+      const progressTrack = document.getElementById(`progress-bar-track`);
+      if (progressTrack) progressTrack.setAttribute(`aria-valuenow`, String(filledCount));
+
+      const progressFill = document.getElementById(`progress-fill`);
+      if (progressFill) progressFill.style.width = `${percent}%`;
+
+      const fAll = document.getElementById(`filter-all`);
+      if (fAll) fAll.textContent = `Todos (${total})`;
+
+      const fFilled = document.getElementById(`filter-filled`);
+      if (fFilled) fFilled.textContent = `Com dicas (${filledCount})`;
+
+      const fEmpty = document.getElementById(`filter-empty`);
+      if (fEmpty) fEmpty.textContent = `Sem dicas (${emptyCount})`;
+    }
+
+    function handleTipInput(id, value) {
+      appState.tips[id] = value;
+      updateCardUI(id);
+      updateProgressAndCounts();
+      renderSummaryBoard();
+      scheduleSaveState();
+    }
+
+    function appendQuickHint(id, hint) {
+      const textarea = document.getElementById(`tip-${id}`);
+      if (!textarea) return;
+      const current = textarea.value.trim();
+      const prefix = `${hint}: `;
+      if (current.toLowerCase().includes(hint.toLowerCase())) {
+        textarea.focus();
+        return;
+      }
+      const next = current.length > 0 ? `${current}\n${prefix}` : prefix;
+      textarea.value = next;
+      handleTipInput(id, next);
+      textarea.focus();
+      textarea.setSelectionRange(next.length, next.length);
+    }
+
+    function clearSingleTip(id) {
+      const textarea = document.getElementById(`tip-${id}`);
+      if (!textarea) return;
+      textarea.value = ``;
+      handleTipInput(id, ``);
+      applyFilters();
+      const person = PARTICIPANTS.find((p) => p.id === id);
+      showFeedback(`Dicas de ${person ? person.name : `participante`} limpas.`);
+    }
+
+    function copySingleTip(id) {
+      const person = PARTICIPANTS.find((p) => p.id === id);
+      if (!person) return;
+      const tip = (appState.tips[id] || ``).trim();
+      const text = tip
+        ? `Dicas de presente — ${person.name}:\n${tip}`
+        : `${person.name} ainda não cadastrou dicas de presente.`;
+
+      copyToClipboard(text, `Dica de ${person.name} copiada para a área de transferência!`);
+    }
+
+    function buildFormattedListText() {
+      const lines = [
+        `AMIGO SECRETO DA FAMÍLIA — NATAL 2026`,
+        `Dicas de Presente por Participante`,
+        `========================================`,
+        ``
+      ];
+      PARTICIPANTS.forEach((p, idx) => {
+        const tip = (appState.tips[p.id] || ``).trim();
+        lines.push(`${idx + 1}. ${p.name}:`);
+        lines.push(tip ? `   ${tip.replace(/\n/g, `\n   `)}` : `   (Sem dicas registradas ainda)`);
+        lines.push(``);
+      });
+      return lines.join(`\n`);
+    }
+
+    function copyAllTips() {
+      const text = buildFormattedListText();
+      copyToClipboard(text, `Lista completa dos 9 participantes copiada! Cole no WhatsApp ou no GitHub.`);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(() => {
+          showFeedback(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const temp = document.createElement(`textarea`);
+      temp.value = text;
+      temp.setAttribute(`readonly`, ``);
+      temp.style.position = `fixed`;
+      temp.style.opacity = `0`;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand(`copy`);
+        showFeedback(successMsg);
+      } catch (err) {
+        showFeedback(`Não foi possível copiar automaticamente. Use o botão "Baixar resumo (.txt)".`, true);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function downloadTipsFile() {
+      const content = buildFormattedListText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `amigo-secreto-familia-2026.txt`
+        });
+        showFeedback(`Resumo "amigo-secreto-familia-2026.txt" preparado para download!`);
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `amigo-secreto-familia-2026.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showFeedback(`Resumo "amigo-secreto-familia-2026.txt" baixado!`);
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar limpeza?`;
+        clearTimeout(resetArmTimer);
+        resetArmTimer = setTimeout(() => {
+          btn.dataset.armed = `false`;
+          btn.textContent = `Limpar tudo`;
+        }, 4000);
+        return;
+      }
+
+      clearTimeout(resetArmTimer);
+      btn.dataset.armed = `false`;
+      btn.textContent = `Limpar tudo`;
+
+      PARTICIPANTS.forEach((p) => {
+        appState.tips[p.id] = ``;
+        const textarea = document.getElementById(`tip-${p.id}`);
+        if (textarea) textarea.value = ``;
+        updateCardUI(p.id);
+      });
+      updateProgressAndCounts();
+      renderSummaryBoard();
+      applyFilters();
+      persistStateNow();
+      showFeedback(`Todas as dicas foram apagadas.`);
+    }
+
+    function setFilterMode(mode) {
+      currentFilter = mode;
+      const buttons = {
+        all: document.getElementById(`filter-all`),
+        filled: document.getElementById(`filter-filled`),
+        empty: document.getElementById(`filter-empty`)
+      };
+      Object.keys(buttons).forEach((key) => {
+        if (buttons[key]) {
+          buttons[key].setAttribute(`aria-pressed`, key === mode ? `true` : `false`);
+        }
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      let visibleCount = 0;
+
+      PARTICIPANTS.forEach((person) => {
+        const card = document.getElementById(`card-${person.id}`);
+        if (!card) return;
+        const tip = (appState.tips[person.id] || ``).trim();
+        const hasTip = tip.length > 0;
+
+        let matchesMode = true;
+        if (currentFilter === `filled`) matchesMode = hasTip;
+        if (currentFilter === `empty`) matchesMode = !hasTip;
+
+        let matchesQuery = true;
+        if (query.length > 0) {
+          matchesQuery = person.name.toLowerCase().includes(query) || tip.toLowerCase().includes(query);
+        }
+
+        const show = matchesMode && matchesQuery;
+        card.classList.toggle(`is-hidden`, !show);
+        if (show) visibleCount += 1;
+      });
+
+      const emptyState = document.getElementById(`empty-filter-state`);
+      if (emptyState) {
+        emptyState.classList.toggle(`is-visible`, visibleCount === 0);
+      }
+    }
+
+    function clearSearchAndFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = ``;
+      setFilterMode(`all`);
+    }
+
+    function focusParticipant(id) {
+      clearSearchAndFilters();
+      const card = document.getElementById(`card-${id}`);
+      const textarea = document.getElementById(`tip-${id}`);
+      if (card) {
+        card.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+      if (textarea) {
+        setTimeout(() => textarea.focus(), 250);
+      }
+    }
+
+    function applyAmbianceState() {
+      document.body.classList.toggle(`lights-steady`, !appState.lightsFlashing);
+      document.body.classList.toggle(`snow-off`, !appState.snowEnabled);
+
+      const lightsBtn = document.getElementById(`toggle-lights-btn`);
+      const lightsLabel = document.getElementById(`toggle-lights-label`);
+      if (lightsBtn) {
+        lightsBtn.setAttribute(`aria-pressed`, appState.lightsFlashing ? `true` : `false`);
+      }
+      if (lightsLabel) {
+        lightsLabel.textContent = appState.lightsFlashing ? `Pisca-pisca: Ligado` : `Pisca-pisca: Fixo`;
+      }
+
+      const snowBtn = document.getElementById(`toggle-snow-btn`);
+      const snowLabel = document.getElementById(`toggle-snow-label`);
+      if (snowBtn) {
+        snowBtn.setAttribute(`aria-pressed`, appState.snowEnabled ? `true` : `false`);
+      }
+      if (snowLabel) {
+        snowLabel.textContent = appState.snowEnabled ? `Neve: Ligada` : `Neve: Desligada`;
+      }
+    }
+
+    function toggleLights() {
+      appState.lightsFlashing = !appState.lightsFlashing;
+      applyAmbianceState();
+      persistStateNow();
+    }
+
+    function toggleSnow() {
+      appState.snowEnabled = !appState.snowEnabled;
+      applyAmbianceState();
+      persistStateNow();
+    }
+
+    function showFeedback(message, isWarning) {
+      const bar = document.getElementById(`action-feedback`);
+      const text = document.getElementById(`feedback-message`);
+      if (!bar || !text) return;
+      text.textContent = message;
+      bar.classList.toggle(`is-warning`, Boolean(isWarning));
+      bar.classList.add(`is-visible`);
+    }
+
+    function hideFeedback() {
+      const bar = document.getElementById(`action-feedback`);
+      if (bar) bar.classList.remove(`is-visible`);
+    }
+
+    function scheduleSaveState() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        persistStateNow();
+      }, 280);
+    }
+
+    async function persistStateNow() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            tips: appState.tips,
+            lightsFlashing: appState.lightsFlashing,
+            snowEnabled: appState.snowEnabled
+          });
+        } catch (err) {
+          // Ignore transient host persistence errors
+        }
+      }
+    }
+
+    function initSnowCanvas() {
+      const canvas = document.getElementById(`snow-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const motionQuery = window.matchMedia(`(prefers-reduced-motion: reduce)`);
+      if (motionQuery.matches) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const flakeColor = styles.getPropertyValue(`--snow-flake-fill`).trim() || `white`;
+      const tintColor = styles.getPropertyValue(`--snow-flake-tint`).trim() || `rgba(2, 132, 199, 0.18)`;
+
+      let width = 0;
+      let height = 0;
+      let animId = null;
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener(`resize`, resizeCanvas);
+
+      const flakes = Array.from({ length: 58 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.8 + Math.random() * 3.2,
+        speedY: 0.45 + Math.random() * 0.95,
+        drift: (Math.random() - 0.5) * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        opacity: 0.45 + Math.random() * 0.45
+      }));
+
+      function renderSnow() {
+        ctx.clearRect(0, 0, width, height);
+        if (appState.snowEnabled) {
+          for (let i = 0; i < flakes.length; i += 1) {
+            const f = flakes[i];
+            f.phase += 0.015;
+            f.y += f.speedY;
+            f.x += f.drift + Math.sin(f.phase) * 0.3;
+
+            if (f.y > height + 8) {
+              f.y = -8;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 8) f.x = -8;
+            if (f.x < -8) f.x = width + 8;
+
+            ctx.save();
+            ctx.globalAlpha = f.opacity;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = f.y < 290 ? flakeColor : tintColor;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        animId = requestAnimationFrame(renderSnow);
+      }
+
+      if (animId) cancelAnimationFrame(animId);
+      renderSnow();
+    }
+
+    async function initPortal() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.tips && typeof saved.tips === `object`) {
+              appState.tips = saved.tips;
+            }
+            if (typeof saved.lightsFlashing === `boolean`) {
+              appState.lightsFlashing = saved.lightsFlashing;
+            }
+            if (typeof saved.snowEnabled === `boolean`) {
+              appState.snowEnabled = saved.snowEnabled;
+            }
+          }
+        } catch (err) {
+          // Proceed with empty initial state
+        }
+      }
+
+      renderParticipantCards();
+      updateProgressAndCounts();
+      renderSummaryBoard();
+      applyAmbianceState();
+      applyFilters();
+      initSnowCanvas();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initPortal);
+  </script>
 </body>
 </html>
