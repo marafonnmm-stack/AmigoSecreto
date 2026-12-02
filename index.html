@@ -1219,8 +1219,7 @@
     // Integração em tempo real com Google Apps Script / Planilha do Google.
     // Quando publicado com o Web App da planilha, informe a URL na constante abaixo
     // ou via parâmetro ?api= na URL. Sem endpoint configurado, funciona com persistência local.
-    const APPS_SCRIPT_ENDPOINT = window.APPS_SCRIPT_ENDPOINT || new URLSearchParams(window.location.search).get('api') || '';
-
+   const APPS_SCRIPT_ENDPOINT = window.APPS_SCRIPT_ENDPOINT || new URLSearchParams(window.location.search).get('api') || 'https://script.google.com/macros/s/AKfycbxSV62Q5R6SD5d0HNdSt1EE9bfwQgjUSF6he6d1BET0F2KIjt3R7wyvd35mr4HBQMhP/exec';
     const PARTICIPANTES_INICIAIS = [
       { id: 'p1', nome: `Nanci`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
       { id: 'p2', nome: `Melissa`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
