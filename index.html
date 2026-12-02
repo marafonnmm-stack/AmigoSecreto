@@ -4,123 +4,90 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="sticker">
-  <title>Portal Natalino do Amigo Secreto da Família — Natal 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+  <meta name="design-style" content="canopy">
+  <title>Portal Natalino do Amigo Secreto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and snow-inspired surfaces (Sticker joyful pop + festive Christmas) */
-      --background: #f6faf7;
-      --surface-container-low: #ffffff;
-      --surface-container: #eff6f1;
-      --surface-container-high: #e1ede5;
-
-      /* Hero nocturnal evergreen surfaces */
-      --hero-bg: #0e2a20;
-      --hero-bg-deep: #081b14;
-      --hero-surface: rgba(255, 255, 255, 0.1);
-      --hero-surface-hover: rgba(255, 255, 255, 0.18);
-      --hero-border: rgba(255, 255, 255, 0.18);
-      --hero-on-surface: #fdfaf3;
-      --hero-on-variant: #cce0d5;
+      /* Canopy base palette */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-input: #fffdf9;
 
       /* Ink */
-      --on-surface: #172720;
-      --on-surface-variant: #465d52;
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
 
-      /* Rules */
-      --outline: #7c9689;
-      --outline-variant: #d0dfd6;
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
 
-      /* Festive Accents */
-      --primary: #c41e3a;
+      /* Canopy accents */
+      --primary: #366948;
+      --primary-hover: #2b543a;
       --on-primary: #ffffff;
-      --primary-container: #fde2e7;
-      --on-primary-container: #7c1024;
-
-      --secondary: #146b43;
-      --on-secondary: #ffffff;
-      --secondary-container: #dcf3e6;
-      --on-secondary-container: #0c472c;
-
-      --tertiary: #0284c7;
-      --tertiary-container: #e0f2fe;
-      --on-tertiary-container: #075985;
-
-      --gold: #a66d00;
-      --gold-bright: #ffd147;
-      --gold-container: #fef3c7;
-      --on-gold-container: #6b4500;
-
-      --berry: #8b2fc9;
-      --berry-container: #f3e8ff;
-      --on-berry-container: #581c87;
-
-      /* Semantic */
-      --positive: #146b43;
-      --warning: #a66d00;
-      --error: #b91c1c;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
       --on-error: #ffffff;
-      --error-container: #fee2e2;
-      --on-error-container: #7f1d1d;
 
-      /* Focus */
-      --focus: #c41e3a;
+      /* Festive Christmas accents harmonized with Canopy */
+      --festive-red: #9e2a2b;
+      --festive-red-hover: #822021;
+      --festive-red-container: #f7e1df;
+      --on-festive-red-container: #6b1718;
+      --festive-gold: #b88328;
+      --festive-gold-soft: #f5e6c4;
+      --snow-flake: rgba(255, 255, 255, 0.88);
+      --snow-flake-shadow: rgba(54, 105, 72, 0.14);
 
-      /* Data series */
-      --data-1: #c41e3a;
-      --data-2: #146b43;
-      --data-3: #0284c7;
-      --data-4: #a66d00;
-      --data-context: #b8c9bf;
-
-      /* Holiday flashing bulb colors & glows */
-      --bulb-red: #ff445c;
-      --bulb-green: #34d399;
-      --bulb-gold: #ffd147;
-      --bulb-blue: #38bdf8;
-      --bulb-berry: #e879f9;
-      --wire-color: #214537;
-      --socket-color: #1a3329;
-
-      --bulb-glow-red: 0 0 12px rgba(255, 68, 92, 0.92), 0 0 26px rgba(255, 68, 92, 0.52);
-      --bulb-glow-green: 0 0 12px rgba(52, 211, 153, 0.92), 0 0 26px rgba(52, 211, 153, 0.52);
-      --bulb-glow-gold: 0 0 12px rgba(255, 209, 71, 0.95), 0 0 26px rgba(255, 209, 71, 0.58);
-      --bulb-glow-blue: 0 0 12px rgba(56, 189, 248, 0.92), 0 0 26px rgba(56, 189, 248, 0.52);
-      --bulb-glow-berry: 0 0 12px rgba(232, 121, 249, 0.92), 0 0 26px rgba(232, 121, 249, 0.52);
-
-      /* Hero ambient glows & snow */
-      --hero-ambient:
-        radial-gradient(circle at 12% 20%, rgba(196, 30, 58, 0.24), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(255, 209, 71, 0.16), transparent 38%),
-        radial-gradient(circle at 52% 100%, rgba(52, 211, 153, 0.14), transparent 50%),
-        linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-deep) 100%);
-      --snow-flake-fill: #ffffff;
-      --snow-flake-tint: rgba(2, 132, 199, 0.18);
+      /* Data & semantic tokens */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+      --positive: #2b633f;
+      --positive-container: #d8efe0;
+      --warning: #8f5822;
+      --focus: #366948;
 
       /* Fonts */
-      --font-headline: 'DM Sans', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
-      --font-label: 'DM Sans', sans-serif;
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
 
-      /* Type scale (Focused Tool) */
-      --display-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.65rem);
+      /* Focused Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
       --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
       /* Shape */
-      --rounded: 1.25rem;
-      --rounded-md: 1rem;
-      --rounded-lg: 2rem;
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
       --rounded-full: 9999px;
 
-      /* Spacing scale (4pt base) */
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --border-soft: 1px solid rgb(203 197 184 / 0.72);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+      --glow-gold: 0 0 10px rgb(184 131 40 / 0.55);
+      --glow-red: 0 0 10px rgb(158 42 43 / 0.45);
+      --glow-green: 0 0 10px rgb(54 105 72 / 0.45);
+
+      /* Spacing scale */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -129,30 +96,18 @@
       --space-2xl: 4rem;
       --space-3xl: 6rem;
 
-      /* Tinted Sticker shadows */
-      --shadow-red: 0 6px 20px rgba(196, 30, 58, 0.15);
-      --shadow-red-deep: 0 12px 28px rgba(196, 30, 58, 0.26);
-      --shadow-green: 0 6px 20px rgba(20, 107, 67, 0.15);
-      --shadow-green-deep: 0 12px 28px rgba(20, 107, 67, 0.26);
-      --shadow-gold: 0 6px 20px rgba(166, 109, 0, 0.16);
-      --shadow-gold-deep: 0 12px 28px rgba(166, 109, 0, 0.26);
-      --shadow-berry: 0 6px 20px rgba(139, 47, 201, 0.14);
-      --shadow-berry-deep: 0 12px 28px rgba(139, 47, 201, 0.24);
-      --shadow-hero: 0 14px 36px rgba(8, 27, 20, 0.24);
-
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
-      --pop-scale: scale(1.03);
-      --lift: translateY(-4px);
     }
 
-    /* Base reset */
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     html, body {
       overflow-x: clip;
       margin: 0;
@@ -161,842 +116,916 @@
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.55;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
     }
-    header { position: static !important; }
+
+    header {
+      position: static !important;
+    }
 
     button, input, select, textarea {
       font-family: inherit;
       font-size: inherit;
+      color: inherit;
     }
 
-    :focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    /* Snow canvas overlay */
-    .snow-canvas {
+    /* Snowfall canvas behind content */
+    #snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 40;
+      z-index: 0;
       opacity: 1;
-      transition: opacity var(--dur-short) var(--ease-out);
+      transition: opacity var(--dur-long) var(--ease-out);
     }
-    body.snow-off .snow-canvas {
+
+    #snow-canvas.is-hidden {
       opacity: 0;
     }
 
-    /* Page layout */
+    /* Festive garland lights strip at very top */
+    .garland-bar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: var(--space-xs) var(--space-md) 0;
+      overflow: hidden;
+    }
+
+    .garland-track {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: 2px solid var(--primary);
+      padding-top: 0;
+    }
+
+    .light-bulb {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: sway-light 3.6s var(--ease-in-out) infinite;
+    }
+
+    .light-bulb:nth-child(odd) {
+      animation-delay: 0.4s;
+    }
+
+    .light-bulb:nth-child(3n) {
+      animation-delay: 1.1s;
+    }
+
+    .light-cap {
+      width: 6px;
+      height: 5px;
+      background-color: var(--on-surface);
+      border-radius: 1px;
+    }
+
+    .light-glow {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 55% 55%;
+      animation: twinkle-bulb 2.4s var(--ease-in-out) infinite;
+    }
+
+    .light-glow.is-red {
+      background-color: var(--festive-red);
+      box-shadow: var(--glow-red);
+      animation-delay: 0s;
+    }
+
+    .light-glow.is-gold {
+      background-color: var(--festive-gold);
+      box-shadow: var(--glow-gold);
+      animation-delay: 0.8s;
+    }
+
+    .light-glow.is-green {
+      background-color: var(--primary);
+      box-shadow: var(--glow-green);
+      animation-delay: 1.6s;
+    }
+
+    @keyframes twinkle-bulb {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.52; transform: scale(0.92); }
+    }
+
+    @keyframes sway-light {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    /* Main page container */
     .page-grid {
       position: relative;
-      z-index: 10;
+      z-index: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-lg);
       padding: var(--space-lg);
-      max-width: 1360px;
+      max-width: 1200px;
       margin: 0 auto;
       overflow: hidden;
     }
-    .page-grid * { min-width: 0; }
 
-    /* Festive Hero Panel */
-    .hero-panel {
-      position: relative;
-      background: var(--hero-ambient);
-      color: var(--hero-on-surface);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--shadow-hero);
-      padding: var(--space-2xl) var(--space-xl) var(--space-xl);
-      overflow: hidden;
+    .page-grid * {
+      min-width: 0;
     }
 
-    /* Decorative corner snowflake SVG motifs */
-    .hero-motif {
-      position: absolute;
-      pointer-events: none;
-      color: var(--hero-on-surface);
-      opacity: 0.1;
-    }
-    .hero-motif-left {
-      bottom: -1.5rem;
-      left: -1.25rem;
-      width: 11rem;
-      height: 11rem;
-      animation: motif-drift 1.8s var(--ease-in-out) infinite alternate;
-    }
-    .hero-motif-right {
-      top: 3.5rem;
-      right: 1.5rem;
-      width: 8.5rem;
-      height: 8.5rem;
-      opacity: 0.14;
-      color: var(--gold-bright);
-    }
-
-    /* Top Flashing Christmas Lights Garland */
-    .garland-wrap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3.5rem;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .garland-wire {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2.25rem;
-      color: var(--wire-color);
-    }
-    .garland-bulbs {
+    /* Header block */
+    .portal-header {
       display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      padding: 0 var(--space-md);
-      position: relative;
-      z-index: 2;
-    }
-    .bulb-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-origin: top center;
-    }
-    .bulb-unit:nth-child(even) {
-      margin-top: var(--space-xs);
-    }
-    .bulb-socket {
-      width: 0.625rem;
-      height: 0.5rem;
-      background: var(--socket-color);
-      border-radius: 0.15rem 0.15rem 0 0;
-    }
-    .bulb-glass {
-      width: 0.95rem;
-      height: 1.35rem;
-      border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
-      transform-origin: top center;
-      will-change: transform, opacity, filter;
-    }
-    .bulb-red .bulb-glass {
-      background: var(--bulb-red);
-      box-shadow: var(--bulb-glow-red);
-      animation: bulb-twinkle 1.35s var(--ease-in-out) infinite alternate;
-    }
-    .bulb-green .bulb-glass {
-      background: var(--bulb-green);
-      box-shadow: var(--bulb-glow-green);
-      animation: bulb-twinkle 1.65s var(--ease-in-out) 0.35s infinite alternate;
-    }
-    .bulb-gold .bulb-glass {
-      background: var(--bulb-gold);
-      box-shadow: var(--bulb-glow-gold);
-      animation: bulb-twinkle 1.45s var(--ease-in-out) 0.7s infinite alternate;
-    }
-    .bulb-blue .bulb-glass {
-      background: var(--bulb-blue);
-      box-shadow: var(--bulb-glow-blue);
-      animation: bulb-twinkle 1.75s var(--ease-in-out) 0.2s infinite alternate;
-    }
-    .bulb-berry .bulb-glass {
-      background: var(--bulb-berry);
-      box-shadow: var(--bulb-glow-berry);
-      animation: bulb-twinkle 1.55s var(--ease-in-out) 0.95s infinite alternate;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
     }
 
-    body.lights-steady .bulb-glass,
-    body.lights-steady .card-bulb {
-      animation: none !important;
-      opacity: 0.92;
-      transform: scale(1);
-      filter: brightness(1);
+    .title-group {
+      max-width: 65ch;
     }
 
-    @keyframes bulb-twinkle {
-      0% {
-        opacity: 0.38;
-        transform: scale(0.9);
-        filter: brightness(0.75);
-      }
-      55% {
-        opacity: 1;
-        transform: scale(1.09);
-        filter: brightness(1.22);
-      }
-      100% {
-        opacity: 0.65;
-        transform: scale(0.97);
-        filter: brightness(0.95);
-      }
-    }
-
-    @keyframes motif-drift {
-      0% { transform: translateY(0) rotate(0deg); }
-      100% { transform: translateY(-6px) rotate(8deg); }
-    }
-
-    /* Hero Content Layout */
-    .hero-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      gap: var(--space-xl);
-      align-items: end;
-      margin-top: var(--space-md);
-    }
-
-    .hero-kicker {
+    .kicker {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-sm);
-      background: var(--hero-surface);
-      border: 1px solid var(--hero-border);
-      color: var(--gold-bright);
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: var(--space-md);
-    }
-
-    .hero-title {
-      font-family: var(--font-headline);
-      font-weight: 900;
-      font-size: var(--display-size);
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-      margin: 0 0 var(--space-sm) 0;
-      color: var(--hero-on-surface);
-    }
-    .hero-title em {
-      font-style: normal;
-      color: var(--gold-bright);
-    }
-
-    .hero-lede {
-      margin: 0;
-      max-width: 60ch;
-      color: var(--hero-on-variant);
-      font-size: var(--subhead-size);
-      line-height: 1.5;
-    }
-
-    /* Hero Live Stats Panel */
-    .hero-stats {
-      background: var(--hero-surface);
-      border: 1px solid var(--hero-border);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
-      display: grid;
-      gap: var(--space-md);
-    }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-    .stat-label {
-      display: block;
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--hero-on-variant);
-      margin-bottom: var(--space-xs);
-    }
-    .stat-value {
-      font-family: var(--font-headline);
-      font-weight: 900;
-      font-size: 1.75rem;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      color: var(--hero-on-surface);
-    }
-    .stat-value-accent {
-      color: var(--gold-bright);
-    }
-
-    .progress-block {
-      display: grid;
       gap: var(--space-xs);
-    }
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--hero-on-variant);
-    }
-    .progress-track {
-      height: 0.75rem;
-      background: var(--hero-bg-deep);
-      border-radius: var(--rounded-full);
-      overflow: hidden;
-      border: 1px solid var(--hero-border);
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--gold-bright);
-      border-radius: var(--rounded-full);
-      transition: width var(--dur-long) var(--ease-bounce);
-    }
-
-    /* Controls Bar */
-    .controls-panel {
-      background: var(--surface-container-low);
-      border-radius: var(--rounded);
-      box-shadow: var(--shadow-green);
-      padding: var(--space-lg);
-      display: grid;
-      gap: var(--space-md);
-    }
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: end;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-    .search-field {
-      flex: 1 1 260px;
-      display: grid;
-      gap: var(--space-xs);
-    }
-    .field-label {
-      display: block;
-      font-family: var(--font-label);
+      font-family: var(--font-body);
       font-size: var(--label-size);
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--on-surface-variant);
-    }
-    .input-pill-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .input-icon {
-      position: absolute;
-      left: var(--space-md);
-      color: var(--on-surface-variant);
-      pointer-events: none;
-    }
-    .pill-input {
-      width: 100%;
-      min-height: 44px;
-      background: var(--surface-container);
-      border: 2px solid var(--outline-variant);
-      border-radius: var(--rounded-full);
-      padding: var(--space-sm) var(--space-lg) var(--space-sm) 2.75rem;
-      color: var(--on-surface);
-      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-    }
-    .pill-input:hover {
-      border-color: var(--outline);
-    }
-    .pill-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: var(--surface-container-low);
+      color: var(--festive-red);
+      margin: 0 0 var(--space-xs) 0;
     }
 
-    /* Filter Chips & Action Buttons */
-    .filter-group, .actions-group {
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    .header-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
       gap: var(--space-sm);
     }
 
-    .btn, .chip {
+    /* Sync status pill */
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .sync-badge.is-loading .sync-dot {
+      background-color: var(--festive-gold);
+      animation: twinkle-bulb 1s var(--ease-in-out) infinite;
+    }
+
+    .sync-badge.is-error .sync-dot {
+      background-color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-xs);
+      gap: var(--space-sm);
       min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded-full);
-      border: 2px solid transparent;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
       font-weight: 700;
-      font-size: 0.875rem;
       cursor: pointer;
-      white-space: nowrap;
-      transition: transform var(--dur-short) var(--ease-bounce),
-                  box-shadow var(--dur-short) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out);
-    }
-    .btn:hover, .chip:hover {
-      transform: var(--pop-scale);
-    }
-    .btn:active, .chip:active {
-      transform: scale(0.97);
+      text-decoration: none;
+      transition:
+        background-color var(--dur-short) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out);
     }
 
-    .chip-filter {
-      background: var(--surface-container);
-      color: var(--on-surface);
-      border-color: var(--outline-variant);
+    .btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
     }
-    .chip-filter[aria-pressed="true"] {
-      background: var(--secondary);
-      color: var(--on-secondary);
-      border-color: var(--secondary);
-      box-shadow: var(--shadow-green);
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background-color: var(--primary);
       color: var(--on-primary);
-      box-shadow: var(--shadow-red);
+      box-shadow: var(--shadow-soft);
     }
-    .btn-primary:hover {
-      box-shadow: var(--shadow-red-deep);
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .btn-festive {
+      background-color: var(--festive-red);
+      color: var(--on-error);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-festive:hover:not(:disabled) {
+      background-color: var(--festive-red-hover);
+      box-shadow: var(--shadow-soft-hover);
     }
 
     .btn-secondary {
-      background: var(--secondary);
-      color: var(--on-secondary);
-      box-shadow: var(--shadow-green);
-    }
-    .btn-secondary:hover {
-      box-shadow: var(--shadow-green-deep);
-    }
-
-    .btn-tonal {
-      background: var(--surface-container);
+      background-color: var(--surface-container);
       color: var(--on-surface);
-      border-color: var(--outline-variant);
-    }
-    .btn-tonal[aria-pressed="true"] {
-      background: var(--gold-container);
-      color: var(--on-gold-container);
-      border-color: var(--gold);
     }
 
-    .btn-danger-quiet {
-      background: var(--surface-container-low);
-      color: var(--error);
-      border-color: var(--outline-variant);
-    }
-    .btn-danger-quiet[data-armed="true"] {
-      background: var(--error);
-      color: var(--on-error);
-      border-color: var(--error);
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
     }
 
-    /* Feedback banner */
-    .feedback-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded-full);
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-      font-weight: 600;
+    .btn-ghost {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      padding: var(--space-xs) var(--space-md);
       font-size: 0.875rem;
     }
-    .feedback-bar.is-visible {
-      display: flex;
-    }
-    .feedback-bar.is-warning {
-      background: var(--gold-container);
-      color: var(--on-gold-container);
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
     }
 
-    /* Section Headings */
-    .section-head {
+    /* Canopy Almanac / 9-Participant Progress Strip */
+    .family-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-    .section-title {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: var(--headline-size);
-      letter-spacing: -0.02em;
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .section-subtitle {
-      margin: 0;
-      color: var(--on-surface-variant);
-      font-size: var(--body-size);
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
     }
 
-    /* Wide Responsive Multi-Column Participant Grid */
-    .participants-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-lg);
+    .strip-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
     }
 
-    /* Participant Sticker Card */
-    .participant-card {
-      position: relative;
-      background: var(--surface-container-low);
+    .strip-icon {
+      width: 40px;
+      height: 40px;
       border-radius: var(--rounded);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      box-shadow: var(--shadow-red);
-      transition: transform var(--dur-short) var(--ease-bounce),
-                  box-shadow var(--dur-short) var(--ease-out);
-      animation: card-enter var(--dur-long) var(--ease-out) both;
-    }
-    .participant-card:nth-child(4n+2) { box-shadow: var(--shadow-green); }
-    .participant-card:nth-child(4n+3) { box-shadow: var(--shadow-gold); }
-    .participant-card:nth-child(4n+4) { box-shadow: var(--shadow-berry); }
-
-    .participant-card:hover {
-      transform: var(--lift);
-    }
-    .participant-card.is-hidden {
-      display: none;
-    }
-
-    @keyframes card-enter {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* Card Mini Twinkling Lights Strip */
-    .card-lights {
-      display: flex;
+      background-color: var(--festive-red-container);
+      color: var(--festive-red);
+      display: inline-flex;
       align-items: center;
-      gap: var(--space-sm);
-    }
-    .card-bulb {
-      width: 0.625rem;
-      height: 0.625rem;
-      border-radius: var(--rounded-full);
-      will-change: transform, opacity;
-    }
-    .card-bulb-red {
-      background: var(--bulb-red);
-      box-shadow: var(--bulb-glow-red);
-      animation: bulb-twinkle 1.3s var(--ease-in-out) infinite alternate;
-    }
-    .card-bulb-green {
-      background: var(--bulb-green);
-      box-shadow: var(--bulb-glow-green);
-      animation: bulb-twinkle 1.6s var(--ease-in-out) 0.4s infinite alternate;
-    }
-    .card-bulb-gold {
-      background: var(--bulb-gold);
-      box-shadow: var(--bulb-glow-gold);
-      animation: bulb-twinkle 1.45s var(--ease-in-out) 0.8s infinite alternate;
-    }
-
-    .card-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .card-identity {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-    }
-    .avatar-badge {
-      width: 3rem;
-      height: 3rem;
+      justify-content: center;
       flex-shrink: 0;
-      border-radius: var(--rounded-full);
-      display: grid;
-      place-items: center;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 800;
-    }
-    .participant-card:nth-child(4n+2) .avatar-badge {
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-    }
-    .participant-card:nth-child(4n+3) .avatar-badge {
-      background: var(--gold-container);
-      color: var(--on-gold-container);
-    }
-    .participant-card:nth-child(4n+4) .avatar-badge {
-      background: var(--berry-container);
-      color: var(--on-berry-container);
     }
 
-    .participant-name {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
+    .strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tertiary);
       margin: 0;
-      color: var(--on-surface);
     }
 
-    .status-pill {
+    .strip-count {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .strip-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .strip-cell {
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
+      min-height: 44px;
       padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-full);
-      font-size: var(--label-size);
-      font-weight: 700;
-      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container-high);
       color: var(--on-surface-variant);
-    }
-    .status-pill.is-filled {
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out);
     }
 
-    /* Textarea Input */
-    .tip-input-group {
+    .strip-cell:hover {
+      transform: translateY(-1px);
+    }
+
+    .strip-cell.is-done {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .strip-cell.is-selected {
+      box-shadow: 0 0 0 2px var(--festive-red);
+    }
+
+    .strip-cell-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--rounded-full);
+      background-color: currentColor;
+      opacity: 0.65;
+    }
+
+    .strip-cell.is-done .strip-cell-dot {
+      opacity: 1;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    /* Left Panel: Form for participant */
+    .editor-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    /* Canopy signature pale-leaf highlight header inside the tool panel */
+    .editor-hero {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-lg);
+      position: relative;
+    }
+
+    .editor-hero h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-primary-container);
+    }
+
+    .editor-hero p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-primary-container);
+      opacity: 0.9;
+    }
+
+    .editor-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .field-group {
       display: grid;
       gap: var(--space-xs);
     }
-    .tip-textarea {
-      width: 100%;
-      min-height: 6.75rem;
-      resize: vertical;
-      background: var(--surface-container);
-      border: 2px solid var(--outline-variant);
-      border-radius: var(--rounded-md);
-      padding: var(--space-md);
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
       color: var(--on-surface);
-      line-height: 1.5;
-      transition: border-color var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out);
-    }
-    .tip-textarea:hover {
-      border-color: var(--outline);
-    }
-    .tip-textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: var(--surface-container-low);
-    }
-    .tip-textarea::placeholder {
-      color: var(--on-surface-variant);
-      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
     }
 
-    /* Quick-add hint chips */
-    .quick-tags {
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.9rem;
+      background-color: var(--surface-input);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition:
+        border-color var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out),
+        background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: 2.5rem;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%),
+                        linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .textarea-control {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .input-control:hover,
+    .select-control:hover,
+    .textarea-control:hover {
+      border-color: var(--outline);
+    }
+
+    .two-col-fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    /* Inspiration quick chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      transform: translateY(-1px);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .form-actions .btn-primary,
+    .form-actions .btn-festive {
+      flex: 1 1 200px;
+    }
+
+    /* Inline status / feedback banner */
+    .form-feedback {
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.45;
+      animation: fade-slide-in var(--dur-short) var(--ease-out);
+    }
+
+    .form-feedback.is-visible {
+      display: flex;
+    }
+
+    .form-feedback.is-success {
+      background-color: var(--positive-container);
+      color: var(--on-primary-container);
+    }
+
+    .form-feedback.is-error {
+      background-color: var(--festive-red-container);
+      color: var(--on-festive-red-container);
+    }
+
+    /* Right Panel: Family Tips Board */
+    .board-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .board-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .board-header h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .board-controls {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Tips Grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .tip-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      position: relative;
+      box-shadow: var(--shadow-soft);
+      transition:
+        transform var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out);
+      animation: fade-slide-in var(--dur-long) var(--ease-out) backwards;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .tip-card.is-mine {
+      box-shadow: 0 0 0 2px var(--festive-red), var(--shadow-soft);
+    }
+
+    .tip-card.is-pending {
+      background-color: var(--surface-container);
+      box-shadow: none;
+    }
+
+    .tip-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .person-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .avatar-ornament {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .tip-card.is-mine .avatar-ornament {
+      background-color: var(--festive-red);
+    }
+
+    .tip-card.is-pending .avatar-ornament {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .person-name {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    .person-time {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 2px 0 0 0;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-tag.is-ready {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-tag.is-mine-tag {
+      background-color: var(--festive-red-container);
+      color: var(--on-festive-red-container);
+    }
+
+    .status-tag.is-waiting {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .tip-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tip-empty-text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-style: italic;
+      font-size: 0.9375rem;
+    }
+
+    .tip-meta-tags {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-xs);
     }
-    .tag-btn {
-      min-height: 34px;
-      padding: var(--space-xs) var(--space-sm);
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
       border-radius: var(--rounded-full);
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      font-size: var(--label-size);
+      background-color: var(--background);
+      border: var(--border-soft);
+      font-size: 0.8125rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: transform var(--dur-short) var(--ease-bounce),
-                  background-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out),
-                  border-color var(--dur-micro) var(--ease-out);
-    }
-    .tag-btn:hover {
-      transform: var(--pop-scale);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: var(--primary);
+      color: var(--on-surface-variant);
     }
 
-    /* Card Footer */
-    .card-footer {
-      margin-top: auto;
+    .tip-card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
-      padding-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
     }
-    .save-meta {
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--on-surface-variant);
-      font-variant-numeric: tabular-nums;
-    }
-    .save-meta.is-saved {
-      color: var(--secondary);
-    }
-    .card-mini-actions {
-      display: flex;
+
+    .card-action-btn {
+      display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
-    }
-    .mini-btn {
-      min-height: 36px;
+      min-height: 44px;
       padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-full);
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-container);
-      color: var(--on-surface);
-      font-size: var(--label-size);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: transparent;
+      color: var(--primary);
+      font-size: 0.875rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform var(--dur-short) var(--ease-bounce),
-                  background-color var(--dur-micro) var(--ease-out);
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
-    .mini-btn:hover {
-      transform: var(--pop-scale);
-      background: var(--surface-container-high);
+
+    .card-action-btn:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .card-action-btn.is-secondary {
+      color: var(--on-surface-variant);
+    }
+
+    .card-action-btn.is-secondary:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
     }
 
     /* Empty search state */
-    .empty-filter-state {
-      display: none;
-      background: var(--surface-container-low);
-      border-radius: var(--rounded);
-      box-shadow: var(--shadow-gold);
+    .empty-board-state {
+      grid-column: 1 / -1;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
       padding: var(--space-xl);
       text-align: center;
-      gap: var(--space-md);
-      justify-items: center;
-    }
-    .empty-filter-state.is-visible {
-      display: grid;
+      color: var(--on-surface-variant);
     }
 
-    /* Summary / Conference Board Section */
-    .summary-panel {
-      background: var(--surface-container-low);
-      border-radius: var(--rounded);
-      box-shadow: var(--shadow-gold);
-      padding: var(--space-xl);
-      display: grid;
-      gap: var(--space-lg);
-    }
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-    .summary-item {
-      background: var(--surface-container);
-      border-radius: var(--rounded-md);
-      padding: var(--space-md);
-      display: grid;
-      gap: var(--space-xs);
-      align-content: start;
-      border: 2px solid transparent;
-      text-align: left;
-      cursor: pointer;
-      transition: transform var(--dur-short) var(--ease-bounce),
-                  border-color var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out);
-    }
-    .summary-item:hover {
-      transform: var(--lift);
-      border-color: var(--secondary);
-      background: var(--surface-container-low);
-    }
-    .summary-item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .summary-item-name {
-      font-weight: 800;
+    .empty-board-state h3 {
+      font-family: var(--font-headline);
+      margin: 0 0 var(--space-xs) 0;
       color: var(--on-surface);
     }
-    .summary-item-badge {
-      font-size: var(--label-size);
-      font-weight: 700;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-full);
-      background: var(--surface-container-high);
-      color: var(--on-surface-variant);
-    }
-    .summary-item-badge.has-text {
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-    }
-    .summary-item-text {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .summary-item-text.has-content {
-      color: var(--on-surface);
+
+    .empty-board-state p {
+      margin: 0 0 var(--space-md) 0;
     }
 
     /* Footer */
     .portal-footer {
       text-align: center;
-      padding: var(--space-lg) var(--space-md) var(--space-xl);
+      padding: var(--space-md) 0 var(--space-lg);
       color: var(--on-surface-variant);
       font-size: 0.875rem;
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 1080px) {
-      .participants-grid,
-      .summary-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    @keyframes fade-slide-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
       }
-      .hero-grid {
-        grid-template-columns: minmax(0, 1fr);
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 640px) {
       .page-grid {
-        padding: var(--space-sm);
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
         gap: var(--space-md);
       }
-      .hero-panel {
-        padding: var(--space-2xl) var(--space-md) var(--space-lg);
+
+      .board-controls {
+        grid-template-columns: 1fr;
       }
-      .participants-grid,
-      .summary-grid {
-        grid-template-columns: minmax(0, 1fr);
+
+      .two-col-fields {
+        grid-template-columns: 1fr;
       }
-      .controls-panel,
-      .summary-panel {
+
+      .family-strip {
         padding: var(--space-md);
       }
-      .garland-bulbs .bulb-unit:nth-child(n+12) {
-        display: none;
+
+      .portal-header {
+        align-items: flex-start;
       }
     }
 
@@ -1010,764 +1039,968 @@
   </style>
 </head>
 <body>
-  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <main class="page-grid">
-    <!-- Hero Banner with Flashing Christmas Lights & Snow Motifs -->
-    <header class="hero-panel">
-      <!-- Flashing Holiday Lights Garland -->
-      <div class="garland-wrap" aria-hidden="true">
-        <svg class="garland-wire" viewBox="0 0 1200 40" preserveAspectRatio="none">
-          <path d="M0,4 Q100,28 200,4 T400,4 T600,4 T800,4 T1000,4 T1200,4" fill="none" stroke="currentColor" stroke-width="3" />
-        </svg>
-        <div class="garland-bulbs">
-          <div class="bulb-unit bulb-red"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-gold"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-green"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-blue"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-berry"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-red"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-gold"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-green"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-blue"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-berry"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-red"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-gold"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-green"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-blue"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-berry"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-red"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-gold"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          <div class="bulb-unit bulb-green"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-        </div>
+  <!-- Festive twinkling garland -->
+  <div class="garland-bar" aria-hidden="true">
+    <div class="garland-track" id="garland-track"></div>
+  </div>
+
+  <div class="page-grid">
+    <header class="portal-header">
+      <div class="title-group">
+        <p class="kicker">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L9 8h6l-3-6z"></path>
+            <path d="M12 7L7 14h10l-5-7z"></path>
+            <path d="M12 13L5 20h14l-7-7z"></path>
+          </svg>
+          Natal em Família 2026
+        </p>
+        <h1>Portal do Amigo Secreto</h1>
+        <p class="subtitle">Escolha o seu nome, compartilhe sua dica de presente e confira o que os outros familiares gostariam de ganhar.</p>
       </div>
 
-      <!-- Decorative Snowflake SVG Motifs -->
-      <svg class="hero-motif hero-motif-left" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-        <line x1="32" y1="4" x2="32" y2="60" />
-        <line x1="4" y1="32" x2="60" y2="32" />
-        <line x1="12" y1="12" x2="52" y2="52" />
-        <line x1="52" y1="12" x2="12" y2="52" />
-        <polyline points="26,10 32,16 38,10" />
-        <polyline points="26,54 32,48 38,54" />
-        <polyline points="10,26 16,32 10,38" />
-        <polyline points="54,26 48,32 54,38" />
-      </svg>
-      <svg class="hero-motif hero-motif-right" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-        <line x1="32" y1="6" x2="32" y2="58" />
-        <line x1="6" y1="32" x2="58" y2="32" />
-        <line x1="14" y1="14" x2="50" y2="50" />
-        <line x1="50" y1="14" x2="14" y2="50" />
-        <circle cx="32" cy="32" r="7" />
-      </svg>
-
-      <div class="hero-grid">
-        <div>
-          <span class="hero-kicker">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.6 6.2L21 9l-4.8 4.4 1.3 6.6L12 16.7 6.5 20l1.3-6.6L3 9l6.4-.8L12 2z" />
-            </svg>
-            Natal em Família • Edição 2026
-          </span>
-          <h1 class="hero-title">Portal Natalino do <em>Amigo Secreto</em> da Família</h1>
-          <p class="hero-lede">
-            Espaço festivo para cada participante registrar suas dicas de presente — tamanhos, gostos, livros, cores favoritas e sugestões especiais — para ajudar quem tirou você no sorteio.
-          </p>
+      <div class="header-actions">
+        <div class="sync-badge" id="sync-badge" role="status" aria-live="polite">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-text">Lista pronta</span>
         </div>
-
-        <aside class="hero-stats" aria-label="Resumo do andamento das dicas">
-          <div class="stats-row">
-            <div>
-              <span class="stat-label">Participantes</span>
-              <span class="stat-value" id="stat-total">9 familiares</span>
-            </div>
-            <div>
-              <span class="stat-label">Com dicas</span>
-              <span class="stat-value stat-value-accent" id="stat-filled">0 de 9</span>
-            </div>
-          </div>
-          <div class="progress-block">
-            <div class="progress-header">
-              <span>Progresso da lista</span>
-              <span id="stat-percent">0%</span>
-            </div>
-            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progress-bar-track">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-          </div>
-        </aside>
+        <button type="button" class="btn btn-ghost" id="btn-refresh" onclick="atualizarListaAgora()">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          <span>Atualizar</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-snow-toggle" onclick="alternarNeve()" aria-pressed="true">
+          <i data-lucide="snowflake" aria-hidden="true"></i>
+          <span id="snow-toggle-label">Neve ligada</span>
+        </button>
       </div>
     </header>
 
-    <!-- Controls, Filters & Festive Toggles -->
-    <section class="controls-panel" aria-label="Controles e filtros dos participantes">
-      <div class="controls-row">
-        <div class="search-field">
-          <label class="field-label" for="search-input">Buscar participante ou palavra-chave</label>
-          <div class="input-pill-wrap">
-            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="search-input" class="pill-input" placeholder="Digite um nome (ex.: Vovô Netinho) ou presente..." oninput="applyFilters()">
+    <!-- 9-Participant Canopy Strip -->
+    <section class="family-strip" aria-label="Participantes do Amigo Secreto">
+      <div class="strip-summary">
+        <div class="strip-icon" aria-hidden="true">
+          <i data-lucide="gift"></i>
+        </div>
+        <div>
+          <p class="strip-label">Participantes da família</p>
+          <p class="strip-count" id="progress-count">0 de 9 dicas publicadas</p>
+        </div>
+      </div>
+      <div class="strip-cells" id="strip-cells"></div>
+    </section>
+
+    <main class="workspace">
+      <!-- Left: Participant Tip Form -->
+      <section class="editor-panel" aria-labelledby="editor-heading">
+        <div class="editor-hero">
+          <h2 id="editor-heading">Sua dica de presente</h2>
+          <p>Selecione quem você é para registrar ou atualizar seu pedido a qualquer momento.</p>
+        </div>
+
+        <form class="editor-body" id="tip-form" onsubmit="salvarMinhaDica(event)" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="participant-select">
+              <span>1. Qual é o seu nome?</span>
+              <span class="field-hint" id="selected-status-hint">9 participantes</span>
+            </label>
+            <select id="participant-select" class="select-control" onchange="aoSelecionarParticipante(this.value)">
+              <option value="">Selecione seu nome na lista…</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="custom-name-group" style="display: none;">
+            <label class="field-label" for="custom-name-input">
+              <span>Como quer aparecer na lista? (opcional)</span>
+            </label>
+            <input type="text" id="custom-name-input" class="input-control" maxlength="40" placeholder="Ex.: Tia Cláudia, Primo Lucas…">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="tip-textarea">
+              <span>2. O que você gostaria de ganhar?</span>
+              <span class="field-hint" id="char-count">0 / 280</span>
+            </label>
+            <textarea
+              id="tip-textarea"
+              class="textarea-control"
+              maxlength="280"
+              placeholder="Ex.: Um livro de culinária, camisa polo tamanho M, chocolates ou algo feito com carinho…"
+              oninput="atualizarContadorCaracteres()"
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">
+              <span>Ideias rápidas para ajudar:</span>
+            </span>
+            <div class="chips-wrap">
+              <button type="button" class="chip-btn" onclick="adicionarIdeia('Roupas ou acessórios')">+ Roupas / Acessórios</button>
+              <button type="button" class="chip-btn" onclick="adicionarIdeia('Livros ou música')">+ Livros / Música</button>
+              <button type="button" class="chip-btn" onclick="adicionarIdeia('Doces, cafés ou vinhos')">+ Doces / Café</button>
+              <button type="button" class="chip-btn" onclick="adicionarIdeia('Algo para casa ou jardim')">+ Casa / Jardim</button>
+              <button type="button" class="chip-btn" onclick="adicionarIdeia('Pode me surpreender!')">+ Surpresa</button>
+            </div>
+          </div>
+
+          <div class="two-col-fields">
+            <div class="field-group">
+              <label class="field-label" for="size-input">
+                <span>Tamanho / N.º (opcional)</span>
+              </label>
+              <input type="text" id="size-input" class="input-control" maxlength="40" placeholder="Ex.: M, 39/40">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="style-input">
+                <span>Cor / Estilo (opcional)</span>
+              </label>
+              <input type="text" id="style-input" class="input-control" maxlength="40" placeholder="Ex.: Tons neutros">
+            </div>
+          </div>
+
+          <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-festive" id="btn-submit-tip">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span id="btn-submit-label">Publicar minha dica</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-clear-form" onclick="limparCamposDica()">
+              Limpar
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Family Gift Tips Board -->
+      <section class="board-section" aria-labelledby="board-heading">
+        <div class="board-header">
+          <div>
+            <h2 id="board-heading">Mural de Dicas da Família</h2>
           </div>
         </div>
 
-        <div class="filter-group" role="group" aria-label="Filtrar por preenchimento">
-          <button type="button" class="chip chip-filter" id="filter-all" aria-pressed="true" onclick="setFilterMode('all')">Todos (9)</button>
-          <button type="button" class="chip chip-filter" id="filter-filled" aria-pressed="false" onclick="setFilterMode('filled')">Com dicas (0)</button>
-          <button type="button" class="chip chip-filter" id="filter-empty" aria-pressed="false" onclick="setFilterMode('empty')">Sem dicas (9)</button>
-        </div>
-      </div>
+        <div class="board-controls">
+          <div class="field-group">
+            <label class="field-label" for="search-input">
+              <span>Procurar familiar ou sugestão</span>
+            </label>
+            <input
+              type="search"
+              id="search-input"
+              class="input-control"
+              placeholder="Digite um nome ou palavra-chave…"
+              oninput="aoMudarBusca(this.value)"
+            >
+          </div>
 
-      <div class="controls-row">
-        <div class="actions-group" role="group" aria-label="Efeitos visuais natalinos">
-          <button type="button" class="btn btn-tonal" id="toggle-lights-btn" aria-pressed="true" onclick="toggleLights()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18h6"></path>
-              <path d="M10 22h4"></path>
-              <path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2h6c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"></path>
-            </svg>
-            <span id="toggle-lights-label">Pisca-pisca: Ligado</span>
-          </button>
-          <button type="button" class="btn btn-tonal" id="toggle-snow-btn" aria-pressed="true" onclick="toggleSnow()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="22"></line>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <line x1="4.9" y1="4.9" x2="19.1" y2="19.1"></line>
-              <line x1="19.1" y1="4.9" x2="4.9" y2="19.1"></line>
-            </svg>
-            <span id="toggle-snow-label">Neve: Ligada</span>
-          </button>
+          <div class="field-group">
+            <span class="field-label"><span>Mostrar</span></span>
+            <div class="filter-pills" role="group" aria-label="Filtrar participantes">
+              <button type="button" class="filter-pill is-active" id="filter-all" onclick="definirFiltro('todos')">Todos (9)</button>
+              <button type="button" class="filter-pill" id="filter-ready" onclick="definirFiltro('publicadas')">Com dica</button>
+              <button type="button" class="filter-pill" id="filter-waiting" onclick="definirFiltro('pendentes')">Aguardando</button>
+            </div>
+          </div>
         </div>
 
-        <div class="actions-group" role="group" aria-label="Exportar ou limpar dicas">
-          <button type="button" class="btn btn-secondary" onclick="copyAllTips()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            Copiar lista completa
-          </button>
-          <button type="button" class="btn btn-primary" onclick="downloadTipsFile()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            Baixar resumo (.txt)
-          </button>
-          <button type="button" class="btn btn-danger-quiet" id="reset-all-btn" data-armed="false" onclick="handleResetAll(this)">
-            Limpar tudo
-          </button>
-        </div>
-      </div>
-
-      <div id="action-feedback" class="feedback-bar" role="status" aria-live="polite">
-        <span id="feedback-message"></span>
-        <button type="button" class="mini-btn" onclick="hideFeedback()">Fechar</button>
-      </div>
-    </section>
-
-    <!-- Main 9-Participant Cards Grid -->
-    <section aria-labelledby="participants-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="participants-heading">Participantes e Dicas de Presente</h2>
-        <p class="section-subtitle">Escreva diretamente no campo de cada familiar — tudo fica salvo automaticamente.</p>
-      </div>
-
-      <div id="participants-grid" class="participants-grid"></div>
-
-      <div id="empty-filter-state" class="empty-filter-state">
-        <p class="section-title">Nenhum participante encontrado neste filtro</p>
-        <p class="section-subtitle">Limpe a busca ou volte para todos os 9 participantes da família.</p>
-        <button type="button" class="btn btn-primary" onclick="clearSearchAndFilters()">Mostrar todos os 9 participantes</button>
-      </div>
-    </section>
-
-    <!-- Conference Overview Board -->
-    <section class="summary-panel" aria-labelledby="summary-heading">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" id="summary-heading">Mural de Conferência Rápida</h2>
-          <p class="section-subtitle">Visão geral dos pedidos de todos os 9 participantes. Clique em um nome para editar suas dicas.</p>
-        </div>
-      </div>
-      <div id="summary-grid" class="summary-grid"></div>
-    </section>
+        <div class="tips-grid" id="tips-grid"></div>
+      </section>
+    </main>
 
     <footer class="portal-footer">
-      Portal Natalino do Amigo Secreto da Família • Natal 2026 — Participantes: Nancy, Edilene, Melissa, Camila, Lúcio, Márcio, Ian, João Pedro e Vovô Netinho.
+      Boas festas e um Feliz Natal para toda a família!
     </footer>
-  </main>
+  </div>
 
   <api-shim></api-shim>
   <script>
-    const PARTICIPANTS = [
-      { id: `nancy`, name: `Nancy`, motif: `star` },
-      { id: `edilene`, name: `Edilene`, motif: `tree` },
-      { id: `melissa`, name: `Melissa`, motif: `gift` },
-      { id: `camila`, name: `Camila`, motif: `bell` },
-      { id: `lucio`, name: `Lúcio`, motif: `snowflake` },
-      { id: `marcio`, name: `Márcio`, motif: `holly` },
-      { id: `ian`, name: `Ian`, motif: `candy` },
-      { id: `joao-pedro`, name: `João Pedro`, motif: `stocking` },
-      { id: `vovo-netinho`, name: `Vovô Netinho`, motif: `snowman` }
+    // Integração em tempo real com Google Apps Script / Planilha do Google.
+    // Quando publicado com o Web App da planilha, informe a URL na constante abaixo
+    // ou via parâmetro ?api= na URL. Sem endpoint configurado, funciona com persistência local.
+    const APPS_SCRIPT_ENDPOINT = window.APPS_SCRIPT_ENDPOINT || new URLSearchParams(window.location.search).get('api') || '';
+
+    const PARTICIPANTES_INICIAIS = [
+      { id: 'p1', nome: `Nanci`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
+      { id: 'p2', nome: `Melissa`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
+      { id: 'p3', nome: `Ian`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
+      { id: 'p4', nome: `Netinho`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
+      { id: 'p5', nome: `Camila`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
+      { id: 'p6', nome: `Edilene`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
+      { id: 'p7', nome: `João Pedro`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
+      { id: 'p8', nome: `Lucio`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
+      { id: 'p9', nome: `Marcio`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true }
     ];
 
-    const QUICK_SUGGESTIONS = [
-      `Roupas / Calçados`,
-      `Livros`,
-      `Perfume / Beleza`,
-      `Chocolates / Café`,
-      `Casa / Decoração`
-    ];
-
-    let appState = {
-      tips: {},
-      lightsFlashing: true,
-      snowEnabled: true
+    let estadoApp = {
+      participantes: JSON.parse(JSON.stringify(PARTICIPANTES_INICIAIS)),
+      selecionadoId: '',
+      filtro: 'todos',
+      busca: '',
+      neveAtiva: true
     };
-    let currentFilter = `all`;
-    let saveTimer = null;
-    let resetArmTimer = null;
 
-    function getMotifSvg(motif) {
-      switch (motif) {
-        case `star`:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.7 6.3 6.8.6-5.1 4.5 1.5 6.6L12 16.5 6.1 20l1.5-6.6L2.5 8.9l6.8-.6L12 2z"/></svg>`;
-        case `tree`:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2"/><line x1="12" y1="18" x2="12" y2="22"/></svg>`;
-        case `gift`:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`;
-        case `bell`:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
-        case `snowflake`:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/></svg>`;
-        case `holly`:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="2.5"/><circle cx="15" cy="15" r="2.5"/><circle cx="13" cy="10" r="2.5"/><path d="M4 11c2-4 5-6 8-6"/><path d="M20 11c-2-4-5-6-8-6"/></svg>`;
-        case `candy`:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 21V8a4 4 0 0 0-8 0v1"/></svg>`;
-        case `stocking`:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7z"/><path d="M8 7v6l-3 3a3 3 0 0 0 4.2 4.2L16 14V7"/></svg>`;
-        default:
-          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><circle cx="12" cy="16.5" r="5"/><line x1="7" y1="11.5" x2="17" y2="11.5"/></svg>`;
+    let snowAnimId = null;
+    let snowFlakes = [];
+
+    function criarLuzesNatalinas() {
+      const track = document.getElementById('garland-track');
+      if (!track) return;
+      const cores = ['is-red', 'is-gold', 'is-green'];
+      const total = 18;
+      let html = '';
+      for (let i = 0; i < total; i++) {
+        const cor = cores[i % cores.length];
+        html += `
+          <span class="light-bulb">
+            <span class="light-cap"></span>
+            <span class="light-glow ${cor}"></span>
+          </span>
+        `;
+      }
+      track.innerHTML = html;
+    }
+
+    function obterIniciais(nome) {
+      const partes = String(nome || '').trim().split(/\s+/).filter(Boolean);
+      if (partes.length === 0) return '?';
+      if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+      return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+    }
+
+    function escaparHtml(texto) {
+      return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatarDataHora(isoString) {
+      if (!isoString) return '';
+      const d = new Date(isoString);
+      if (Number.isNaN(d.getTime())) return String(isoString);
+      try {
+        return d.toLocaleString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (_err) {
+        return isoString;
       }
     }
 
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`)
-        .replace(/'/g, `&#39;`);
+    function atualizarStatusSync(modo, texto) {
+      const badge = document.getElementById('sync-badge');
+      const label = document.getElementById('sync-text');
+      if (!badge || !label) return;
+      badge.classList.remove('is-loading', 'is-error');
+      if (modo === 'loading') badge.classList.add('is-loading');
+      if (modo === 'error') badge.classList.add('is-error');
+      label.textContent = texto;
     }
 
-    function renderParticipantCards() {
-      const grid = document.getElementById(`participants-grid`);
+    async function salvarEstadoLocal() {
+      const api = window.notebookAppApi;
+      if (!api || typeof api.setAppState !== 'function') return;
+      try {
+        await api.setAppState({
+          participantes: estadoApp.participantes,
+          selecionadoId: estadoApp.selecionadoId,
+          neveAtiva: estadoApp.neveAtiva
+        });
+      } catch (_err) {
+        // Ignora erro silencioso de persistência
+      }
+    }
+
+    function mesclarRegistrosDaPlanilha(listaRemota) {
+      if (!Array.isArray(listaRemota) || listaRemota.length === 0) return;
+      const atual = estadoApp.participantes.slice();
+
+      listaRemota.forEach(function (item, idx) {
+        if (!item || typeof item !== 'object') return;
+        const nomeRemoto = String(item.nome || item.name || item.participante || '').trim();
+        const idRemoto = String(item.id || '').trim();
+        let alvo = atual.find(function (p) {
+          return (idRemoto && p.id === idRemoto) ||
+                 (nomeRemoto && p.nome.toLowerCase() === nomeRemoto.toLowerCase());
+        });
+
+        if (!alvo && idx < atual.length && nomeRemoto) {
+          alvo = atual[idx];
+          alvo.nome = nomeRemoto;
+        } else if (!alvo && nomeRemoto && atual.length < 9) {
+          alvo = {
+            id: 'p' + (atual.length + 1),
+            nome: nomeRemoto,
+            dica: '',
+            tamanho: '',
+            estilo: '',
+            atualizadoEm: '',
+            editavelNome: false
+          };
+          atual.push(alvo);
+        }
+
+        if (alvo) {
+          if (typeof item.dica === 'string') alvo.dica = item.dica;
+          else if (typeof item.tip === 'string') alvo.dica = item.tip;
+          if (typeof item.tamanho === 'string') alvo.tamanho = item.tamanho;
+          if (typeof item.estilo === 'string') alvo.estilo = item.estilo;
+          if (item.atualizadoEm || item.updatedAt) {
+            alvo.atualizadoEm = String(item.atualizadoEm || item.updatedAt);
+          }
+        }
+      });
+
+      estadoApp.participantes = atual.slice(0, 9);
+    }
+
+    async function carregarDicasEmTempoReal(silencioso) {
+      if (!APPS_SCRIPT_ENDPOINT) {
+        atualizarStatusSync('ready', 'Lista da família pronta');
+        return;
+      }
+
+      if (!silencioso) {
+        atualizarStatusSync('loading', 'Atualizando…');
+      }
+
+      try {
+        const sep = APPS_SCRIPT_ENDPOINT.indexOf('?') === -1 ? '?' : '&';
+        const urlConsulta = APPS_SCRIPT_ENDPOINT + sep + 't=' + Date.now();
+        const resposta = await fetch(urlConsulta, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+
+        if (!resposta.ok) {
+          throw new Error('Falha ao consultar planilha');
+        }
+
+        const dados = await resposta.json();
+        const registros = Array.isArray(dados)
+          ? dados
+          : (dados && (dados.participantes || dados.data || dados.rows)) || [];
+
+        mesclarRegistrosDaPlanilha(registros);
+        renderizarTudo();
+        preencherFormularioComSelecionado();
+        await salvarEstadoLocal();
+        atualizarStatusSync('ready', 'Atualizado agora');
+      } catch (_err) {
+        atualizarStatusSync('ready', 'Modo local ativo');
+      }
+    }
+
+    async function enviarDicaParaPlanilha(registro) {
+      if (!APPS_SCRIPT_ENDPOINT) {
+        return { remoto: false };
+      }
+
+      const resposta = await fetch(APPS_SCRIPT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({
+          action: 'upsert',
+          id: registro.id,
+          nome: registro.nome,
+          dica: registro.dica,
+          tamanho: registro.tamanho,
+          estilo: registro.estilo,
+          atualizadoEm: registro.atualizadoEm
+        })
+      });
+
+      if (!resposta.ok) {
+        throw new Error('Erro ao salvar na planilha');
+      }
+      return { remoto: true };
+    }
+
+    function renderizarSeletor() {
+      const select = document.getElementById('participant-select');
+      if (!select) return;
+      const valorAtual = estadoApp.selecionadoId;
+
+      let optionsHtml = `<option value="">Selecione seu nome na lista…</option>`;
+      estadoApp.participantes.forEach(function (p) {
+        const temDica = Boolean(p.dica && p.dica.trim());
+        const sufixo = temDica ? ' (dica publicada)' : '';
+        optionsHtml += `<option value="${escaparHtml(p.id)}">${escaparHtml(p.nome + sufixo)}</option>`;
+      });
+
+      select.innerHTML = optionsHtml;
+      select.value = valorAtual || '';
+    }
+
+    function renderizarFaixaProgresso() {
+      const countEl = document.getElementById('progress-count');
+      const cellsEl = document.getElementById('strip-cells');
+      if (!countEl || !cellsEl) return;
+
+      const total = estadoApp.participantes.length;
+      const publicadas = estadoApp.participantes.filter(function (p) {
+        return Boolean(p.dica && p.dica.trim());
+      }).length;
+
+      countEl.textContent = `${publicadas} de ${total} ${publicadas === 1 ? 'dica publicada' : 'dicas publicadas'}`;
+
+      let html = '';
+      estadoApp.participantes.forEach(function (p) {
+        const temDica = Boolean(p.dica && p.dica.trim());
+        const selecionado = estadoApp.selecionadoId === p.id;
+        const nomeCurto = p.nome.split(' ')[0];
+        const classes = ['strip-cell'];
+        if (temDica) classes.push('is-done');
+        if (selecionado) classes.push('is-selected');
+
+        html += `
+          <button
+            type="button"
+            class="${classes.join(' ')}"
+            onclick="selecionarERolar('${escaparHtml(p.id)}')"
+            title="${escaparHtml(p.nome)}${temDica ? ' — Dica publicada' : ' — Ainda sem dica'}"
+          >
+            <span class="strip-cell-dot" aria-hidden="true"></span>
+            <span>${escaparHtml(nomeCurto)}</span>
+          </button>
+        `;
+      });
+
+      cellsEl.innerHTML = html;
+    }
+
+    function renderizarMural() {
+      const grid = document.getElementById('tips-grid');
       if (!grid) return;
 
-      grid.innerHTML = PARTICIPANTS.map((person, index) => {
-        const value = appState.tips[person.id] || ``;
-        const hasTips = value.trim().length > 0;
-        const statusText = hasTips ? `Com dicas` : `Aguardando`;
-        const quickTagHtml = QUICK_SUGGESTIONS.map((tag) => {
-          return `<button type="button" class="tag-btn" onclick="appendQuickHint('${person.id}', '${tag}')">+ ${tag}</button>`;
-        }).join(``);
+      const termo = (estadoApp.busca || '').trim().toLowerCase();
+      const filtro = estadoApp.filtro;
 
-        return `
-          <article class="participant-card" id="card-${person.id}" data-participant-id="${person.id}" style="animation-delay: ${index * 45}ms">
-            <div class="card-lights" aria-hidden="true">
-              <span class="card-bulb card-bulb-red"></span>
-              <span class="card-bulb card-bulb-green"></span>
-              <span class="card-bulb card-bulb-gold"></span>
-            </div>
+      const total = estadoApp.participantes.length;
+      const totalComDica = estadoApp.participantes.filter(function (p) {
+        return Boolean(p.dica && p.dica.trim());
+      }).length;
+      const totalSemDica = total - totalComDica;
 
-            <div class="card-top-bar">
-              <div class="card-identity">
-                <span class="avatar-badge">${getMotifSvg(person.motif)}</span>
-                <h3 class="participant-name">${escapeHtml(person.name)}</h3>
+      const btnAll = document.getElementById('filter-all');
+      const btnReady = document.getElementById('filter-ready');
+      const btnWaiting = document.getElementById('filter-waiting');
+      if (btnAll) {
+        btnAll.textContent = `Todos (${total})`;
+        btnAll.classList.toggle('is-active', filtro === 'todos');
+      }
+      if (btnReady) {
+        btnReady.textContent = `Com dica (${totalComDica})`;
+        btnReady.classList.toggle('is-active', filtro === 'publicadas');
+      }
+      if (btnWaiting) {
+        btnWaiting.textContent = `Aguardando (${totalSemDica})`;
+        btnWaiting.classList.toggle('is-active', filtro === 'pendentes');
+      }
+
+      const filtrados = estadoApp.participantes.filter(function (p) {
+        const temDica = Boolean(p.dica && p.dica.trim());
+        if (filtro === 'publicadas' && !temDica) return false;
+        if (filtro === 'pendentes' && temDica) return false;
+        if (!termo) return true;
+        const bloco = `${p.nome} ${p.dica} ${p.tamanho} ${p.estilo}`.toLowerCase();
+        return bloco.indexOf(termo) !== -1;
+      });
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-board-state">
+            <h3>Nenhum resultado encontrado</h3>
+            <p>Tente buscar outro nome ou mostrar todos os 9 participantes.</p>
+            <button type="button" class="btn btn-secondary" onclick="limparFiltrosMural()">Mostrar todos</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      filtrados.forEach(function (p, idx) {
+        const temDica = Boolean(p.dica && p.dica.trim());
+        const ehMeu = estadoApp.selecionadoId === p.id;
+        const iniciais = obterIniciais(p.nome);
+        const cardClasses = ['tip-card'];
+        if (ehMeu) cardClasses.push('is-mine');
+        if (!temDica) cardClasses.push('is-pending');
+
+        let statusBadge = '';
+        if (ehMeu) {
+          statusBadge = `<span class="status-tag is-mine-tag">Você</span>`;
+        } else if (temDica) {
+          statusBadge = `<span class="status-tag is-ready">Publicada</span>`;
+        } else {
+          statusBadge = `<span class="status-tag is-waiting">Aguardando</span>`;
+        }
+
+        const horaFormatada = p.atualizadoEm ? `Atualizada em ${formatarDataHora(p.atualizadoEm)}` : (temDica ? 'Dica registrada' : 'Ainda sem dica');
+
+        let metaHtml = '';
+        if (temDica && (p.tamanho || p.estilo)) {
+          metaHtml = `<div class="tip-meta-tags">`;
+          if (p.tamanho) {
+            metaHtml += `<span class="meta-pill">Tamanho: ${escaparHtml(p.tamanho)}</span>`;
+          }
+          if (p.estilo) {
+            metaHtml += `<span class="meta-pill">Estilo: ${escaparHtml(p.estilo)}</span>`;
+          }
+          metaHtml += `</div>`;
+        }
+
+        const corpoHtml = temDica
+          ? `<p class="tip-body">${escaparHtml(p.dica)}</p>`
+          : `<p class="tip-empty-text">Nenhuma dica de presente publicada ainda.</p>`;
+
+        const botaoCopiar = temDica
+          ? `<button type="button" class="card-action-btn" id="copy-btn-${escaparHtml(p.id)}" onclick="copiarDica('${escaparHtml(p.id)}')">
+               <i data-lucide="copy" aria-hidden="true"></i>
+               <span>Copiar dica</span>
+             </button>`
+          : `<span></span>`;
+
+        const textoEditar = ehMeu
+          ? (temDica ? 'Editar minha dica' : 'Escrever minha dica')
+          : (temDica ? 'Sou eu / Editar' : 'Sou eu / Enviar');
+
+        html += `
+          <article class="${cardClasses.join(' ')}" style="animation-delay: ${Math.min(idx * 45, 320)}ms;">
+            <div>
+              <div class="tip-card-top">
+                <div class="person-identity">
+                  <div class="avatar-ornament" aria-hidden="true">${escaparHtml(iniciais)}</div>
+                  <div>
+                    <h3 class="person-name">${escaparHtml(p.nome)}</h3>
+                    <p class="person-time">${escaparHtml(horaFormatada)}</p>
+                  </div>
+                </div>
+                ${statusBadge}
               </div>
-              <span class="status-pill ${hasTips ? `is-filled` : ``}" id="status-${person.id}">${statusText}</span>
             </div>
 
-            <div class="tip-input-group">
-              <label class="field-label" for="tip-${person.id}">Dicas de presente para ${escapeHtml(person.name)}</label>
-              <textarea
-                id="tip-${person.id}"
-                class="tip-textarea"
-                rows="4"
-                placeholder="Ex.: tamanho de roupa ou calçado, livro favorito, perfume, cor preferida ou o que evitar…"
-                oninput="handleTipInput('${person.id}', this.value)"
-              >${escapeHtml(value)}</textarea>
+            <div>
+              ${corpoHtml}
+              ${metaHtml}
             </div>
 
-            <div class="quick-tags" aria-label="Atalhos de categorias para ${escapeHtml(person.name)}">
-              ${quickTagHtml}
-            </div>
-
-            <div class="card-footer">
-              <span class="save-meta ${hasTips ? `is-saved` : ``}" id="meta-${person.id}">${hasTips ? `${value.trim().length} caracteres • Salvo` : `Nenhuma dica digitada`}</span>
-              <div class="card-mini-actions">
-                <button type="button" class="mini-btn" onclick="copySingleTip('${person.id}')">Copiar</button>
-                <button type="button" class="mini-btn" onclick="clearSingleTip('${person.id}')">Limpar</button>
-              </div>
+            <div class="tip-card-footer">
+              ${botaoCopiar}
+              <button type="button" class="card-action-btn is-secondary" onclick="selecionarEFocarFormulario('${escaparHtml(p.id)}')">
+                <i data-lucide="pencil" aria-hidden="true"></i>
+                <span>${textoEditar}</span>
+              </button>
             </div>
           </article>
         `;
-      }).join(``);
-    }
-
-    function updateCardUI(id) {
-      const value = appState.tips[id] || ``;
-      const trimmed = value.trim();
-      const hasTips = trimmed.length > 0;
-
-      const statusEl = document.getElementById(`status-${id}`);
-      if (statusEl) {
-        statusEl.textContent = hasTips ? `Com dicas` : `Aguardando`;
-        statusEl.classList.toggle(`is-filled`, hasTips);
-      }
-
-      const metaEl = document.getElementById(`meta-${id}`);
-      if (metaEl) {
-        metaEl.textContent = hasTips ? `${trimmed.length} caracteres • Salvo` : `Nenhuma dica digitada`;
-        metaEl.classList.toggle(`is-saved`, hasTips);
-      }
-    }
-
-    function renderSummaryBoard() {
-      const summaryGrid = document.getElementById(`summary-grid`);
-      if (!summaryGrid) return;
-
-      summaryGrid.innerHTML = PARTICIPANTS.map((person) => {
-        const raw = (appState.tips[person.id] || ``).trim();
-        const hasContent = raw.length > 0;
-        const display = hasContent ? escapeHtml(raw) : `Ainda sem dicas registradas. Clique para escrever.`;
-
-        return `
-          <button type="button" class="summary-item" onclick="focusParticipant('${person.id}')">
-            <div class="summary-item-header">
-              <span class="summary-item-name">${escapeHtml(person.name)}</span>
-              <span class="summary-item-badge ${hasContent ? `has-text` : ``}">${hasContent ? `Preenchido` : `Pendente`}</span>
-            </div>
-            <p class="summary-item-text ${hasContent ? `has-content` : ``}">${display}</p>
-          </button>
-        `;
-      }).join(``);
-    }
-
-    function updateProgressAndCounts() {
-      const total = PARTICIPANTS.length;
-      const filledCount = PARTICIPANTS.filter((p) => (appState.tips[p.id] || ``).trim().length > 0).length;
-      const emptyCount = total - filledCount;
-      const percent = Math.round((filledCount / total) * 100);
-
-      const statFilled = document.getElementById(`stat-filled`);
-      if (statFilled) statFilled.textContent = `${filledCount} de ${total}`;
-
-      const statPercent = document.getElementById(`stat-percent`);
-      if (statPercent) statPercent.textContent = `${percent}%`;
-
-      const progressTrack = document.getElementById(`progress-bar-track`);
-      if (progressTrack) progressTrack.setAttribute(`aria-valuenow`, String(filledCount));
-
-      const progressFill = document.getElementById(`progress-fill`);
-      if (progressFill) progressFill.style.width = `${percent}%`;
-
-      const fAll = document.getElementById(`filter-all`);
-      if (fAll) fAll.textContent = `Todos (${total})`;
-
-      const fFilled = document.getElementById(`filter-filled`);
-      if (fFilled) fFilled.textContent = `Com dicas (${filledCount})`;
-
-      const fEmpty = document.getElementById(`filter-empty`);
-      if (fEmpty) fEmpty.textContent = `Sem dicas (${emptyCount})`;
-    }
-
-    function handleTipInput(id, value) {
-      appState.tips[id] = value;
-      updateCardUI(id);
-      updateProgressAndCounts();
-      renderSummaryBoard();
-      scheduleSaveState();
-    }
-
-    function appendQuickHint(id, hint) {
-      const textarea = document.getElementById(`tip-${id}`);
-      if (!textarea) return;
-      const current = textarea.value.trim();
-      const prefix = `${hint}: `;
-      if (current.toLowerCase().includes(hint.toLowerCase())) {
-        textarea.focus();
-        return;
-      }
-      const next = current.length > 0 ? `${current}\n${prefix}` : prefix;
-      textarea.value = next;
-      handleTipInput(id, next);
-      textarea.focus();
-      textarea.setSelectionRange(next.length, next.length);
-    }
-
-    function clearSingleTip(id) {
-      const textarea = document.getElementById(`tip-${id}`);
-      if (!textarea) return;
-      textarea.value = ``;
-      handleTipInput(id, ``);
-      applyFilters();
-      const person = PARTICIPANTS.find((p) => p.id === id);
-      showFeedback(`Dicas de ${person ? person.name : `participante`} limpas.`);
-    }
-
-    function copySingleTip(id) {
-      const person = PARTICIPANTS.find((p) => p.id === id);
-      if (!person) return;
-      const tip = (appState.tips[id] || ``).trim();
-      const text = tip
-        ? `Dicas de presente — ${person.name}:\n${tip}`
-        : `${person.name} ainda não cadastrou dicas de presente.`;
-
-      copyToClipboard(text, `Dica de ${person.name} copiada para a área de transferência!`);
-    }
-
-    function buildFormattedListText() {
-      const lines = [
-        `AMIGO SECRETO DA FAMÍLIA — NATAL 2026`,
-        `Dicas de Presente por Participante`,
-        `========================================`,
-        ``
-      ];
-      PARTICIPANTS.forEach((p, idx) => {
-        const tip = (appState.tips[p.id] || ``).trim();
-        lines.push(`${idx + 1}. ${p.name}:`);
-        lines.push(tip ? `   ${tip.replace(/\n/g, `\n   `)}` : `   (Sem dicas registradas ainda)`);
-        lines.push(``);
       });
-      return lines.join(`\n`);
-    }
 
-    function copyAllTips() {
-      const text = buildFormattedListText();
-      copyToClipboard(text, `Lista completa dos 9 participantes copiada! Cole no WhatsApp ou no GitHub.`);
-    }
-
-    function copyToClipboard(text, successMsg) {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-        navigator.clipboard.writeText(text).then(() => {
-          showFeedback(successMsg);
-        }).catch(() => {
-          fallbackCopy(text, successMsg);
-        });
-      } else {
-        fallbackCopy(text, successMsg);
+      grid.innerHTML = html;
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
       }
     }
 
-    function fallbackCopy(text, successMsg) {
-      const temp = document.createElement(`textarea`);
-      temp.value = text;
-      temp.setAttribute(`readonly`, ``);
-      temp.style.position = `fixed`;
-      temp.style.opacity = `0`;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand(`copy`);
-        showFeedback(successMsg);
-      } catch (err) {
-        showFeedback(`Não foi possível copiar automaticamente. Use o botão "Baixar resumo (.txt)".`, true);
-      }
-      document.body.removeChild(temp);
-    }
-
-    function downloadTipsFile() {
-      const content = buildFormattedListText();
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: content,
-          contentType: `text/plain`,
-          encoding: `UTF-8`,
-          filename: `amigo-secreto-familia-2026.txt`
-        });
-        showFeedback(`Resumo "amigo-secreto-familia-2026.txt" preparado para download!`);
-      } else {
-        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement(`a`);
-        link.href = url;
-        link.download = `amigo-secreto-familia-2026.txt`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showFeedback(`Resumo "amigo-secreto-familia-2026.txt" baixado!`);
+    function renderizarTudo() {
+      renderizarSeletor();
+      renderizarFaixaProgresso();
+      renderizarMural();
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
       }
     }
 
-    function handleResetAll(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Confirmar limpeza?`;
-        clearTimeout(resetArmTimer);
-        resetArmTimer = setTimeout(() => {
-          btn.dataset.armed = `false`;
-          btn.textContent = `Limpar tudo`;
-        }, 4000);
+    function preencherFormularioComSelecionado() {
+      const pessoa = estadoApp.participantes.find(function (p) {
+        return p.id === estadoApp.selecionadoId;
+      });
+
+      const hint = document.getElementById('selected-status-hint');
+      const customGroup = document.getElementById('custom-name-group');
+      const customInput = document.getElementById('custom-name-input');
+      const textarea = document.getElementById('tip-textarea');
+      const sizeInput = document.getElementById('size-input');
+      const styleInput = document.getElementById('style-input');
+      const submitLabel = document.getElementById('btn-submit-label');
+
+      if (!pessoa) {
+        if (hint) hint.textContent = '9 participantes';
+        if (customGroup) customGroup.style.display = 'none';
+        if (customInput) customInput.value = '';
+        if (textarea) textarea.value = '';
+        if (sizeInput) sizeInput.value = '';
+        if (styleInput) styleInput.value = '';
+        if (submitLabel) submitLabel.textContent = 'Publicar minha dica';
+        atualizarContadorCaracteres();
         return;
       }
 
-      clearTimeout(resetArmTimer);
-      btn.dataset.armed = `false`;
-      btn.textContent = `Limpar tudo`;
-
-      PARTICIPANTS.forEach((p) => {
-        appState.tips[p.id] = ``;
-        const textarea = document.getElementById(`tip-${p.id}`);
-        if (textarea) textarea.value = ``;
-        updateCardUI(p.id);
-      });
-      updateProgressAndCounts();
-      renderSummaryBoard();
-      applyFilters();
-      persistStateNow();
-      showFeedback(`Todas as dicas foram apagadas.`);
-    }
-
-    function setFilterMode(mode) {
-      currentFilter = mode;
-      const buttons = {
-        all: document.getElementById(`filter-all`),
-        filled: document.getElementById(`filter-filled`),
-        empty: document.getElementById(`filter-empty`)
-      };
-      Object.keys(buttons).forEach((key) => {
-        if (buttons[key]) {
-          buttons[key].setAttribute(`aria-pressed`, key === mode ? `true` : `false`);
-        }
-      });
-      applyFilters();
-    }
-
-    function applyFilters() {
-      const searchEl = document.getElementById(`search-input`);
-      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
-      let visibleCount = 0;
-
-      PARTICIPANTS.forEach((person) => {
-        const card = document.getElementById(`card-${person.id}`);
-        if (!card) return;
-        const tip = (appState.tips[person.id] || ``).trim();
-        const hasTip = tip.length > 0;
-
-        let matchesMode = true;
-        if (currentFilter === `filled`) matchesMode = hasTip;
-        if (currentFilter === `empty`) matchesMode = !hasTip;
-
-        let matchesQuery = true;
-        if (query.length > 0) {
-          matchesQuery = person.name.toLowerCase().includes(query) || tip.toLowerCase().includes(query);
-        }
-
-        const show = matchesMode && matchesQuery;
-        card.classList.toggle(`is-hidden`, !show);
-        if (show) visibleCount += 1;
-      });
-
-      const emptyState = document.getElementById(`empty-filter-state`);
-      if (emptyState) {
-        emptyState.classList.toggle(`is-visible`, visibleCount === 0);
+      const temDica = Boolean(pessoa.dica && pessoa.dica.trim());
+      if (hint) {
+        hint.textContent = temDica ? 'Já possui dica (pode atualizar)' : 'Ainda sem dica';
       }
-    }
 
-    function clearSearchAndFilters() {
-      const searchEl = document.getElementById(`search-input`);
-      if (searchEl) searchEl.value = ``;
-      setFilterMode(`all`);
-    }
-
-    function focusParticipant(id) {
-      clearSearchAndFilters();
-      const card = document.getElementById(`card-${id}`);
-      const textarea = document.getElementById(`tip-${id}`);
-      if (card) {
-        card.scrollIntoView({ behavior: `smooth`, block: `center` });
+      if (customGroup && customInput) {
+        if (pessoa.editavelNome) {
+          customGroup.style.display = 'grid';
+          customInput.value = pessoa.nome.indexOf('Familiar ') === 0 ? '' : pessoa.nome;
+        } else {
+          customGroup.style.display = 'none';
+          customInput.value = '';
+        }
       }
+
+      if (textarea) textarea.value = pessoa.dica || '';
+      if (sizeInput) sizeInput.value = pessoa.tamanho || '';
+      if (styleInput) styleInput.value = pessoa.estilo || '';
+      if (submitLabel) {
+        submitLabel.textContent = temDica ? 'Atualizar minha dica' : 'Publicar minha dica';
+      }
+
+      atualizarContadorCaracteres();
+    }
+
+    function mostrarFeedback(tipo, mensagem) {
+      const el = document.getElementById('form-feedback');
+      if (!el) return;
+      el.className = 'form-feedback is-visible ' + (tipo === 'error' ? 'is-error' : 'is-success');
+      el.textContent = mensagem;
+    }
+
+    function ocultarFeedback() {
+      const el = document.getElementById('form-feedback');
+      if (!el) return;
+      el.className = 'form-feedback';
+      el.textContent = '';
+    }
+
+    function aoSelecionarParticipante(id) {
+      estadoApp.selecionadoId = id;
+      ocultarFeedback();
+      preencherFormularioComSelecionado();
+      renderizarFaixaProgresso();
+      renderizarMural();
+      salvarEstadoLocal();
+    }
+
+    function selecionarEFocarFormulario(id) {
+      estadoApp.selecionadoId = id;
+      const select = document.getElementById('participant-select');
+      if (select) select.value = id;
+      ocultarFeedback();
+      preencherFormularioComSelecionado();
+      renderizarFaixaProgresso();
+      renderizarMural();
+      salvarEstadoLocal();
+
+      const textarea = document.getElementById('tip-textarea');
       if (textarea) {
-        setTimeout(() => textarea.focus(), 250);
+        textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () {
+          textarea.focus();
+        }, 250);
       }
     }
 
-    function applyAmbianceState() {
-      document.body.classList.toggle(`lights-steady`, !appState.lightsFlashing);
-      document.body.classList.toggle(`snow-off`, !appState.snowEnabled);
+    function selecionarERolar(id) {
+      selecionarEFocarFormulario(id);
+    }
 
-      const lightsBtn = document.getElementById(`toggle-lights-btn`);
-      const lightsLabel = document.getElementById(`toggle-lights-label`);
-      if (lightsBtn) {
-        lightsBtn.setAttribute(`aria-pressed`, appState.lightsFlashing ? `true` : `false`);
+    function atualizarContadorCaracteres() {
+      const textarea = document.getElementById('tip-textarea');
+      const count = document.getElementById('char-count');
+      if (!textarea || !count) return;
+      count.textContent = `${textarea.value.length} / 280`;
+    }
+
+    function adicionarIdeia(texto) {
+      const textarea = document.getElementById('tip-textarea');
+      if (!textarea) return;
+      const atual = textarea.value.trim();
+      if (!atual) {
+        textarea.value = texto;
+      } else if (atual.toLowerCase().indexOf(texto.toLowerCase()) === -1) {
+        const novo = atual + (atual.endsWith('.') || atual.endsWith(',') ? ' ' : ', ') + texto;
+        textarea.value = novo.slice(0, 280);
       }
-      if (lightsLabel) {
-        lightsLabel.textContent = appState.lightsFlashing ? `Pisca-pisca: Ligado` : `Pisca-pisca: Fixo`;
+      atualizarContadorCaracteres();
+      textarea.focus();
+    }
+
+    function limparCamposDica() {
+      const textarea = document.getElementById('tip-textarea');
+      const sizeInput = document.getElementById('size-input');
+      const styleInput = document.getElementById('style-input');
+      if (textarea) textarea.value = '';
+      if (sizeInput) sizeInput.value = '';
+      if (styleInput) styleInput.value = '';
+      ocultarFeedback();
+      atualizarContadorCaracteres();
+    }
+
+    async function salvarMinhaDica(event) {
+      if (event) event.preventDefault();
+      ocultarFeedback();
+
+      const select = document.getElementById('participant-select');
+      const customInput = document.getElementById('custom-name-input');
+      const textarea = document.getElementById('tip-textarea');
+      const sizeInput = document.getElementById('size-input');
+      const styleInput = document.getElementById('style-input');
+      const btn = document.getElementById('btn-submit-tip');
+      const btnLabel = document.getElementById('btn-submit-label');
+
+      const id = select ? select.value : estadoApp.selecionadoId;
+      if (!id) {
+        mostrarFeedback('error', 'Primeiro escolha o seu nome na lista acima.');
+        if (select) select.focus();
+        return;
       }
 
-      const snowBtn = document.getElementById(`toggle-snow-btn`);
-      const snowLabel = document.getElementById(`toggle-snow-label`);
-      if (snowBtn) {
-        snowBtn.setAttribute(`aria-pressed`, appState.snowEnabled ? `true` : `false`);
+      const dicaTexto = textarea ? textarea.value.trim() : '';
+      if (dicaTexto.length < 3) {
+        mostrarFeedback('error', 'Escreva uma dica de presente (pelo menos algumas palavras) para ajudar seu amigo secreto.');
+        if (textarea) textarea.focus();
+        return;
       }
-      if (snowLabel) {
-        snowLabel.textContent = appState.snowEnabled ? `Neve: Ligada` : `Neve: Desligada`;
+
+      const pessoa = estadoApp.participantes.find(function (p) {
+        return p.id === id;
+      });
+      if (!pessoa) return;
+
+      if (pessoa.editavelNome && customInput && customInput.value.trim()) {
+        pessoa.nome = customInput.value.trim();
       }
-    }
 
-    function toggleLights() {
-      appState.lightsFlashing = !appState.lightsFlashing;
-      applyAmbianceState();
-      persistStateNow();
-    }
+      pessoa.dica = dicaTexto;
+      pessoa.tamanho = sizeInput ? sizeInput.value.trim() : '';
+      pessoa.estilo = styleInput ? styleInput.value.trim() : '';
+      pessoa.atualizadoEm = new Date().toISOString();
 
-    function toggleSnow() {
-      appState.snowEnabled = !appState.snowEnabled;
-      applyAmbianceState();
-      persistStateNow();
-    }
+      if (btn) btn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Salvando…';
 
-    function showFeedback(message, isWarning) {
-      const bar = document.getElementById(`action-feedback`);
-      const text = document.getElementById(`feedback-message`);
-      if (!bar || !text) return;
-      text.textContent = message;
-      bar.classList.toggle(`is-warning`, Boolean(isWarning));
-      bar.classList.add(`is-visible`);
-    }
-
-    function hideFeedback() {
-      const bar = document.getElementById(`action-feedback`);
-      if (bar) bar.classList.remove(`is-visible`);
-    }
-
-    function scheduleSaveState() {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        persistStateNow();
-      }, 280);
-    }
-
-    async function persistStateNow() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        try {
-          await window.notebookAppApi.setAppState({
-            tips: appState.tips,
-            lightsFlashing: appState.lightsFlashing,
-            snowEnabled: appState.snowEnabled
-          });
-        } catch (err) {
-          // Ignore transient host persistence errors
+      try {
+        const envio = await enviarDicaParaPlanilha(pessoa);
+        await salvarEstadoLocal();
+        renderizarTudo();
+        preencherFormularioComSelecionado();
+        if (envio.remoto) {
+          atualizarStatusSync('ready', 'Salvo na planilha');
         }
+        mostrarFeedback('success', `Pronto, ${pessoa.nome}! Sua dica já está publicada no mural da família.`);
+      } catch (_err) {
+        await salvarEstadoLocal();
+        renderizarTudo();
+        preencherFormularioComSelecionado();
+        atualizarStatusSync('ready', 'Salvo neste aparelho');
+        mostrarFeedback('success', `Pronto, ${pessoa.nome}! Sua dica foi salva e já aparece no mural.`);
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
-    function initSnowCanvas() {
-      const canvas = document.getElementById(`snow-canvas`);
+    function aoMudarBusca(valor) {
+      estadoApp.busca = valor;
+      renderizarMural();
+    }
+
+    function definirFiltro(novoFiltro) {
+      estadoApp.filtro = novoFiltro;
+      renderizarMural();
+    }
+
+    function limparFiltrosMural() {
+      estadoApp.filtro = 'todos';
+      estadoApp.busca = '';
+      const search = document.getElementById('search-input');
+      if (search) search.value = '';
+      renderizarMural();
+    }
+
+    function atualizarListaAgora() {
+      const btn = document.getElementById('btn-refresh');
+      if (btn) btn.disabled = true;
+      carregarDicasEmTempoReal(false).finally(function () {
+        if (btn) btn.disabled = false;
+      });
+    }
+
+    function copiarDica(id) {
+      const pessoa = estadoApp.participantes.find(function (p) {
+        return p.id === id;
+      });
+      if (!pessoa || !pessoa.dica) return;
+
+      const partes = [`Dica de ${pessoa.nome}: ${pessoa.dica}`];
+      if (pessoa.tamanho) partes.push(`Tamanho: ${pessoa.tamanho}`);
+      if (pessoa.estilo) partes.push(`Estilo: ${pessoa.estilo}`);
+      const textoFinal = partes.join(' | ');
+
+      const btn = document.getElementById('copy-btn-' + id);
+      const confirmarCopia = function () {
+        if (!btn) return;
+        const original = btn.innerHTML;
+        btn.textContent = 'Copiada!';
+        setTimeout(function () {
+          btn.innerHTML = original;
+          if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+            lucide.createIcons();
+          }
+        }, 1600);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(textoFinal).then(confirmarCopia).catch(confirmarCopia);
+      } else {
+        confirmarCopia();
+      }
+    }
+
+    /* Gentle Canvas Snowfall respecting prefers-reduced-motion */
+    function iniciarNeve() {
+      const canvas = document.getElementById('snow-canvas');
       if (!canvas) return;
-      const ctx = canvas.getContext(`2d`);
+      const reduzMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduzMovimento || !estadoApp.neveAtiva) {
+        canvas.classList.add('is-hidden');
+        return;
+      }
+
+      const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      const motionQuery = window.matchMedia(`(prefers-reduced-motion: reduce)`);
-      if (motionQuery.matches) return;
+      const rootStyles = getComputedStyle(document.documentElement);
+      const flakeColor = rootStyles.getPropertyValue('--snow-flake').trim() || '#ffffff';
+      const flakeShadow = rootStyles.getPropertyValue('--snow-flake-shadow').trim() || 'transparent';
 
-      const styles = getComputedStyle(document.documentElement);
-      const flakeColor = styles.getPropertyValue(`--snow-flake-fill`).trim() || `white`;
-      const tintColor = styles.getPropertyValue(`--snow-flake-tint`).trim() || `rgba(2, 132, 199, 0.18)`;
-
-      let width = 0;
-      let height = 0;
-      let animId = null;
-
-      function resizeCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+      function redimensionar() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
       }
-      resizeCanvas();
-      window.addEventListener(`resize`, resizeCanvas);
+      redimensionar();
+      window.addEventListener('resize', redimensionar);
 
-      const flakes = Array.from({ length: 58 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 1.8 + Math.random() * 3.2,
-        speedY: 0.45 + Math.random() * 0.95,
-        drift: (Math.random() - 0.5) * 0.45,
-        phase: Math.random() * Math.PI * 2,
-        opacity: 0.45 + Math.random() * 0.45
-      }));
+      const quantidade = Math.min(42, Math.max(18, Math.floor(window.innerWidth / 34)));
+      snowFlakes = [];
+      for (let i = 0; i < quantidade; i++) {
+        snowFlakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.5 + Math.random() * 2.8,
+          vy: 0.35 + Math.random() * 0.65,
+          vx: (Math.random() - 0.5) * 0.35,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
 
-      function renderSnow() {
-        ctx.clearRect(0, 0, width, height);
-        if (appState.snowEnabled) {
-          for (let i = 0; i < flakes.length; i += 1) {
-            const f = flakes[i];
-            f.phase += 0.015;
-            f.y += f.speedY;
-            f.x += f.drift + Math.sin(f.phase) * 0.3;
+      canvas.classList.remove('is-hidden');
+      if (snowAnimId) cancelAnimationFrame(snowAnimId);
 
-            if (f.y > height + 8) {
-              f.y = -8;
-              f.x = Math.random() * width;
-            }
-            if (f.x > width + 8) f.x = -8;
-            if (f.x < -8) f.x = width + 8;
+      function animar() {
+        if (!estadoApp.neveAtiva) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = flakeColor;
+        ctx.strokeStyle = flakeShadow;
+        ctx.lineWidth = 0.7;
 
-            ctx.save();
-            ctx.globalAlpha = f.opacity;
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = f.y < 290 ? flakeColor : tintColor;
-            ctx.fill();
-            ctx.restore();
+        for (let i = 0; i < snowFlakes.length; i++) {
+          const f = snowFlakes[i];
+          f.phase += 0.015;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.phase) * 0.22;
+
+          if (f.y > canvas.height + 6) {
+            f.y = -6;
+            f.x = Math.random() * canvas.width;
           }
+          if (f.x > canvas.width + 6) f.x = -6;
+          if (f.x < -6) f.x = canvas.width + 6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
         }
-        animId = requestAnimationFrame(renderSnow);
+        snowAnimId = requestAnimationFrame(animar);
       }
 
-      if (animId) cancelAnimationFrame(animId);
-      renderSnow();
+      animar();
     }
 
-    async function initPortal() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    function atualizarBotaoNeve() {
+      const btn = document.getElementById('btn-snow-toggle');
+      const label = document.getElementById('snow-toggle-label');
+      if (btn) btn.setAttribute('aria-pressed', estadoApp.neveAtiva ? 'true' : 'false');
+      if (label) label.textContent = estadoApp.neveAtiva ? 'Neve ligada' : 'Neve pausada';
+    }
+
+    function alternarNeve() {
+      estadoApp.neveAtiva = !estadoApp.neveAtiva;
+      const canvas = document.getElementById('snow-canvas');
+      if (!estadoApp.neveAtiva) {
+        if (snowAnimId) cancelAnimationFrame(snowAnimId);
+        if (canvas) canvas.classList.add('is-hidden');
+      } else {
+        iniciarNeve();
+      }
+      atualizarBotaoNeve();
+      salvarEstadoLocal();
+    }
+
+    async function inicializarPortal() {
+      criarLuzesNatalinas();
+
+      const api = window.notebookAppApi;
+      if (api && typeof api.getAppState === 'function') {
         try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (saved.tips && typeof saved.tips === `object`) {
-              appState.tips = saved.tips;
+          const salvo = await api.getAppState();
+          if (salvo && typeof salvo === 'object') {
+            if (Array.isArray(salvo.participantes) && salvo.participantes.length > 0) {
+              estadoApp.participantes = salvo.participantes.slice(0, 9);
             }
-            if (typeof saved.lightsFlashing === `boolean`) {
-              appState.lightsFlashing = saved.lightsFlashing;
+            if (typeof salvo.selecionadoId === 'string') {
+              estadoApp.selecionadoId = salvo.selecionadoId;
             }
-            if (typeof saved.snowEnabled === `boolean`) {
-              appState.snowEnabled = saved.snowEnabled;
+            if (typeof salvo.neveAtiva === 'boolean') {
+              estadoApp.neveAtiva = salvo.neveAtiva;
             }
           }
-        } catch (err) {
-          // Proceed with empty initial state
+        } catch (_err) {
+          // Segue com estado inicial limpo
         }
       }
 
-      renderParticipantCards();
-      updateProgressAndCounts();
-      renderSummaryBoard();
-      applyAmbianceState();
-      applyFilters();
-      initSnowCanvas();
+      atualizarBotaoNeve();
+      renderizarTudo();
+      preencherFormularioComSelecionado();
+      iniciarNeve();
 
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-        window.notebookAppApi.notifyAppReady();
+      await carregarDicasEmTempoReal(true);
+
+      if (APPS_SCRIPT_ENDPOINT) {
+        setInterval(function () {
+          carregarDicasEmTempoReal(true);
+        }, 30000);
+      }
+
+      if (api && typeof api.notifyAppReady === 'function') {
+        api.notifyAppReady();
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, initPortal);
+    document.addEventListener('DOMContentLoaded', inicializarPortal);
   </script>
 </body>
 </html>
