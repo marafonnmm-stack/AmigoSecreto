@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="canopy">
-  <title>Amigo Secreto da Família 2026 — Mural de Dicas</title>
+  <title>Portal Natalino do Amigo Secreto 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: light;
 
-      /* Canopy base palette */
+      /* Canopy base palette (earth strata) */
       --background: #faf6ef;
       --surface-container-low: #f0eae0;
       --surface-container: #e8e0d2;
@@ -47,8 +49,16 @@
       --on-festive-red-container: #6b1718;
       --festive-gold: #b88328;
       --festive-gold-soft: #f5e6c4;
-      --snow-flake: rgba(255, 255, 255, 0.88);
+      --snow-flake: rgba(255, 255, 255, 0.85);
       --snow-flake-shadow: rgba(54, 105, 72, 0.14);
+
+      /* Notepad & Modal tokens */
+      --backdrop-overlay: rgba(42, 48, 43, 0.56);
+      --notepad-paper: #fffcf5;
+      --notepad-line: rgba(203, 197, 184, 0.52);
+      --notepad-margin: rgba(158, 42, 43, 0.24);
+      --notepad-binding: #822021;
+      --notepad-ring: #e8d5b5;
 
       /* Data & semantic tokens */
       --data-1: #366948;
@@ -82,6 +92,7 @@
       /* Effects */
       --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
       --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --shadow-modal: 0 24px 60px rgb(42 48 43 / 0.24);
       --border-soft: 1px solid rgb(203 197 184 / 0.72);
       --border-festive-ring: 0 0 0 2px var(--festive-red);
       --border-garland: 2px solid var(--primary);
@@ -135,7 +146,7 @@
       color: inherit;
     }
 
-    /* Snowfall canvas behind content */
+    /* Ambient snowfall canvas behind content */
     #snow-canvas {
       position: fixed;
       inset: 0;
@@ -143,15 +154,9 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 1;
-      transition: opacity var(--dur-long) var(--ease-out);
     }
 
-    #snow-canvas.is-hidden {
-      opacity: 0;
-    }
-
-    /* Festive garland lights strip at very top */
+    /* Festive garland lights strip at top */
     .garland-bar {
       position: relative;
       z-index: 2;
@@ -361,8 +366,7 @@
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible,
-    button:focus-visible,
-    summary:focus-visible {
+    button:focus-visible {
       outline: var(--focus-ring);
       outline-offset: 2px;
       box-shadow: var(--focus-glow);
@@ -875,7 +879,6 @@
       font-weight: 700;
       font-size: 1rem;
       flex-shrink: 0;
-      position: relative;
     }
 
     .tip-card.is-mine .avatar-ornament {
@@ -1032,143 +1035,256 @@
       margin: 0 0 var(--space-md) 0;
     }
 
-    /* Google Apps Script Integration & Backup Drawer */
-    .integration-card {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
+    /* Christmas Notepad Modal ("Quero ver todas as dicas") */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--backdrop-overlay);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      animation: fade-in var(--dur-short) var(--ease-out);
     }
 
-    .integration-summary {
-      list-style: none;
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .notepad-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--rounded-lg);
+      background-color: var(--notepad-paper);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      animation: fade-slide-in var(--dur-short) var(--ease-out);
+    }
+
+    .notepad-header {
+      background-color: var(--festive-red);
+      color: var(--on-error);
+      padding: var(--space-md) var(--space-lg);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 4px solid var(--festive-gold);
+    }
+
+    .notepad-rings {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .notepad-ring {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--notepad-ring);
+      box-shadow: inset 0 1px 2px var(--backdrop-overlay);
+    }
+
+    .notepad-title-wrap h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-error);
+    }
+
+    .notepad-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.875rem;
+      color: var(--festive-gold-soft);
+    }
+
+    .notepad-close-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--notepad-binding);
+      color: var(--on-error);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .notepad-close-btn:hover {
+      background-color: var(--on-festive-red-container);
+    }
+
+    .notepad-paper-body {
+      overflow-y: auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) var(--space-xl);
+      background-color: var(--notepad-paper);
+      background-image:
+        linear-gradient(90deg, transparent 2.1rem, var(--notepad-margin) 2.1rem, var(--notepad-margin) 2.2rem, transparent 2.2rem),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 2.15rem, var(--notepad-line) 2.15rem, var(--notepad-line) 2.22rem);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .notepad-entry {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .notepad-entry.is-ready {
+      background-color: var(--surface-input);
+    }
+
+    .notepad-entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .notepad-person {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .notepad-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .notepad-entry.is-waiting .notepad-index {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .notepad-tip-text {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .notepad-tip-pending {
+      margin: 0;
+      font-style: italic;
+      color: var(--on-surface-variant);
+    }
+
+    .notepad-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .notepad-footer {
+      background-color: var(--surface-container-low);
+      border-top: var(--border-soft);
       padding: var(--space-md) var(--space-lg);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-md);
-      min-height: 44px;
-    }
-
-    .integration-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .integration-summary-left {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-    }
-
-    .integration-icon {
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: var(--rounded);
-      background-color: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .integration-title {
-      font-family: var(--font-headline);
-      font-size: 1.125rem;
-      font-weight: 600;
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .integration-desc {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-    }
-
-    .integration-summary-right {
-      display: flex;
-      align-items: center;
       gap: var(--space-sm);
     }
 
-    .integration-chevron {
-      transition: transform var(--dur-short) var(--ease-out);
-      color: var(--on-surface-variant);
-    }
-
-    details[open] .integration-chevron {
-      transform: rotate(180deg);
-    }
-
-    .integration-body {
-      padding: 0 var(--space-lg) var(--space-lg);
-      border-top: var(--border-soft);
-      display: grid;
-      gap: var(--space-lg);
-      padding-top: var(--space-lg);
-    }
-
-    .integration-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .sub-panel {
-      background-color: var(--background);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-      border: var(--border-soft);
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    .sub-panel h3 {
-      font-family: var(--font-headline);
-      font-size: 1.0625rem;
-      font-weight: 600;
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .sub-panel p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--on-surface-variant);
-    }
-
-    .code-block {
-      margin: 0;
-      padding: var(--space-md);
-      border-radius: var(--rounded);
-      background-color: var(--surface-container);
-      color: var(--on-surface);
+    .notepad-footer-status {
       font-family: var(--font-label);
-      font-size: 0.78rem;
-      line-height: 1.5;
-      overflow-x: auto;
-      white-space: pre;
-      border: var(--border-soft);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+      min-height: 1.25rem;
     }
 
-    .button-row {
+    .notepad-footer-actions {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
     }
 
-    .file-input-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
+    /* Farewell Overlay ("Sair da página") */
+    .exit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--background);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      animation: fade-in var(--dur-short) var(--ease-out);
+    }
+
+    .exit-overlay.is-open {
+      display: flex;
+    }
+
+    .exit-card {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      box-shadow: var(--shadow-soft-hover);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .exit-badge-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .exit-card h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .exit-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 44ch;
     }
 
     /* Footer */
@@ -1177,6 +1293,11 @@
       padding: var(--space-md) 0 var(--space-lg);
       color: var(--on-surface-variant);
       font-size: 0.875rem;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     @keyframes fade-slide-in {
@@ -1192,8 +1313,7 @@
 
     /* Responsive adjustments */
     @media (max-width: 920px) {
-      .workspace,
-      .integration-grid {
+      .workspace {
         grid-template-columns: 1fr;
       }
     }
@@ -1220,6 +1340,11 @@
       .portal-header {
         align-items: flex-start;
       }
+
+      .notepad-paper-body {
+        padding: var(--space-md);
+        background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.15rem, var(--notepad-line) 2.15rem, var(--notepad-line) 2.22rem);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1234,17 +1359,18 @@
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- Festive Garland Strip -->
+  <!-- Garland Lights Strip -->
   <div class="garland-bar" aria-hidden="true">
     <div class="garland-track" id="garland-track"></div>
   </div>
 
-  <div class="page-grid">
+  <div class="page-grid" id="portal-root">
+    <!-- Header -->
     <header class="portal-header">
       <div class="title-group">
-        <p class="kicker">Natal 2026 • Portal da Família</p>
-        <h1>Amigo Secreto da Família</h1>
-        <p class="subtitle">Confira as sugestões já cadastradas pelos 9 participantes e registre a sua dica de presente para facilitar a escolha de quem tirou você.</p>
+        <p class="kicker">Natal em Família · 2026</p>
+        <h1>Portal Natalino do Amigo Secreto 2026</h1>
+        <p class="subtitle">Escolha o seu nome, deixe sua dica de presente e confira as sugestões de toda a família para acertar em cheio neste Natal.</p>
       </div>
 
       <div class="header-actions">
@@ -1256,9 +1382,13 @@
           <i data-lucide="refresh-cw" aria-hidden="true"></i>
           <span>Atualizar</span>
         </button>
-        <button type="button" class="btn btn-ghost" id="btn-snow-toggle" onclick="alternarNeve()" aria-pressed="true">
-          <i data-lucide="snowflake" aria-hidden="true"></i>
-          <span id="snow-toggle-label">Neve ligada</span>
+        <button type="button" class="btn btn-festive" id="btn-view-all-tips" onclick="abrirBlocoDeNotas()">
+          <i data-lucide="notebook-pen" aria-hidden="true"></i>
+          <span>Quero ver todas as dicas</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-exit-page" onclick="sairDaPagina()">
+          <i data-lucide="log-out" aria-hidden="true"></i>
+          <span>Sair da página</span>
         </button>
       </div>
     </header>
@@ -1373,12 +1503,6 @@
             <h2 id="board-heading">Mural de Dicas da Família</h2>
             <p class="board-subtitle" id="board-subtitle">Clique em qualquer cartão para editar sua sugestão ou copiar a dica para comprar o presente.</p>
           </div>
-          <div class="button-row">
-            <button type="button" class="btn btn-ghost" onclick="exportarCsv()">
-              <i data-lucide="download" aria-hidden="true"></i>
-              <span>Baixar lista (.csv)</span>
-            </button>
-          </div>
         </div>
 
         <div class="board-controls">
@@ -1409,98 +1533,79 @@
       </section>
     </main>
 
-    <!-- Google Apps Script Integration & Backup Drawer -->
-    <details class="integration-card" id="gas-drawer">
-      <summary class="integration-summary">
-        <div class="integration-summary-left">
-          <div class="integration-icon" aria-hidden="true">
-            <i data-lucide="cloud"></i>
-          </div>
-          <div>
-            <h2 class="integration-title">Integração Google Apps Script e Backup</h2>
-            <p class="integration-desc">Conecte a uma planilha do Google Sheets via Web App (/exec) ou faça backup da lista em JSON/CSV.</p>
-          </div>
-        </div>
-        <div class="integration-summary-right">
-          <span class="status-tag is-ready" id="gas-mode-tag">Salvo no portal</span>
-          <i data-lucide="chevron-down" class="integration-chevron" aria-hidden="true"></i>
-        </div>
-      </summary>
-
-      <div class="integration-body">
-        <div class="integration-grid">
-          <div class="sub-panel">
-            <h3>Conectar ao Web App do Google Apps Script</h3>
-            <p>Suas dicas já ficam salvas automaticamente aqui no portal. Para sincronizar em tempo real com uma planilha compartilhada da família fora deste ambiente, cole o endereço <strong>/exec</strong> publicado no Google Apps Script:</p>
-
-            <div class="field-group">
-              <label class="field-label" for="gas-url-input">
-                <span>Endereço do Web App (/exec)</span>
-                <span class="field-hint">Opcional</span>
-              </label>
-              <input
-                type="url"
-                id="gas-url-input"
-                class="input-control"
-                placeholder="Cole aqui o endereço /exec do seu Apps Script…"
-              >
-            </div>
-
-            <div class="button-row">
-              <button type="button" class="btn btn-primary" onclick="salvarESincronizarGas()">
-                <i data-lucide="cloud" aria-hidden="true"></i>
-                <span>Salvar e sincronizar</span>
-              </button>
-              <button type="button" class="btn btn-secondary" onclick="limparConfigGas()">
-                Desconectar
-              </button>
-            </div>
-
-            <div class="form-feedback" id="gas-feedback" role="status" aria-live="polite"></div>
-
-            <div class="sub-panel">
-              <h3>Backup e restauração manual</h3>
-              <p>Exporte todas as dicas cadastradas para compartilhar no grupo da família ou restaure um arquivo salvo anteriormente.</p>
-              <div class="button-row">
-                <button type="button" class="btn btn-ghost" onclick="exportarJson()">
-                  <i data-lucide="download" aria-hidden="true"></i>
-                  <span>Exportar JSON</span>
-                </button>
-                <button type="button" class="btn btn-ghost" onclick="exportarCsv()">
-                  <i data-lucide="download" aria-hidden="true"></i>
-                  <span>Exportar CSV</span>
-                </button>
-                <button type="button" class="btn btn-ghost" onclick="abrirImportadorJson()">
-                  <span>Importar JSON</span>
-                </button>
-                <input type="file" id="import-json-input" class="file-input-hidden" accept=".json,application/json" onchange="importarJsonArquivo(this)">
-              </div>
-            </div>
-          </div>
-
-          <div class="sub-panel">
-            <h3>Código pronto para o Google Apps Script (Code.gs)</h3>
-            <p>No Google Sheets, abra <strong>Extensões → Apps Script</strong>, cole o código abaixo e publique como <strong>App da Web</strong> com acesso para qualquer pessoa.</p>
-            <pre class="code-block" id="gas-code-block"></pre>
-            <div class="button-row">
-              <button type="button" class="btn btn-secondary" id="btn-copy-gas" onclick="copiarCodigoGas()">
-                <i data-lucide="copy" aria-hidden="true"></i>
-                <span>Copiar código Code.gs</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </details>
-
     <footer class="portal-footer">
       Boas festas e um Feliz Natal para Ian, Melissa, Nanci, Netinho, João Pedro, Marcio, Camila, Lucio e Edilene!
     </footer>
   </div>
 
+  <!-- Christmas Notepad Modal ("Quero ver todas as dicas") -->
+  <div
+    class="modal-backdrop"
+    id="notepad-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="notepad-title"
+    onclick="aoClicarFundoModal(event)"
+  >
+    <div class="notepad-dialog">
+      <div class="notepad-header">
+        <div class="notepad-title-wrap">
+          <div class="notepad-rings" aria-hidden="true">
+            <span class="notepad-ring"></span>
+            <span class="notepad-ring"></span>
+            <span class="notepad-ring"></span>
+            <span class="notepad-ring"></span>
+            <span class="notepad-ring"></span>
+          </div>
+          <h2 id="notepad-title">Bloco de Notas Natalino · Amigo Secreto 2026</h2>
+          <p class="notepad-subtitle" id="notepad-subtitle">Todas as sugestões de presente da família reunidas em um só lugar.</p>
+        </div>
+        <button type="button" class="notepad-close-btn" id="btn-close-notepad" onclick="fecharBlocoDeNotas()" aria-label="Fechar bloco de notas">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="notepad-paper-body" id="notepad-list"></div>
+
+      <div class="notepad-footer">
+        <span class="notepad-footer-status" id="notepad-copy-status" role="status" aria-live="polite"></span>
+        <div class="notepad-footer-actions">
+          <button type="button" class="btn btn-secondary" id="btn-copy-notepad" onclick="copiarBlocoDeNotas()">
+            <i data-lucide="copy" aria-hidden="true"></i>
+            <span>Copiar todas as dicas</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="fecharBlocoDeNotas()">
+            <span>Fechar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warm Farewell Screen ("Sair da página") -->
+  <div class="exit-overlay" id="exit-overlay" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+    <div class="exit-card">
+      <div class="exit-badge-icon" aria-hidden="true">
+        <i data-lucide="sparkles"></i>
+      </div>
+      <h2 id="exit-title">Até logo e Feliz Natal!</h2>
+      <p>As dicas do Amigo Secreto 2026 estão guardadas com carinho. Você já pode fechar esta aba ou janela com tranquilidade.</p>
+      <button type="button" class="btn btn-primary" onclick="voltarAoPortal()">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Voltar ao portal</span>
+      </button>
+    </div>
+  </div>
+
   <api-shim></api-shim>
 
   <script>
+    // =========================================================================
+    // CONSTANTE PRINCIPAL DE INTEGRAÇÃO COM A PLANILHA GOOGLE SHEETS
+    // Cole abaixo a URL do seu script publicado (substituindo 'URL_AQUI'):
+    // =========================================================================
+    const APPS_SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxSV62Q5R6SD5d0HNdSt1EE9bfwQgjUSF6he6d1BET0F2KIjt3R7wyvd35mr4HBQMhP/exec';
+
     const PARTICIPANTES = [
       `Ian`,
       `Melissa`,
@@ -1513,328 +1618,680 @@
       `Edilene`
     ];
 
-    const CODIGO_APPS_SCRIPT = `const SHEET_NAME = 'Dicas';
-
-function getOrCreateSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
-    sheet.appendRow(['participante', 'dica', 'tamanho', 'estilo', 'evitar', 'atualizadoEm']);
-  }
-  return sheet;
-}
-
-function doGet() {
-  const sheet = getOrCreateSheet_();
-  const rows = sheet.getDataRange().getValues();
-  const dicas = {};
-  for (let i = 1; i < rows.length; i++) {
-    const [participante, dica, tamanho, estilo, evitar, atualizadoEm] = rows[i];
-    if (participante && String(dica || '').trim()) {
-      dicas[String(participante)] = {
-        dica: String(dica || ''),
-        tamanho: String(tamanho || ''),
-        estilo: String(estilo || ''),
-        evitar: String(evitar || ''),
-        atualizadoEm: String(atualizadoEm || '')
-      };
-    }
-  }
-  return ContentService
-    .createTextOutput(JSON.stringify({ ok: true, dicas: dicas }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  const payload = JSON.parse(e.postData.contents || '{}');
-  const sheet = getOrCreateSheet_();
-  const rows = sheet.getDataRange().getValues();
-  const nome = String(payload.participante || '').trim();
-  if (!nome) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ ok: false, error: 'Participante obrigatório' }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-  let targetRow = -1;
-  for (let i = 1; i < rows.length; i++) {
-    if (String(rows[i][0]).trim() === nome) {
-      targetRow = i + 1;
-      break;
-    }
-  }
-  if (payload.action === 'delete') {
-    if (targetRow > 0) sheet.deleteRow(targetRow);
-    return ContentService
-      .createTextOutput(JSON.stringify({ ok: true }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-  const values = [
-    nome,
-    String(payload.dica || ''),
-    String(payload.tamanho || ''),
-    String(payload.estilo || ''),
-    String(payload.evitar || ''),
-    String(payload.atualizadoEm || new Date().toISOString())
-  ];
-  if (targetRow > 0) {
-    sheet.getRange(targetRow, 1, 1, values.length).setValues([values]);
-  } else {
-    sheet.appendRow(values);
-  }
-  return ContentService
-    .createTextOutput(JSON.stringify({ ok: true }))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
-
     const appState = {
-      dicas: {},
-      participanteSelecionado: ``,
-      filtro: `todos`,
-      busca: ``,
-      neveAtiva: true,
-      gasUrl: ``
+      tips: {},
+      selectedName: ``,
+      filter: `todos`,
+      search: ``,
+      isSyncing: false
     };
 
-    let snowAnimId = null;
-    let snowFlakes = [];
-    let snowResizeBound = false;
+    let snowAnimationId = null;
 
-    function obterIniciais(nome) {
-      const partes = String(nome || ``).trim().split(/\s+/).filter(Boolean);
-      if (partes.length === 0) return `?`;
-      if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
-      return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+    function endpointConfigurado() {
+      return (
+        typeof APPS_SCRIPT_ENDPOINT === `string` &&
+        APPS_SCRIPT_ENDPOINT.trim() !== `` &&
+        APPS_SCRIPT_ENDPOINT.trim() !== `URL_AQUI`
+      );
     }
 
-    function formatarDataHora(isoString) {
-      if (!isoString) return ``;
-      const d = new Date(isoString);
-      if (Number.isNaN(d.getTime())) return String(isoString);
-      try {
-        return new Intl.DateTimeFormat(`pt-BR`, {
-          day: `2-digit`,
-          month: `2-digit`,
-          hour: `2-digit`,
-          minute: `2-digit`
-        }).format(d);
-      } catch (e) {
-        return d.toLocaleString(`pt-BR`);
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
       }
     }
 
-    function atualizarStatusSync(texto, modo) {
+    function buildGarland() {
+      const track = document.getElementById(`garland-track`);
+      if (!track) return;
+      const colors = [`is-red`, `is-gold`, `is-green`];
+      const count = 18;
+      let html = ``;
+      for (let i = 0; i < count; i++) {
+        const colorClass = colors[i % colors.length];
+        html += `<span class="light-bulb"><span class="light-cap"></span><span class="light-glow ${colorClass}"></span></span>`;
+      }
+      track.innerHTML = html;
+    }
+
+    function initSnowfall() {
+      const canvas = document.getElementById(`snow-canvas`);
+      if (!canvas) return;
+      const prefersReduced =
+        window.matchMedia &&
+        window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (prefersReduced) return;
+
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const rootStyles = getComputedStyle(document.documentElement);
+      const flakeColor = rootStyles.getPropertyValue(`--snow-flake`).trim() || `white`;
+      const shadowColor = rootStyles.getPropertyValue(`--snow-flake-shadow`).trim() || `transparent`;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      resizeCanvas();
+      window.addEventListener(`resize`, resizeCanvas);
+
+      const flakes = [];
+      const flakeCount = 38;
+      for (let i = 0; i < flakeCount; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.8 + Math.random() * 2.6,
+          speedY: 0.35 + Math.random() * 0.65,
+          drift: (Math.random() - 0.5) * 0.45,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      if (snowAnimationId !== null) {
+        cancelAnimationFrame(snowAnimationId);
+      }
+
+      function renderSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = flakeColor;
+        ctx.shadowColor = shadowColor;
+        ctx.shadowBlur = 4;
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.speedY;
+          f.phase += 0.015;
+          f.x += f.drift + Math.sin(f.phase) * 0.25;
+
+          if (f.y > canvas.height + 8) {
+            f.y = -8;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 8) f.x = -8;
+          if (f.x < -8) f.x = canvas.width + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        snowAnimationId = requestAnimationFrame(renderSnow);
+      }
+
+      renderSnow();
+    }
+
+    function escapeHtml(value) {
+      return String(value || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function getInitials(name) {
+      const parts = String(name || ``).trim().split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return String(name || ``).slice(0, 2).toUpperCase();
+    }
+
+    function formatDatePtBr(isoString) {
+      if (!isoString) return ``;
+      const dt = new Date(isoString);
+      if (Number.isNaN(dt.getTime())) {
+        return String(isoString);
+      }
+      return dt.toLocaleString(`pt-BR`, {
+        day: `2-digit`,
+        month: `2-digit`,
+        hour: `2-digit`,
+        minute: `2-digit`
+      });
+    }
+
+    function setSyncStatus(mode, text) {
       const badge = document.getElementById(`sync-badge`);
       const label = document.getElementById(`sync-text`);
-      if (label) label.textContent = texto;
       if (badge) {
         badge.classList.remove(`is-loading`, `is-error`);
-        if (modo === `loading`) badge.classList.add(`is-loading`);
-        if (modo === `error`) badge.classList.add(`is-error`);
+        if (mode === `loading`) badge.classList.add(`is-loading`);
+        if (mode === `error`) badge.classList.add(`is-error`);
+      }
+      if (label) {
+        label.textContent = text;
       }
     }
 
-    function mostrarFeedback(elementoId, mensagem, tipo) {
-      const box = document.getElementById(elementoId);
+    function showFeedback(type, message) {
+      const box = document.getElementById(`form-feedback`);
       if (!box) return;
-      box.className = `form-feedback is-visible`;
-      if (tipo === `success`) box.classList.add(`is-success`);
-      else if (tipo === `error`) box.classList.add(`is-error`);
-      else box.classList.add(`is-info`);
-      box.textContent = mensagem;
+      box.className = `form-feedback is-visible is-${type}`;
+      box.textContent = message;
     }
 
-    function ocultarFeedback(elementoId) {
-      const box = document.getElementById(elementoId);
+    function clearFeedback() {
+      const box = document.getElementById(`form-feedback`);
       if (!box) return;
       box.className = `form-feedback`;
       box.textContent = ``;
     }
 
-    async function persistirEstado() {
-      const payload = {
-        dicas: appState.dicas,
-        participanteSelecionado: appState.participanteSelecionado,
-        filtro: appState.filtro,
-        neveAtiva: appState.neveAtiva,
-        gasUrl: appState.gasUrl
+    function normalizeParticipantName(rawName) {
+      const clean = String(rawName || ``).trim().toLowerCase();
+      for (let i = 0; i < PARTICIPANTES.length; i++) {
+        if (PARTICIPANTES[i].toLowerCase() === clean) {
+          return PARTICIPANTES[i];
+        }
+      }
+      return ``;
+    }
+
+    function normalizeTipEntry(rawEntry) {
+      if (!rawEntry || typeof rawEntry !== `object`) return null;
+      const tipText = String(
+        rawEntry.dica ||
+        rawEntry.tip ||
+        rawEntry.presente ||
+        rawEntry.sugestao ||
+        ``
+      ).trim();
+
+      if (!tipText) return null;
+
+      return {
+        dica: tipText.slice(0, 280),
+        tamanho: String(rawEntry.tamanho || rawEntry.size || ``).trim().slice(0, 40),
+        estilo: String(rawEntry.estilo || rawEntry.cor || rawEntry.style || ``).trim().slice(0, 40),
+        evitar: String(rawEntry.evitar || rawEntry.preferencias || rawEntry.observacoes || rawEntry.avoid || ``).trim().slice(0, 60),
+        atualizadoEm: String(rawEntry.atualizadoEm || rawEntry.updatedAt || rawEntry.timestamp || new Date().toISOString())
       };
+    }
+
+    function parseSheetPayload(payload) {
+      const mapped = {};
+      if (!payload) return mapped;
+
+      if (Array.isArray(payload)) {
+        for (let i = 0; i < payload.length; i++) {
+          const item = payload[i];
+          if (!item || typeof item !== `object`) continue;
+          const name = normalizeParticipantName(
+            item.participante || item.nome || item.name
+          );
+          if (!name) continue;
+          const entry = normalizeTipEntry(item);
+          if (entry) {
+            mapped[name] = entry;
+          }
+        }
+        return mapped;
+      }
+
+      if (typeof payload === `object`) {
+        const list = payload.tips || payload.dicas || payload.data || payload.rows || payload.items;
+        if (Array.isArray(list)) {
+          return parseSheetPayload(list);
+        }
+
+        const keys = Object.keys(payload);
+        for (let i = 0; i < keys.length; i++) {
+          const name = normalizeParticipantName(keys[i]);
+          if (!name) continue;
+          const entry = normalizeTipEntry(payload[keys[i]]);
+          if (entry) {
+            mapped[name] = entry;
+          }
+        }
+      }
+
+      return mapped;
+    }
+
+    async function persistLocalState() {
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         try {
-          await window.notebookAppApi.setAppState(payload);
+          await window.notebookAppApi.setAppState({
+            tips: appState.tips,
+            selectedName: appState.selectedName
+          });
         } catch (err) {
-          atualizarStatusSync(`Erro ao salvar localmente`, `error`);
+          // Keeps UI responsive even if persistence is unavailable
         }
       }
     }
 
-    function montarLuzesNatalinas() {
-      const track = document.getElementById(`garland-track`);
-      if (!track) return;
-      track.innerHTML = ``;
-      const classes = [`is-red`, `is-gold`, `is-green`];
-      const total = 22;
-      for (let i = 0; i < total; i++) {
-        const bulb = document.createElement(`span`);
-        bulb.className = `light-bulb`;
-        const cap = document.createElement(`span`);
-        cap.className = `light-cap`;
-        const glow = document.createElement(`span`);
-        glow.className = `light-glow ${classes[i % classes.length]}`;
-        bulb.appendChild(cap);
-        bulb.appendChild(glow);
-        track.appendChild(bulb);
+    async function loadInitialState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.tips && typeof saved.tips === `object`) {
+              const keys = Object.keys(saved.tips);
+              for (let i = 0; i < keys.length; i++) {
+                const name = normalizeParticipantName(keys[i]);
+                if (!name) continue;
+                const entry = normalizeTipEntry(saved.tips[keys[i]]);
+                if (entry) {
+                  appState.tips[name] = entry;
+                }
+              }
+            }
+            if (saved.selectedName) {
+              const validSelected = normalizeParticipantName(saved.selectedName);
+              if (validSelected) {
+                appState.selectedName = validSelected;
+              }
+            }
+          }
+        } catch (err) {
+          // Proceed cleanly with empty initial state
+        }
       }
     }
 
-    function popularSelectParticipantes() {
+    async function fetchSheetTips(showBanner) {
+      if (!endpointConfigurado()) {
+        setSyncStatus(`ready`, `Lista pronta`);
+        return;
+      }
+
+      appState.isSyncing = true;
+      setSyncStatus(`loading`, `Atualizando lista…`);
+
+      try {
+        const response = await fetch(APPS_SCRIPT_ENDPOINT, {
+          method: `GET`,
+          cache: `no-store`
+        });
+
+        if (!response.ok) {
+          throw new Error(`Falha ao carregar`);
+        }
+
+        const data = await response.json();
+        const parsedTips = parseSheetPayload(data);
+        appState.tips = parsedTips;
+        await persistLocalState();
+
+        setSyncStatus(`ready`, `Lista atualizada`);
+        if (showBanner) {
+          showFeedback(`info`, `Mural atualizado com as dicas mais recentes da família.`);
+        }
+      } catch (err) {
+        setSyncStatus(`error`, `Sem conexão no momento`);
+        if (showBanner) {
+          showFeedback(`error`, `Não foi possível atualizar a lista agora. Tente novamente em instantes.`);
+        }
+      } finally {
+        appState.isSyncing = false;
+        renderAll();
+      }
+    }
+
+    async function sendTipToSheet(action, name, entry) {
+      if (!endpointConfigurado()) {
+        return true;
+      }
+
+      const bodyPayload = {
+        action: action,
+        participante: name,
+        nome: name,
+        dica: entry ? entry.dica : ``,
+        tamanho: entry ? entry.tamanho : ``,
+        estilo: entry ? entry.estilo : ``,
+        evitar: entry ? entry.evitar : ``,
+        atualizadoEm: entry ? entry.atualizadoEm : new Date().toISOString()
+      };
+
+      const response = await fetch(APPS_SCRIPT_ENDPOINT, {
+        method: `POST`,
+        headers: {
+          'Content-Type': `text/plain;charset=utf-8`
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`Erro ao enviar`);
+      }
+
+      return true;
+    }
+
+    function populateParticipantSelect() {
       const select = document.getElementById(`participant-select`);
       if (!select) return;
-      const valorAtual = appState.participanteSelecionado;
-      select.innerHTML = ``;
-      const optVazia = document.createElement(`option`);
-      optVazia.value = ``;
-      optVazia.textContent = `Selecione seu nome na lista…`;
-      select.appendChild(optVazia);
 
+      let optionsHtml = `<option value="">Selecione seu nome na lista…</option>`;
       for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const nome = PARTICIPANTES[i];
-        const temDica = Boolean(appState.dicas[nome] && appState.dicas[nome].dica);
-        const opt = document.createElement(`option`);
-        opt.value = nome;
-        opt.textContent = temDica ? `${nome} (dica publicada)` : nome;
-        select.appendChild(opt);
+        const name = PARTICIPANTES[i];
+        const hasTip = Boolean(appState.tips[name]);
+        const suffix = hasTip ? ` (dica enviada)` : ``;
+        optionsHtml += `<option value="${escapeHtml(name)}">${escapeHtml(name)}${suffix}</option>`;
       }
-
-      if (PARTICIPANTES.indexOf(valorAtual) !== -1) {
-        select.value = valorAtual;
-      } else {
-        select.value = ``;
-      }
+      select.innerHTML = optionsHtml;
+      select.value = appState.selectedName || ``;
     }
 
-    function renderizarFaixaFamilia() {
+    function renderStrip() {
       const container = document.getElementById(`strip-cells`);
-      const progressText = document.getElementById(`progress-count`);
-      const progressFill = document.getElementById(`progress-fill`);
+      const countEl = document.getElementById(`progress-count`);
+      const fillEl = document.getElementById(`progress-fill`);
       if (!container) return;
 
-      let publicadas = 0;
+      let doneCount = 0;
+      let html = ``;
+
       for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const nome = PARTICIPANTES[i];
-        if (appState.dicas[nome] && appState.dicas[nome].dica) {
-          publicadas++;
+        const name = PARTICIPANTES[i];
+        const isDone = Boolean(appState.tips[name]);
+        const isSelected = appState.selectedName === name;
+        if (isDone) doneCount++;
+
+        const classes = [`strip-cell`];
+        if (isDone) classes.push(`is-done`);
+        if (isSelected) classes.push(`is-selected`);
+
+        html += `
+          <button
+            type="button"
+            class="${classes.join(` `)}"
+            onclick="selecionarParticipante('${escapeHtml(name)}')"
+            aria-pressed="${isSelected ? `true` : `false`}"
+            title="${escapeHtml(name)} — ${isDone ? `dica publicada` : `aguardando dica`}"
+          >
+            <span class="strip-cell-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(name)}</span>
+          </button>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      if (countEl) {
+        countEl.textContent = `${doneCount} de ${PARTICIPANTES.length} dicas publicadas`;
+      }
+      if (fillEl) {
+        const pct = Math.round((doneCount / PARTICIPANTES.length) * 100);
+        fillEl.style.width = `${pct}%`;
+      }
+
+      const filterAll = document.getElementById(`filter-all`);
+      const filterReady = document.getElementById(`filter-ready`);
+      const filterWaiting = document.getElementById(`filter-waiting`);
+      const waitingCount = PARTICIPANTES.length - doneCount;
+
+      if (filterAll) filterAll.textContent = `Todos (${PARTICIPANTES.length})`;
+      if (filterReady) filterReady.textContent = `Com dica (${doneCount})`;
+      if (filterWaiting) filterWaiting.textContent = `Aguardando (${waitingCount})`;
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById(`tips-grid`);
+      if (!grid) return;
+
+      const query = appState.search.trim().toLowerCase();
+      const filtered = [];
+
+      for (let i = 0; i < PARTICIPANTES.length; i++) {
+        const name = PARTICIPANTES[i];
+        const tip = appState.tips[name] || null;
+
+        if (appState.filter === `publicadas` && !tip) continue;
+        if (appState.filter === `pendentes` && tip) continue;
+
+        if (query) {
+          const hay = [
+            name,
+            tip ? tip.dica : ``,
+            tip ? tip.tamanho : ``,
+            tip ? tip.estilo : ``,
+            tip ? tip.evitar : ``
+          ].join(` `).toLowerCase();
+
+          if (hay.indexOf(query) === -1) continue;
         }
+
+        filtered.push({ name: name, tip: tip });
       }
 
-      if (progressText) {
-        progressText.textContent = `${publicadas} de ${PARTICIPANTES.length} dicas publicadas`;
-      }
-      if (progressFill) {
-        const pct = Math.round((publicadas / PARTICIPANTES.length) * 100);
-        progressFill.style.width = `${pct}%`;
-      }
-
-      container.innerHTML = ``;
-      for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const nome = PARTICIPANTES[i];
-        const temDica = Boolean(appState.dicas[nome] && appState.dicas[nome].dica);
-        const selecionado = appState.participanteSelecionado === nome;
-
-        const btn = document.createElement(`button`);
-        btn.type = `button`;
-        btn.className = `strip-cell`;
-        if (temDica) btn.classList.add(`is-done`);
-        if (selecionado) btn.classList.add(`is-selected`);
-        btn.setAttribute(`aria-pressed`, selecionado ? `true` : `false`);
-        btn.onclick = function() {
-          aoSelecionarParticipante(nome, true);
-        };
-
-        const dot = document.createElement(`span`);
-        dot.className = `strip-cell-dot`;
-        dot.setAttribute(`aria-hidden`, `true`);
-
-        const text = document.createElement(`span`);
-        text.textContent = nome;
-
-        btn.appendChild(dot);
-        btn.appendChild(text);
-        container.appendChild(btn);
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-board-state">
+            <h3>Nenhum resultado encontrado</h3>
+            <p>Nenhum participante ou presente corresponde ao filtro atual.</p>
+            <button type="button" class="btn btn-secondary" onclick="limparFiltrosMural()">
+              Mostrar todos os participantes
+            </button>
+          </div>
+        `;
+        return;
       }
 
-      atualizarContadoresFiltros(publicadas);
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const item = filtered[i];
+        const name = item.name;
+        const tip = item.tip;
+        const isSelected = appState.selectedName === name;
+
+        const cardClasses = [`tip-card`];
+        if (isSelected) cardClasses.push(`is-mine`);
+        if (!tip) cardClasses.push(`is-pending`);
+
+        let statusBadge = `<span class="status-tag is-waiting">Aguardando</span>`;
+        if (isSelected && tip) {
+          statusBadge = `<span class="status-tag is-mine-tag">Selecionado</span>`;
+        } else if (tip) {
+          statusBadge = `<span class="status-tag is-ready">Dica pronta</span>`;
+        }
+
+        let bodyHtml = `<p class="tip-empty-text">Ainda não escreveu a dica deste Natal.</p>`;
+        let metaHtml = ``;
+        let footerHtml = `
+          <button type="button" class="card-action-btn" onclick="selecionarParticipante('${escapeHtml(name)}')">
+            <i data-lucide="pencil" aria-hidden="true"></i>
+            <span>Escrever dica</span>
+          </button>
+        `;
+
+        if (tip) {
+          bodyHtml = `<p class="tip-body">${escapeHtml(tip.dica)}</p>`;
+
+          const metaPills = [];
+          if (tip.tamanho) {
+            metaPills.push(`<span class="meta-pill">Tamanho: ${escapeHtml(tip.tamanho)}</span>`);
+          }
+          if (tip.estilo) {
+            metaPills.push(`<span class="meta-pill">Estilo: ${escapeHtml(tip.estilo)}</span>`);
+          }
+          if (tip.evitar) {
+            metaPills.push(`<span class="meta-pill">Obs.: ${escapeHtml(tip.evitar)}</span>`);
+          }
+
+          if (metaPills.length > 0) {
+            metaHtml = `<div class="tip-meta-tags">${metaPills.join(``)}</div>`;
+          }
+
+          footerHtml = `
+            <button type="button" class="card-action-btn" onclick="selecionarParticipante('${escapeHtml(name)}')">
+              <i data-lucide="pencil" aria-hidden="true"></i>
+              <span>Editar dica</span>
+            </button>
+            <button type="button" class="card-action-btn is-secondary" onclick="copiarDicaParticipante('${escapeHtml(name)}', this)">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>Copiar dica</span>
+            </button>
+          `;
+        }
+
+        const timeLabel = tip && tip.atualizadoEm
+          ? `Atualizado em ${formatDatePtBr(tip.atualizadoEm)}`
+          : `Ainda sem sugestão`;
+
+        html += `
+          <article class="${cardClasses.join(` `)}" style="animation-delay: ${Math.min(i * 40, 320)}ms;">
+            <div>
+              <div class="tip-card-top">
+                <div class="person-identity">
+                  <div class="avatar-ornament" aria-hidden="true">${escapeHtml(getInitials(name))}</div>
+                  <div>
+                    <h3 class="person-name">${escapeHtml(name)}</h3>
+                    <p class="person-time">${escapeHtml(timeLabel)}</p>
+                  </div>
+                </div>
+                ${statusBadge}
+              </div>
+              <div style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);">
+                ${bodyHtml}
+                ${metaHtml}
+              </div>
+            </div>
+            <div class="tip-card-footer">
+              ${footerHtml}
+            </div>
+          </article>
+        `;
+      }
+
+      grid.innerHTML = html;
+      refreshIcons();
     }
 
-    function atualizarContadoresFiltros(publicadas) {
-      const pendentes = PARTICIPANTES.length - publicadas;
-      const btnAll = document.getElementById(`filter-all`);
-      const btnReady = document.getElementById(`filter-ready`);
-      const btnWait = document.getElementById(`filter-waiting`);
-      if (btnAll) btnAll.textContent = `Todos (${PARTICIPANTES.length})`;
-      if (btnReady) btnReady.textContent = `Com dica (${publicadas})`;
-      if (btnWait) btnWait.textContent = `Aguardando (${pendentes})`;
-    }
-
-    function aoSelecionarParticipante(nome, rolarParaFormulario) {
-      appState.participanteSelecionado = PARTICIPANTES.indexOf(nome) !== -1 ? nome : ``;
+    function syncFormWithSelection() {
       const select = document.getElementById(`participant-select`);
-      if (select) select.value = appState.participanteSelecionado;
-
       const textarea = document.getElementById(`tip-textarea`);
       const sizeInput = document.getElementById(`size-input`);
       const styleInput = document.getElementById(`style-input`);
       const avoidInput = document.getElementById(`avoid-input`);
+      const statusHint = document.getElementById(`selected-status-hint`);
       const submitLabel = document.getElementById(`btn-submit-label`);
-      const hintLabel = document.getElementById(`selected-status-hint`);
       const removeBtn = document.getElementById(`btn-remove-tip`);
       const removeLabel = document.getElementById(`btn-remove-label`);
 
-      ocultarFeedback(`form-feedback`);
+      const name = appState.selectedName;
+      if (select) select.value = name || ``;
+
+      const existing = name ? appState.tips[name] : null;
+
+      if (textarea) textarea.value = existing ? existing.dica : ``;
+      if (sizeInput) sizeInput.value = existing ? existing.tamanho : ``;
+      if (styleInput) styleInput.value = existing ? existing.estilo : ``;
+      if (avoidInput) avoidInput.value = existing ? existing.evitar : ``;
+
+      if (statusHint) {
+        if (!name) {
+          statusHint.textContent = `9 participantes`;
+        } else if (existing) {
+          statusHint.textContent = `Editando dica`;
+        } else {
+          statusHint.textContent = `Nova dica`;
+        }
+      }
+
+      if (submitLabel) {
+        submitLabel.textContent = existing ? `Salvar alterações` : `Publicar minha dica`;
+      }
 
       if (removeBtn) {
+        removeBtn.style.display = existing ? `inline-flex` : `none`;
         removeBtn.dataset.armed = `false`;
       }
       if (removeLabel) {
         removeLabel.textContent = `Remover dica`;
       }
 
-      const registro = appState.participanteSelecionado ? appState.dicas[appState.participanteSelecionado] : null;
-      const temDica = Boolean(registro && registro.dica);
-
-      if (textarea) textarea.value = temDica ? registro.dica : ``;
-      if (sizeInput) sizeInput.value = temDica && registro.tamanho ? registro.tamanho : ``;
-      if (styleInput) styleInput.value = temDica && registro.estilo ? registro.estilo : ``;
-      if (avoidInput) avoidInput.value = temDica && registro.evitar ? registro.evitar : ``;
-
-      if (submitLabel) {
-        submitLabel.textContent = temDica ? `Atualizar minha dica` : `Publicar minha dica`;
-      }
-      if (hintLabel) {
-        if (!appState.participanteSelecionado) {
-          hintLabel.textContent = `${PARTICIPANTES.length} participantes`;
-        } else {
-          hintLabel.textContent = temDica ? `Editando dica existente` : `Sem dica cadastrada`;
-        }
-      }
-      if (removeBtn) {
-        removeBtn.style.display = temDica ? `inline-flex` : `none`;
-      }
-
       atualizarContadorCaracteres();
-      renderizarFaixaFamilia();
-      renderizarMural();
-      persistirEstado();
+    }
 
-      if (rolarParaFormulario && appState.participanteSelecionado) {
-        const panel = document.getElementById(`editor-panel`);
-        if (panel && window.innerWidth <= 920) {
-          panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+    function renderNotepadContent() {
+      const listEl = document.getElementById(`notepad-list`);
+      const subtitleEl = document.getElementById(`notepad-subtitle`);
+      if (!listEl) return;
+
+      let readyCount = 0;
+      let html = ``;
+
+      for (let i = 0; i < PARTICIPANTES.length; i++) {
+        const name = PARTICIPANTES[i];
+        const tip = appState.tips[name] || null;
+        if (tip) readyCount++;
+
+        const entryClass = tip ? `notepad-entry is-ready` : `notepad-entry is-waiting`;
+        const statusText = tip
+          ? `<span class="status-tag is-ready">Anotado</span>`
+          : `<span class="status-tag is-waiting">Aguardando</span>`;
+
+        let contentHtml = `<p class="notepad-tip-pending">Ainda não registrou nenhuma dica de presente.</p>`;
+        if (tip) {
+          const extras = [];
+          if (tip.tamanho) extras.push(`<span class="meta-pill">Tamanho: ${escapeHtml(tip.tamanho)}</span>`);
+          if (tip.estilo) extras.push(`<span class="meta-pill">Cor / Estilo: ${escapeHtml(tip.estilo)}</span>`);
+          if (tip.evitar) extras.push(`<span class="meta-pill">Preferências: ${escapeHtml(tip.evitar)}</span>`);
+
+          contentHtml = `
+            <p class="notepad-tip-text">${escapeHtml(tip.dica)}</p>
+            ${extras.length > 0 ? `<div class="notepad-details">${extras.join(``)}</div>` : ``}
+          `;
         }
-        if (textarea) {
-          textarea.focus();
-        }
+
+        html += `
+          <div class="${entryClass}">
+            <div class="notepad-entry-top">
+              <span class="notepad-person">
+                <span class="notepad-index">${i + 1}</span>
+                <span>${escapeHtml(name)}</span>
+              </span>
+              ${statusText}
+            </div>
+            ${contentHtml}
+          </div>
+        `;
       }
+
+      listEl.innerHTML = html;
+
+      if (subtitleEl) {
+        subtitleEl.textContent = `${readyCount} de ${PARTICIPANTES.length} participantes já deixaram suas dicas de presente.`;
+      }
+    }
+
+    function renderAll() {
+      populateParticipantSelect();
+      renderStrip();
+      renderBoard();
+      renderNotepadContent();
+    }
+
+    function selecionarParticipante(name) {
+      const valid = normalizeParticipantName(name);
+      appState.selectedName = valid;
+      clearFeedback();
+      syncFormWithSelection();
+      renderStrip();
+      renderBoard();
+      persistLocalState();
+
+      const editor = document.getElementById(`editor-panel`);
+      const textarea = document.getElementById(`tip-textarea`);
+      if (editor && window.innerWidth <= 920) {
+        editor.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      if (textarea && valid) {
+        textarea.focus();
+      }
+    }
+
+    function aoSelecionarParticipante(value) {
+      selecionarParticipante(value);
     }
 
     function atualizarContadorCaracteres() {
@@ -1844,16 +2301,12 @@ function doPost(e) {
       counter.textContent = `${textarea.value.length} / 280`;
     }
 
-    function adicionarIdeia(textoIdeia) {
+    function adicionarIdeia(texto) {
       const textarea = document.getElementById(`tip-textarea`);
       if (!textarea) return;
-      const atual = textarea.value.trim();
-      const novo = atual ? `${atual}; ${textoIdeia}` : textoIdeia;
-      if (novo.length > 280) {
-        mostrarFeedback(`form-feedback`, `O campo atingiu o limite de 280 caracteres. Enxugue um pouco o texto antes de adicionar outra ideia.`, `info`);
-        return;
-      }
-      textarea.value = novo;
+      const current = textarea.value.trim();
+      const next = current ? `${current}; ${texto}` : texto;
+      textarea.value = next.slice(0, 280);
       atualizarContadorCaracteres();
       textarea.focus();
     }
@@ -1863,34 +2316,18 @@ function doPost(e) {
       const sizeInput = document.getElementById(`size-input`);
       const styleInput = document.getElementById(`style-input`);
       const avoidInput = document.getElementById(`avoid-input`);
+
       if (textarea) textarea.value = ``;
       if (sizeInput) sizeInput.value = ``;
       if (styleInput) styleInput.value = ``;
       if (avoidInput) avoidInput.value = ``;
-      atualizarContadorCaracteres();
-      ocultarFeedback(`form-feedback`);
-    }
 
-    async function enviarParaAppsScript(payload) {
-      if (!appState.gasUrl) return { skipped: true };
-      try {
-        const resp = await fetch(appState.gasUrl, {
-          method: `POST`,
-          headers: { 'Content-Type': `text/plain;charset=utf-8` },
-          body: JSON.stringify(payload)
-        });
-        if (!resp.ok) {
-          return { ok: false, reason: `HTTP ${resp.status}` };
-        }
-        return { ok: true };
-      } catch (err) {
-        return { ok: false, blocked: true };
-      }
+      atualizarContadorCaracteres();
+      clearFeedback();
     }
 
     async function salvarMinhaDica(event) {
       if (event) event.preventDefault();
-      ocultarFeedback(`form-feedback`);
 
       const select = document.getElementById(`participant-select`);
       const textarea = document.getElementById(`tip-textarea`);
@@ -1899,735 +2336,280 @@ function doPost(e) {
       const avoidInput = document.getElementById(`avoid-input`);
       const submitBtn = document.getElementById(`btn-submit-tip`);
 
-      const nome = select ? select.value.trim() : ``;
-      const dica = textarea ? textarea.value.trim() : ``;
-      const tamanho = sizeInput ? sizeInput.value.trim() : ``;
-      const estilo = styleInput ? styleInput.value.trim() : ``;
-      const evitar = avoidInput ? avoidInput.value.trim() : ``;
-
-      if (!nome || PARTICIPANTES.indexOf(nome) === -1) {
-        mostrarFeedback(`form-feedback`, `Escolha seu nome na lista antes de publicar sua dica de presente.`, `error`);
+      const name = normalizeParticipantName(select ? select.value : appState.selectedName);
+      if (!name) {
+        showFeedback(`error`, `Por favor, selecione o seu nome antes de publicar a dica.`);
         if (select) select.focus();
         return;
       }
 
-      if (dica.length < 3) {
-        mostrarFeedback(`form-feedback`, `Escreva pelo menos 3 caracteres contando o que você gostaria de ganhar.`, `error`);
+      const tipText = textarea ? textarea.value.trim() : ``;
+      if (tipText.length < 2) {
+        showFeedback(`error`, `Escreva pelo menos uma ideia de presente para ajudar seu amigo secreto.`);
         if (textarea) textarea.focus();
         return;
       }
 
-      if (submitBtn) submitBtn.disabled = true;
-      atualizarStatusSync(`Salvando dica…`, `loading`);
-
-      const agoraIso = new Date().toISOString();
-      const registro = {
-        dica: dica,
-        tamanho: tamanho,
-        estilo: estilo,
-        evitar: evitar,
-        atualizadoEm: agoraIso
+      const newEntry = {
+        dica: tipText.slice(0, 280),
+        tamanho: sizeInput ? sizeInput.value.trim().slice(0, 40) : ``,
+        estilo: styleInput ? styleInput.value.trim().slice(0, 40) : ``,
+        evitar: avoidInput ? avoidInput.value.trim().slice(0, 60) : ``,
+        atualizadoEm: new Date().toISOString()
       };
 
-      appState.dicas[nome] = registro;
-      appState.participanteSelecionado = nome;
+      if (submitBtn) submitBtn.disabled = true;
+      setSyncStatus(`loading`, `Salvando dica…`);
 
-      await persistirEstado();
-      popularSelectParticipantes();
-      aoSelecionarParticipante(nome, false);
+      appState.selectedName = name;
+      appState.tips[name] = newEntry;
+      await persistLocalState();
 
-      let avisoExtra = ``;
-      if (appState.gasUrl) {
-        const resGas = await enviarParaAppsScript({
-          action: `upsert`,
-          participante: nome,
-          dica: registro.dica,
-          tamanho: registro.tamanho,
-          estilo: registro.estilo,
-          evitar: registro.evitar,
-          atualizadoEm: registro.atualizadoEm
-        });
-        if (resGas.ok) {
-          avisoExtra = ` Também sincronizada com o Google Apps Script.`;
-          atualizarStatusSync(`Sincronizado com Apps Script`, `ok`);
-        } else {
-          avisoExtra = ` Salva no portal (o envio externo ao Apps Script ficou restrito pelo navegador).`;
-          atualizarStatusSync(`Salvo no portal`, `ok`);
-        }
-      } else {
-        atualizarStatusSync(`Dica salva às ${formatarDataHora(agoraIso)}`, `ok`);
+      try {
+        await sendTipToSheet(`upsert`, name, newEntry);
+        setSyncStatus(`ready`, endpointConfigurado() ? `Lista atualizada` : `Lista pronta`);
+        showFeedback(`success`, `Dica de ${name} publicada com sucesso!`);
+      } catch (err) {
+        setSyncStatus(`error`, `Salvo no portal`);
+        showFeedback(`info`, `Dica de ${name} salva aqui no portal. Tente clicar em Atualizar mais tarde para sincronizar.`);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        syncFormWithSelection();
+        renderAll();
       }
-
-      mostrarFeedback(`form-feedback`, `Dica de ${nome} publicada com sucesso!${avisoExtra}`, `success`);
-      if (submitBtn) submitBtn.disabled = false;
     }
 
     async function removerDicaSelecionada(btn) {
-      const nome = appState.participanteSelecionado;
-      if (!nome || !appState.dicas[nome]) return;
+      const name = normalizeParticipantName(appState.selectedName);
+      if (!name || !appState.tips[name]) return;
 
-      const label = document.getElementById(`btn-remove-label`);
-      if (btn.dataset.armed !== `true`) {
+      if (btn && btn.dataset.armed !== `true`) {
         btn.dataset.armed = `true`;
-        if (label) label.textContent = `Confirmar remoção`;
+        const label = document.getElementById(`btn-remove-label`);
+        if (label) label.textContent = `Confirmar remoção?`;
         return;
       }
 
-      btn.dataset.armed = `false`;
-      if (label) label.textContent = `Remover dica`;
+      if (btn) btn.disabled = true;
+      setSyncStatus(`loading`, `Removendo dica…`);
 
-      delete appState.dicas[nome];
-      await persistirEstado();
+      delete appState.tips[name];
+      await persistLocalState();
 
-      if (appState.gasUrl) {
-        await enviarParaAppsScript({ action: `delete`, participante: nome });
+      try {
+        await sendTipToSheet(`delete`, name, null);
+        setSyncStatus(`ready`, endpointConfigurado() ? `Lista atualizada` : `Lista pronta`);
+        showFeedback(`info`, `A dica de ${name} foi removida do mural.`);
+      } catch (err) {
+        setSyncStatus(`error`, `Removida no portal`);
+        showFeedback(`info`, `A dica de ${name} foi removida aqui no portal.`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.dataset.armed = `false`;
+        }
+        syncFormWithSelection();
+        renderAll();
       }
-
-      popularSelectParticipantes();
-      aoSelecionarParticipante(nome, false);
-      atualizarStatusSync(`Dica removida`, `ok`);
-      mostrarFeedback(`form-feedback`, `A dica de ${nome} foi removida da lista.`, `info`);
     }
 
-    function aoMudarBusca(valor) {
-      appState.busca = String(valor || ``).trim().toLowerCase();
-      renderizarMural();
+    function aoMudarBusca(value) {
+      appState.search = String(value || ``);
+      renderBoard();
     }
 
-    function definirFiltro(novoFiltro) {
-      appState.filtro = novoFiltro;
+    function definirFiltro(filterKey) {
+      appState.filter = filterKey;
+
       const pills = {
         todos: document.getElementById(`filter-all`),
         publicadas: document.getElementById(`filter-ready`),
         pendentes: document.getElementById(`filter-waiting`)
       };
-      for (const chave in pills) {
-        if (Object.prototype.hasOwnProperty.call(pills, chave) && pills[chave]) {
-          pills[chave].classList.toggle(`is-active`, chave === novoFiltro);
+
+      const keys = Object.keys(pills);
+      for (let i = 0; i < keys.length; i++) {
+        const el = pills[keys[i]];
+        if (el) {
+          el.classList.toggle(`is-active`, keys[i] === filterKey);
         }
       }
-      persistirEstado();
-      renderizarMural();
+
+      renderBoard();
     }
 
-    function criarMetaPill(rotulo, valor) {
-      const span = document.createElement(`span`);
-      span.className = `meta-pill`;
-      span.textContent = `${rotulo}: ${valor}`;
-      return span;
+    function limparFiltrosMural() {
+      const searchInput = document.getElementById(`search-input`);
+      if (searchInput) searchInput.value = ``;
+      appState.search = ``;
+      definirFiltro(`todos`);
     }
 
-    async function copiarTextoAreaTransferencia(texto, botaoEl) {
-      let copiado = false;
+    async function copiarTexto(texto) {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-        try {
-          await navigator.clipboard.writeText(texto);
-          copiado = true;
-        } catch (err) {
-          copiado = false;
-        }
+        await navigator.clipboard.writeText(texto);
+        return true;
       }
-      if (!copiado) {
-        const temp = document.createElement(`textarea`);
-        temp.value = texto;
-        temp.setAttribute(`readonly`, ``);
-        temp.style.position = `absolute`;
-        temp.style.left = `-9999px`;
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          copiado = document.execCommand(`copy`);
-        } catch (err) {
-          copiado = false;
-        }
-        document.body.removeChild(temp);
-      }
-
-      if (botaoEl) {
-        const label = botaoEl.querySelector(`.copy-label`);
-        const textoOriginal = label ? label.textContent : botaoEl.textContent;
-        if (label) label.textContent = copiado ? `Copiado!` : `Selecione e copie`;
-        else botaoEl.textContent = copiado ? `Copiado!` : `Selecione e copie`;
-        setTimeout(function() {
-          if (label) label.textContent = textoOriginal;
-          else botaoEl.textContent = textoOriginal;
-        }, 1800);
-      }
+      const temp = document.createElement(`textarea`);
+      temp.value = texto;
+      temp.setAttribute(`readonly`, `true`);
+      temp.style.position = `fixed`;
+      temp.style.opacity = `0`;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand(`copy`);
+      document.body.removeChild(temp);
+      return true;
     }
 
-    function renderizarMural() {
-      const grid = document.getElementById(`tips-grid`);
-      if (!grid) return;
-      grid.innerHTML = ``;
+    async function copiarDicaParticipante(name, btnEl) {
+      const tip = appState.tips[name];
+      if (!tip) return;
 
-      const busca = appState.busca;
-      const filtro = appState.filtro;
+      const lines = [`Amigo Secreto 2026 — ${name}`, `Presente: ${tip.dica}`];
+      if (tip.tamanho) lines.push(`Tamanho / N.º: ${tip.tamanho}`);
+      if (tip.estilo) lines.push(`Cor / Estilo: ${tip.estilo}`);
+      if (tip.evitar) lines.push(`Preferências: ${tip.evitar}`);
 
-      const listaFiltrada = PARTICIPANTES.filter(function(nome) {
-        const reg = appState.dicas[nome];
-        const temDica = Boolean(reg && reg.dica);
-        if (filtro === `publicadas` && !temDica) return false;
-        if (filtro === `pendentes` && temDica) return false;
-        if (!busca) return true;
-
-        const textoCompleto = [
-          nome,
-          reg ? reg.dica : ``,
-          reg ? reg.tamanho : ``,
-          reg ? reg.estilo : ``,
-          reg ? reg.evitar : ``
-        ].join(` `).toLowerCase();
-
-        return textoCompleto.indexOf(busca) !== -1;
-      });
-
-      if (listaFiltrada.length === 0) {
-        const empty = document.createElement(`div`);
-        empty.className = `empty-board-state`;
-
-        const h3 = document.createElement(`h3`);
-        h3.textContent = `Nenhum participante encontrado`;
-        const p = document.createElement(`p`);
-        p.textContent = `Não encontramos resultados para o filtro ou termo pesquisado.`;
-
-        const resetBtn = document.createElement(`button`);
-        resetBtn.type = `button`;
-        resetBtn.className = `btn btn-secondary`;
-        resetBtn.textContent = `Mostrar todos os 9 participantes`;
-        resetBtn.onclick = function() {
-          const searchEl = document.getElementById(`search-input`);
-          if (searchEl) searchEl.value = ``;
-          appState.busca = ``;
-          definirFiltro(`todos`);
-        };
-
-        empty.appendChild(h3);
-        empty.appendChild(p);
-        empty.appendChild(resetBtn);
-        grid.appendChild(empty);
-        return;
-      }
-
-      for (let i = 0; i < listaFiltrada.length; i++) {
-        const nome = listaFiltrada[i];
-        const reg = appState.dicas[nome];
-        const temDica = Boolean(reg && reg.dica);
-        const selecionado = appState.participanteSelecionado === nome;
-
-        const card = document.createElement(`article`);
-        card.className = `tip-card`;
-        if (!temDica) card.classList.add(`is-pending`);
-        if (selecionado) card.classList.add(`is-mine`);
-        card.style.animationDelay = `${Math.min(i * 45, 360)}ms`;
-
-        const top = document.createElement(`div`);
-        top.className = `tip-card-top`;
-
-        const identity = document.createElement(`div`);
-        identity.className = `person-identity`;
-
-        const avatar = document.createElement(`div`);
-        avatar.className = `avatar-ornament`;
-        avatar.setAttribute(`aria-hidden`, `true`);
-        avatar.textContent = obterIniciais(nome);
-
-        const info = document.createElement(`div`);
-        const nameEl = document.createElement(`h3`);
-        nameEl.className = `person-name`;
-        nameEl.textContent = nome;
-
-        const timeEl = document.createElement(`p`);
-        timeEl.className = `person-time`;
-        timeEl.textContent = temDica
-          ? `Atualizado em ${formatarDataHora(reg.atualizadoEm)}`
-          : `Aguardando sugestão`;
-
-        info.appendChild(nameEl);
-        info.appendChild(timeEl);
-        identity.appendChild(avatar);
-        identity.appendChild(info);
-
-        const badge = document.createElement(`span`);
-        badge.className = `status-tag`;
-        if (selecionado) {
-          badge.classList.add(`is-mine-tag`);
-          badge.textContent = `Selecionado`;
-        } else if (temDica) {
-          badge.classList.add(`is-ready`);
-          badge.textContent = `Dica pronta`;
-        } else {
-          badge.classList.add(`is-waiting`);
-          badge.textContent = `Aguardando`;
-        }
-
-        top.appendChild(identity);
-        top.appendChild(badge);
-        card.appendChild(top);
-
-        if (temDica) {
-          const bodyP = document.createElement(`p`);
-          bodyP.className = `tip-body`;
-          bodyP.textContent = reg.dica;
-          card.appendChild(bodyP);
-
-          if (reg.tamanho || reg.estilo || reg.evitar) {
-            const metaWrap = document.createElement(`div`);
-            metaWrap.className = `tip-meta-tags`;
-            if (reg.tamanho) metaWrap.appendChild(criarMetaPill(`Tam./N.º`, reg.tamanho));
-            if (reg.estilo) metaWrap.appendChild(criarMetaPill(`Estilo`, reg.estilo));
-            if (reg.evitar) metaWrap.appendChild(criarMetaPill(`Obs.`, reg.evitar));
-            card.appendChild(metaWrap);
-          }
-        } else {
-          const emptyP = document.createElement(`p`);
-          emptyP.className = `tip-empty-text`;
-          emptyP.textContent = `${nome} ainda não publicou uma dica de presente.`;
-          card.appendChild(emptyP);
-        }
-
-        const footer = document.createElement(`div`);
-        footer.className = `tip-card-footer`;
-
-        const editBtn = document.createElement(`button`);
-        editBtn.type = `button`;
-        editBtn.className = `card-action-btn`;
-        editBtn.innerHTML = `<i data-lucide="pencil" aria-hidden="true"></i><span>${temDica ? `Editar dica` : `Adicionar dica`}</span>`;
-        editBtn.onclick = function() {
-          aoSelecionarParticipante(nome, true);
-        };
-        footer.appendChild(editBtn);
-
-        if (temDica) {
-          const copyBtn = document.createElement(`button`);
-          copyBtn.type = `button`;
-          copyBtn.className = `card-action-btn is-secondary`;
-          copyBtn.innerHTML = `<i data-lucide="copy" aria-hidden="true"></i><span class="copy-label">Copiar dica</span>`;
-          copyBtn.onclick = function() {
-            const detalhes = [
-              `Amigo Secreto 2026 — ${nome}`,
-              `Sugestão: ${reg.dica}`,
-              reg.tamanho ? `Tamanho/N.º: ${reg.tamanho}` : ``,
-              reg.estilo ? `Cor/Estilo: ${reg.estilo}` : ``,
-              reg.evitar ? `Obs.: ${reg.evitar}` : ``
-            ].filter(Boolean).join(`\n`);
-            copiarTextoAreaTransferencia(detalhes, copyBtn);
-          };
-          footer.appendChild(copyBtn);
-        }
-
-        card.appendChild(footer);
-        grid.appendChild(card);
-      }
-
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-    }
-
-    function ehUrlSeguraWebApp(urlTexto) {
-      if (!urlTexto) return false;
       try {
-        const parsed = new URL(urlTexto);
-        return parsed.protocol === `https:`;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function atualizarTagModoGas() {
-      const tag = document.getElementById(`gas-mode-tag`);
-      if (!tag) return;
-      if (appState.gasUrl) {
-        tag.textContent = `Apps Script configurado`;
-        tag.className = `status-tag is-ready`;
-      } else {
-        tag.textContent = `Salvo no portal`;
-        tag.className = `status-tag is-waiting`;
-      }
-    }
-
-    async function sincronizarComAppsScript() {
-      if (!appState.gasUrl) {
-        atualizarStatusSync(`Lista atualizada`, `ok`);
-        return false;
-      }
-      atualizarStatusSync(`Sincronizando…`, `loading`);
-      try {
-        const resp = await fetch(appState.gasUrl, { method: `GET` });
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status}`);
-        }
-        const data = await resp.json();
-        if (data && data.ok && data.dicas && typeof data.dicas === `object`) {
-          for (let i = 0; i < PARTICIPANTES.length; i++) {
-            const nome = PARTICIPANTES[i];
-            if (data.dicas[nome] && data.dicas[nome].dica) {
-              appState.dicas[nome] = {
-                dica: String(data.dicas[nome].dica || ``),
-                tamanho: String(data.dicas[nome].tamanho || ``),
-                estilo: String(data.dicas[nome].estilo || ``),
-                evitar: String(data.dicas[nome].evitar || ``),
-                atualizadoEm: String(data.dicas[nome].atualizadoEm || new Date().toISOString())
-              };
-            }
+        await copiarTexto(lines.join(`\n`));
+        if (btnEl) {
+          const span = btnEl.querySelector(`span`);
+          if (span) {
+            const old = span.textContent;
+            span.textContent = `Copiado!`;
+            setTimeout(function () {
+              span.textContent = old;
+            }, 1800);
           }
-          await persistirEstado();
-          popularSelectParticipantes();
-          renderizarFaixaFamilia();
-          renderizarMural();
-          atualizarStatusSync(`Sincronizado com Apps Script`, `ok`);
-          return true;
         }
-        atualizarStatusSync(`Resposta inválida do script`, `error`);
-        return false;
       } catch (err) {
-        atualizarStatusSync(`Modo local ativo`, `ok`);
-        return false;
+        showFeedback(`info`, `Dica pronta para leitura no cartão de ${name}.`);
       }
     }
 
-    async function salvarESincronizarGas() {
-      const input = document.getElementById(`gas-url-input`);
-      const valor = input ? input.value.trim() : ``;
-      ocultarFeedback(`gas-feedback`);
-
-      if (!valor) {
-        mostrarFeedback(`gas-feedback`, `Cole o endereço /exec gerado na implantação do Google Apps Script.`, `error`);
-        return;
+    function abrirBlocoDeNotas() {
+      renderNotepadContent();
+      const modal = document.getElementById(`notepad-modal`);
+      const statusEl = document.getElementById(`notepad-copy-status`);
+      if (statusEl) statusEl.textContent = ``;
+      if (modal) {
+        modal.classList.add(`is-open`);
       }
+      const closeBtn = document.getElementById(`btn-close-notepad`);
+      if (closeBtn) closeBtn.focus();
+      refreshIcons();
+    }
 
-      if (!ehUrlSeguraWebApp(valor)) {
-        mostrarFeedback(`gas-feedback`, `Informe um endereço seguro completo começando com protocolo HTTPS.`, `error`);
-        return;
+    function fecharBlocoDeNotas() {
+      const modal = document.getElementById(`notepad-modal`);
+      if (modal) {
+        modal.classList.remove(`is-open`);
       }
+      const triggerBtn = document.getElementById(`btn-view-all-tips`);
+      if (triggerBtn) triggerBtn.focus();
+    }
 
-      appState.gasUrl = valor;
-      await persistirEstado();
-      atualizarTagModoGas();
-
-      const ok = await sincronizarComAppsScript();
-      if (ok) {
-        mostrarFeedback(`gas-feedback`, `Conexão verificada e dicas sincronizadas com o Google Apps Script!`, `success`);
-      } else {
-        mostrarFeedback(
-          `gas-feedback`,
-          `Endereço salvo na configuração! Neste visualizador isolado as chamadas externas podem ser bloqueadas por segurança; ao abrir fora da pré-visualização a sincronização funcionará automaticamente, e suas dicas continuam salvas aqui.`,
-          `info`
-        );
+    function aoClicarFundoModal(event) {
+      const modal = document.getElementById(`notepad-modal`);
+      if (modal && event.target === modal) {
+        fecharBlocoDeNotas();
       }
     }
 
-    async function limparConfigGas() {
-      appState.gasUrl = ``;
-      const input = document.getElementById(`gas-url-input`);
-      if (input) input.value = ``;
-      await persistirEstado();
-      atualizarTagModoGas();
-      atualizarStatusSync(`Modo local ativo`, `ok`);
-      mostrarFeedback(`gas-feedback`, `Integração externa desconectada. O portal continua salvando normalmente.`, `info`);
+    async function copiarBlocoDeNotas() {
+      const statusEl = document.getElementById(`notepad-copy-status`);
+      const lines = [`=== BLOCO DE NOTAS NATALINO · AMIGO SECRETO 2026 ===`, ``];
+
+      for (let i = 0; i < PARTICIPANTES.length; i++) {
+        const name = PARTICIPANTES[i];
+        const tip = appState.tips[name];
+        lines.push(`${i + 1}. ${name}`);
+        if (tip) {
+          lines.push(`   Dica: ${tip.dica}`);
+          if (tip.tamanho) lines.push(`   Tamanho/N.º: ${tip.tamanho}`);
+          if (tip.estilo) lines.push(`   Cor/Estilo: ${tip.estilo}`);
+          if (tip.evitar) lines.push(`   Preferências: ${tip.evitar}`);
+        } else {
+          lines.push(`   (Ainda sem dica publicada)`);
+        }
+        lines.push(``);
+      }
+
+      try {
+        await copiarTexto(lines.join(`\n`));
+        if (statusEl) statusEl.textContent = `Lista copiada para a área de transferência!`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Não foi possível copiar automaticamente neste navegador.`;
+      }
     }
 
     async function atualizarListaAgora() {
       const btn = document.getElementById(`btn-refresh`);
       if (btn) btn.disabled = true;
-
-      if (appState.gasUrl) {
-        await sincronizarComAppsScript();
-      } else if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        atualizarStatusSync(`Atualizando…`, `loading`);
-        const saved = await window.notebookAppApi.getAppState();
-        if (saved && saved.dicas) {
-          appState.dicas = saved.dicas;
-        }
-        popularSelectParticipantes();
-        renderizarFaixaFamilia();
-        renderizarMural();
-        atualizarStatusSync(`Lista atualizada`, `ok`);
+      if (endpointConfigurado()) {
+        await fetchSheetTips(true);
+      } else {
+        await loadInitialState();
+        renderAll();
+        syncFormWithSelection();
+        setSyncStatus(`ready`, `Lista atualizada`);
+        showFeedback(`info`, `Lista atualizada com as dicas salvas.`);
       }
-
       if (btn) btn.disabled = false;
     }
 
-    function copiarCodigoGas() {
-      const btn = document.getElementById(`btn-copy-gas`);
-      copiarTextoAreaTransferencia(CODIGO_APPS_SCRIPT, btn);
-    }
-
-    function baixarArquivoTexto(conteudo, nomeArquivo, tipo) {
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: conteudo,
-          contentType: tipo,
-          encoding: `UTF-8`,
-          filename: nomeArquivo
-        });
-        return;
+    async function sairDaPagina() {
+      await persistLocalState();
+      try {
+        window.close();
+      } catch (err) {
+        // Ignora caso o navegador impeça o fechamento automático da aba
       }
-      const blob = new Blob([conteudo], { type: `${tipo};charset=utf-8` });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement(`a`);
-      a.href = url;
-      a.download = nomeArquivo;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function exportarJson() {
-      const pacote = {
-        evento: `Amigo Secreto da Família 2026`,
-        exportadoEm: new Date().toISOString(),
-        participantes: PARTICIPANTES,
-        dicas: appState.dicas
-      };
-      baixarArquivoTexto(JSON.stringify(pacote, null, 2), `amigo-secreto-2026-dicas.json`, `text/plain`);
-      mostrarFeedback(`gas-feedback`, `Backup JSON exportado com sucesso.`, `success`);
-    }
-
-    function escaparCsv(valor) {
-      const texto = String(valor || ``).replace(/"/g, `""`);
-      return `"${texto}"`;
-    }
-
-    function exportarCsv() {
-      const linhas = [`Participante,Dica,Tamanho,Estilo,Observacao,AtualizadoEm`];
-      for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const nome = PARTICIPANTES[i];
-        const reg = appState.dicas[nome] || {};
-        linhas.push([
-          escaparCsv(nome),
-          escaparCsv(reg.dica || ``),
-          escaparCsv(reg.tamanho || ``),
-          escaparCsv(reg.estilo || ``),
-          escaparCsv(reg.evitar || ``),
-          escaparCsv(reg.atualizadoEm || ``)
-        ].join(`,`));
+      const exitOverlay = document.getElementById(`exit-overlay`);
+      if (exitOverlay) {
+        exitOverlay.classList.add(`is-open`);
       }
-      baixarArquivoTexto(linhas.join(`\n`), `amigo-secreto-2026-dicas.csv`, `text/csv`);
+      refreshIcons();
     }
 
-    function abrirImportadorJson() {
-      const input = document.getElementById(`import-json-input`);
-      if (input) input.click();
-    }
-
-    function importarJsonArquivo(inputEl) {
-      if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
-      const arquivo = inputEl.files[0];
-      const reader = new FileReader();
-      reader.onload = async function(ev) {
-        try {
-          const parsed = JSON.parse(String(ev.target.result || `{}`));
-          const fonte = parsed && parsed.dicas ? parsed.dicas : parsed;
-          if (!fonte || typeof fonte !== `object`) {
-            mostrarFeedback(`gas-feedback`, `Arquivo JSON inválido para restauração.`, `error`);
-            return;
-          }
-          let importadas = 0;
-          for (let i = 0; i < PARTICIPANTES.length; i++) {
-            const nome = PARTICIPANTES[i];
-            if (fonte[nome] && fonte[nome].dica) {
-              appState.dicas[nome] = {
-                dica: String(fonte[nome].dica).slice(0, 280),
-                tamanho: String(fonte[nome].tamanho || ``).slice(0, 40),
-                estilo: String(fonte[nome].estilo || ``).slice(0, 40),
-                evitar: String(fonte[nome].evitar || ``).slice(0, 60),
-                atualizadoEm: String(fonte[nome].atualizadoEm || new Date().toISOString())
-              };
-              importadas++;
-            }
-          }
-          await persistirEstado();
-          popularSelectParticipantes();
-          renderizarFaixaFamilia();
-          renderizarMural();
-          mostrarFeedback(`gas-feedback`, `Backup restaurado: ${importadas} dica(s) carregada(s).`, `success`);
-        } catch (err) {
-          mostrarFeedback(`gas-feedback`, `Não foi possível ler o arquivo JSON selecionado.`, `error`);
-        }
-        inputEl.value = ``;
-      };
-      reader.readAsText(arquivo, `UTF-8`);
-    }
-
-    function atualizarBotaoNeve() {
-      const canvas = document.getElementById(`snow-canvas`);
-      const btn = document.getElementById(`btn-snow-toggle`);
-      const label = document.getElementById(`snow-toggle-label`);
-      const reduzido = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
-      const ativa = appState.neveAtiva && !reduzido;
-
-      if (canvas) canvas.classList.toggle(`is-hidden`, !ativa);
-      if (btn) btn.setAttribute(`aria-pressed`, ativa ? `true` : `false`);
-      if (label) label.textContent = ativa ? `Neve ligada` : `Neve desligada`;
-    }
-
-    function alternarNeve() {
-      appState.neveAtiva = !appState.neveAtiva;
-      atualizarBotaoNeve();
-      if (appState.neveAtiva) {
-        iniciarNeve();
-      } else {
-        pararNeve();
-      }
-      persistirEstado();
-    }
-
-    function pararNeve() {
-      if (snowAnimId !== null) {
-        cancelAnimationFrame(snowAnimId);
-        snowAnimId = null;
-      }
-      const canvas = document.getElementById(`snow-canvas`);
-      if (canvas) {
-        const ctx = canvas.getContext(`2d`);
-        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function voltarAoPortal() {
+      const exitOverlay = document.getElementById(`exit-overlay`);
+      if (exitOverlay) {
+        exitOverlay.classList.remove(`is-open`);
       }
     }
 
-    function iniciarNeve() {
-      const reduzido = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
-      if (!appState.neveAtiva || reduzido) {
-        pararNeve();
-        return;
-      }
-      const canvas = document.getElementById(`snow-canvas`);
-      if (!canvas) return;
-      const ctx = canvas.getContext(`2d`);
-      if (!ctx) return;
-
-      function ajustarTamanho() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      ajustarTamanho();
-
-      if (!snowResizeBound) {
-        snowResizeBound = true;
-        window.addEventListener(`resize`, ajustarTamanho);
-      }
-
-      const styles = getComputedStyle(document.documentElement);
-      const corFloco = styles.getPropertyValue(`--snow-flake`).trim();
-      const corSombra = styles.getPropertyValue(`--snow-flake-shadow`).trim();
-      if (!corFloco) return;
-
-      if (snowFlakes.length === 0) {
-        const quantidade = 38;
-        for (let i = 0; i < quantidade; i++) {
-          snowFlakes.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            r: 1.5 + Math.random() * 2.6,
-            vy: 0.35 + Math.random() * 0.65,
-            vx: (Math.random() - 0.5) * 0.35
-          });
+    document.addEventListener(`keydown`, function (event) {
+      if (event.key === `Escape`) {
+        const modal = document.getElementById(`notepad-modal`);
+        if (modal && modal.classList.contains(`is-open`)) {
+          fecharBlocoDeNotas();
         }
       }
+    });
 
-      if (snowAnimId !== null) {
-        cancelAnimationFrame(snowAnimId);
-        snowAnimId = null;
-      }
-
-      function desenharNeve() {
-        if (!appState.neveAtiva) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = corFloco;
-        ctx.shadowColor = corSombra;
-        ctx.shadowBlur = 4;
-
-        for (let i = 0; i < snowFlakes.length; i++) {
-          const f = snowFlakes[i];
-          f.y += f.vy;
-          f.x += f.vx;
-          if (f.y > canvas.height + 6) {
-            f.y = -6;
-            f.x = Math.random() * canvas.width;
-          }
-          if (f.x > canvas.width + 6) f.x = -6;
-          if (f.x < -6) f.x = canvas.width + 6;
-
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        snowAnimId = requestAnimationFrame(desenharNeve);
-      }
-
-      snowAnimId = requestAnimationFrame(desenharNeve);
-    }
-
-    async function inicializarPortal() {
-      montarLuzesNatalinas();
-
-      const codeEl = document.getElementById(`gas-code-block`);
-      if (codeEl) codeEl.textContent = CODIGO_APPS_SCRIPT;
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (saved.dicas && typeof saved.dicas === `object`) {
-              appState.dicas = saved.dicas;
-            }
-            if (typeof saved.participanteSelecionado === `string`) {
-              appState.participanteSelecionado = saved.participanteSelecionado;
-            }
-            if (saved.filtro === `todos` || saved.filtro === `publicadas` || saved.filtro === `pendentes`) {
-              appState.filtro = saved.filtro;
-            }
-            if (typeof saved.neveAtiva === `boolean`) {
-              appState.neveAtiva = saved.neveAtiva;
-            }
-            if (typeof saved.gasUrl === `string`) {
-              appState.gasUrl = saved.gasUrl;
-            }
-          }
-        } catch (err) {
-          atualizarStatusSync(`Lista pronta`, `ok`);
-        }
-      }
-
-      const gasInput = document.getElementById(`gas-url-input`);
-      if (gasInput && appState.gasUrl) {
-        gasInput.value = appState.gasUrl;
-      }
-
-      atualizarTagModoGas();
-      popularSelectParticipantes();
-      definirFiltro(appState.filtro);
-      if (appState.participanteSelecionado) {
-        aoSelecionarParticipante(appState.participanteSelecionado, false);
-      } else {
-        renderizarFaixaFamilia();
-        renderizarMural();
-      }
-
-      atualizarBotaoNeve();
-      iniciarNeve();
-
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-
-      if (appState.gasUrl) {
-        sincronizarComAppsScript();
-      } else {
-        atualizarStatusSync(`Lista pronta`, `ok`);
-      }
+    async function initPortal() {
+      buildGarland();
+      initSnowfall();
+      await loadInitialState();
+      renderAll();
+      syncFormWithSelection();
+      refreshIcons();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
+
+      if (endpointConfigurado()) {
+        await fetchSheetTips(false);
+        syncFormWithSelection();
+      } else {
+        setSyncStatus(`ready`, `Lista pronta`);
+      }
     }
 
-    if (document.readyState === `loading`) {
-      document.addEventListener(`DOMContentLoaded`, inicializarPortal);
-    } else {
-      inicializarPortal();
-    }
+    initPortal();
   </script>
 </body>
 </html>
