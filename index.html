@@ -1220,16 +1220,17 @@
     // Quando publicado com o Web App da planilha, informe a URL na constante abaixo
     // ou via parâmetro ?api= na URL. Sem endpoint configurado, funciona com persistência local.
    const APPS_SCRIPT_ENDPOINT = window.APPS_SCRIPT_ENDPOINT || new URLSearchParams(window.location.search).get('api') || 'https://script.google.com/macros/s/AKfycbxSV62Q5R6SD5d0HNdSt1EE9bfwQgjUSF6he6d1BET0F2KIjt3R7wyvd35mr4HBQMhP/exec';
+
     const PARTICIPANTES_INICIAIS = [
-      { id: 'p1', nome: `Nanci`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
+      { id: 'p1', nome: `Nancy`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
       { id: 'p2', nome: `Melissa`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
       { id: 'p3', nome: `Ian`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
-      { id: 'p4', nome: `Netinho`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
-      { id: 'p5', nome: `Camila`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
-      { id: 'p6', nome: `Edilene`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
-      { id: 'p7', nome: `João Pedro`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
-      { id: 'p8', nome: `Lucio`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
-      { id: 'p9', nome: `Marcio`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true }
+      { id: 'p4', nome: `Vovô Netinho`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: false },
+      { id: 'p5', nome: `Familiar 5`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
+      { id: 'p6', nome: `Familiar 6`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
+      { id: 'p7', nome: `Familiar 7`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
+      { id: 'p8', nome: `Familiar 8`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true },
+      { id: 'p9', nome: `Familiar 9`, dica: ``, tamanho: ``, estilo: ``, atualizadoEm: ``, editavelNome: true }
     ];
 
     let estadoApp = {
