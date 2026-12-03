@@ -4,104 +4,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="canopy">
+  <meta name="design-style" content="sonnet">
   <title>Portal Natalino do Amigo Secreto 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
 
-      /* Canopy base palette (earth strata) */
-      --background: #faf6ef;
-      --surface-container-low: #f0eae0;
-      --surface-container: #e8e0d2;
-      --surface-container-high: #ddd3c2;
-      --surface-input: #fffdf9;
+      /* Page and surfaces (Sonnet) */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
 
       /* Ink */
-      --on-surface: #2a302b;
-      --on-surface-variant: #4a524b;
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
 
-      /* Lines */
-      --outline: #737872;
-      --outline-variant: #cbc5b8;
+      /* Rules */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
 
-      /* Canopy accents */
-      --primary: #366948;
-      --primary-hover: #2b543a;
-      --on-primary: #ffffff;
-      --primary-container: #d8efe0;
-      --on-primary-container: #1f4d30;
-      --secondary: #5c635c;
-      --tertiary: #8f5822;
-      --tertiary-container: #f2d4a7;
-      --on-tertiary-container: #6e3f0c;
-      --error: #b83230;
-      --on-error: #ffffff;
+      /* Accents: Christmas cranberry red, pine green, antique gold */
+      --primary: #6b1424;
+      --primary-hover: #530e1b;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
 
-      /* Festive Christmas accents harmonized with Canopy */
-      --festive-red: #9e2a2b;
-      --festive-red-hover: #822021;
-      --festive-red-container: #f7e1df;
-      --on-festive-red-container: #6b1718;
-      --festive-gold: #b88328;
-      --festive-gold-soft: #f5e6c4;
-      --snow-flake: rgba(255, 255, 255, 0.85);
-      --snow-flake-shadow: rgba(54, 105, 72, 0.14);
+      --secondary: #2f4a3a;
+      --secondary-hover: #23382c;
+      --on-secondary: #f5efe0;
+      --secondary-container: #dce5df;
+      --on-secondary-container: #1e3327;
 
-      /* Notepad & Modal tokens */
-      --backdrop-overlay: rgba(42, 48, 43, 0.56);
-      --notepad-paper: #fffcf5;
-      --notepad-line: rgba(203, 197, 184, 0.52);
-      --notepad-margin: rgba(158, 42, 43, 0.24);
-      --notepad-binding: #822021;
-      --notepad-ring: #e8d5b5;
-
-      /* Data & semantic tokens */
-      --data-1: #366948;
-      --data-2: #8f5822;
-      --data-3: #a85438;
-      --data-4: #4b6b78;
-      --data-context: #b5b0a3;
-      --positive: #2b633f;
-      --positive-container: #d8efe0;
-      --warning: #8f5822;
-      --focus: #366948;
+      --tertiary: #a8843f;
+      --tertiary-container: #efe3c8;
+      --error: #9b2c1f;
+      --error-container: #f5dfdc;
+      --on-error: #f5efe0;
 
       /* Fonts */
-      --font-headline: 'Literata', serif;
-      --font-body: 'Nunito Sans', sans-serif;
-      --font-label: 'Geist Mono', monospace;
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Crimson Pro', Georgia, serif;
+      --font-label: 'Cormorant Garamond', Georgia, serif;
 
-      /* Focused Tool type scale */
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
-
-      /* Shape */
-      --rounded-sm: 0.25rem;
-      --rounded: 0.625rem;
-      --rounded-lg: 1rem;
+      /* Shape (Sonnet: crisp bookbinding corners) */
+      --rounded: 0px;
+      --rounded-lg: 0px;
       --rounded-full: 9999px;
 
-      /* Effects */
-      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
-      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
-      --shadow-modal: 0 24px 60px rgb(42 48 43 / 0.24);
-      --border-soft: 1px solid rgb(203 197 184 / 0.72);
-      --border-festive-ring: 0 0 0 2px var(--festive-red);
-      --border-garland: 2px solid var(--primary);
-      --focus-ring: 2px solid var(--focus);
-      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
-      --glow-gold: 0 0 10px rgb(184 131 40 / 0.55);
-      --glow-red: 0 0 10px rgb(158 42 43 / 0.45);
-      --glow-green: 0 0 10px rgb(54 105 72 / 0.45);
-      --select-chevron: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%), linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-rule-subtle: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --scrim-backdrop: rgb(31 26 23 / 0.58);
+
+      /* Shared semantic tokens */
+      --positive: #2f4a3a;
+      --warning: #7a4b00;
+      --focus: #6b1424;
+
+      /* Type scale (Focused Tool + Cormorant stepped up slightly for legibility) */
+      --display-size: clamp(2rem, 1.45rem + 2vw, 3rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.3vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: 0.8125rem;
 
       /* Spacing scale */
       --space-xs: 0.25rem;
@@ -120,6 +89,7 @@
       --dur-long: 420ms;
     }
 
+    /* Base reset */
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -132,7 +102,7 @@
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.62;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -142,106 +112,18 @@
 
     button, input, select, textarea {
       font-family: inherit;
-      font-size: inherit;
-      color: inherit;
     }
 
-    /* Ambient snowfall canvas behind content */
-    #snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
     }
 
-    /* Festive garland lights strip at top */
-    .garland-bar {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: var(--space-xs) var(--space-md) 0;
-      overflow: hidden;
-    }
-
-    .garland-track {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      border-top: var(--border-garland);
-      padding-top: 0;
-    }
-
-    .light-bulb {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      transform-origin: top center;
-      animation: sway-light 3.6s var(--ease-in-out) infinite;
-    }
-
-    .light-bulb:nth-child(odd) {
-      animation-delay: 0.4s;
-    }
-
-    .light-bulb:nth-child(3n) {
-      animation-delay: 1.1s;
-    }
-
-    .light-cap {
-      width: 0.375rem;
-      height: 0.3125rem;
-      background-color: var(--on-surface);
-      border-radius: var(--rounded-sm);
-    }
-
-    .light-glow {
-      width: 0.625rem;
-      height: 0.875rem;
-      border-radius: 50% 50% 55% 55%;
-      animation: twinkle-bulb 2.4s var(--ease-in-out) infinite;
-    }
-
-    .light-glow.is-red {
-      background-color: var(--festive-red);
-      box-shadow: var(--glow-red);
-      animation-delay: 0s;
-    }
-
-    .light-glow.is-gold {
-      background-color: var(--festive-gold);
-      box-shadow: var(--glow-gold);
-      animation-delay: 0.8s;
-    }
-
-    .light-glow.is-green {
-      background-color: var(--primary);
-      box-shadow: var(--glow-green);
-      animation-delay: 1.6s;
-    }
-
-    @keyframes twinkle-bulb {
-      0%, 100% { opacity: 0.95; transform: scale(1); }
-      50% { opacity: 0.52; transform: scale(0.92); }
-    }
-
-    @keyframes sway-light {
-      0%, 100% { transform: rotate(-2deg); }
-      50% { transform: rotate(2deg); }
-    }
-
-    /* Main page container */
     .page-grid {
-      position: relative;
-      z-index: 1;
       display: grid;
       gap: var(--space-lg);
       padding: var(--space-lg);
-      max-width: 1200px;
+      max-width: 1080px;
       margin: 0 auto;
       overflow: hidden;
     }
@@ -250,88 +132,34 @@
       min-width: 0;
     }
 
-    /* Header block */
-    .portal-header {
+    /* Top bar */
+    .top-nav {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: var(--space-md);
-      padding-bottom: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--gilt-rule-subtle);
     }
 
-    .title-group {
-      max-width: 65ch;
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      font-family: var(--font-body);
-      font-size: var(--label-size);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--festive-red);
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    h1 {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: var(--display-size);
-      line-height: 1.12;
-      letter-spacing: -0.015em;
-      color: var(--on-surface);
-      margin: 0 0 var(--space-xs) 0;
-    }
-
-    .subtitle {
-      font-size: var(--subhead-size);
-      color: var(--on-surface-variant);
-      margin: 0;
-      max-width: 60ch;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    /* Sync status pill */
-    .sync-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      padding: var(--space-xs) var(--space-md);
-      min-height: 44px;
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container-low);
-      border: var(--border-soft);
+    .edition-mark {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
-    .sync-dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .sync-badge.is-loading .sync-dot {
-      background-color: var(--festive-gold);
-      animation: twinkle-bulb 1s var(--ease-in-out) infinite;
-    }
-
-    .sync-badge.is-error .sync-dot {
-      background-color: var(--error);
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
     /* Buttons */
@@ -343,964 +171,563 @@
       min-height: 44px;
       padding: var(--space-sm) var(--space-lg);
       border-radius: var(--rounded);
-      border: 0;
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      font-weight: 700;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       cursor: pointer;
+      border: 1px solid transparent;
       text-decoration: none;
-      transition:
-        background-color var(--dur-short) var(--ease-out),
-        transform var(--dur-micro) var(--ease-out),
-        box-shadow var(--dur-short) var(--ease-out),
-        color var(--dur-short) var(--ease-out);
-    }
-
-    .btn svg {
-      width: 1.125rem;
-      height: 1.125rem;
-      flex-shrink: 0;
-    }
-
-    .btn:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible,
-    button:focus-visible {
-      outline: var(--focus-ring);
-      outline-offset: 2px;
-      box-shadow: var(--focus-glow);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: translateY(1px);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  border-color var(--dur-short) var(--ease-in-out),
+                  opacity var(--dur-micro) var(--ease-out);
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
     .btn-primary {
       background-color: var(--primary);
       color: var(--on-primary);
-      box-shadow: var(--shadow-soft);
+      border-color: var(--primary);
     }
 
     .btn-primary:hover:not(:disabled) {
       background-color: var(--primary-hover);
-      box-shadow: var(--shadow-soft-hover);
+      border-color: var(--primary-hover);
     }
 
-    .btn-festive {
-      background-color: var(--festive-red);
-      color: var(--on-error);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .btn-festive:hover:not(:disabled) {
-      background-color: var(--festive-red-hover);
-      box-shadow: var(--shadow-soft-hover);
+    .btn-primary:active:not(:disabled) {
+      background-color: var(--on-primary-container);
     }
 
     .btn-secondary {
-      background-color: var(--surface-container);
-      color: var(--on-surface);
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background-color: var(--surface-container-high);
+      background-color: var(--secondary-hover);
+      border-color: var(--secondary-hover);
     }
 
-    .btn-danger-outline {
-      background-color: var(--festive-red-container);
-      color: var(--on-festive-red-container);
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
-    .btn-danger-outline:hover:not(:disabled) {
-      background-color: var(--festive-red);
-      color: var(--on-error);
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
     }
 
     .btn-ghost {
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      border: var(--border-soft);
-      padding: var(--space-xs) var(--space-md);
-      font-size: 0.875rem;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
     }
 
     .btn-ghost:hover:not(:disabled) {
       background-color: var(--surface-container);
-    }
-
-    /* Canopy Almanac / 9-Participant Progress Strip */
-    .family-strip {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .strip-summary {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-    }
-
-    .strip-icon {
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: var(--rounded);
-      background-color: var(--festive-red-container);
-      color: var(--festive-red);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .strip-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--tertiary);
-      margin: 0;
-    }
-
-    .strip-count {
-      font-family: var(--font-headline);
-      font-size: 1.25rem;
-      font-weight: 600;
-      font-variant-numeric: lining-nums tabular-nums;
       color: var(--on-surface);
-      margin: 0;
+      border-color: var(--outline);
     }
 
-    .strip-progress-bar {
+    .btn-full {
       width: 100%;
-      max-width: 14rem;
-      height: 0.375rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container-high);
-      overflow: hidden;
-      margin-top: var(--space-xs);
     }
 
-    .strip-progress-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--primary);
-      border-radius: var(--rounded-full);
-      transition: width var(--dur-long) var(--ease-out);
-    }
-
-    .strip-cells {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .strip-cell {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
+    .btn-sm {
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      border: 0;
-      background-color: var(--surface-container-high);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      cursor: pointer;
-      transition:
-        background-color var(--dur-short) var(--ease-out),
-        color var(--dur-short) var(--ease-out),
-        transform var(--dur-micro) var(--ease-out);
     }
 
-    .strip-cell:hover {
-      transform: translateY(-1px);
-      background-color: var(--surface-container);
-    }
-
-    .strip-cell.is-done {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .strip-cell.is-done:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .strip-cell.is-selected {
-      box-shadow: var(--border-festive-ring);
-    }
-
-    .strip-cell-dot {
-      width: 0.4375rem;
-      height: 0.4375rem;
-      border-radius: var(--rounded-full);
-      background-color: currentColor;
-      opacity: 0.65;
-    }
-
-    .strip-cell.is-done .strip-cell-dot {
-      opacity: 1;
-    }
-
-    /* Main Workspace Layout */
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    /* Left Panel: Form for participant */
-    .editor-panel {
+    /* Gilt double frame hero (one per view) */
+    .gilt-frame {
       background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-      transition: box-shadow var(--dur-short) var(--ease-out);
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      animation: fadeSlideUp var(--dur-long) var(--ease-out) both;
     }
 
-    /* Canopy signature pale-leaf highlight header inside the tool panel */
-    .editor-hero {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
+    .hero-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .ornament-line {
+      height: 1px;
+      width: 56px;
+      background-color: var(--outline);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .hero-title .accent-year {
+      color: var(--primary);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Asymmetric two-column workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      animation: fadeSlideUp var(--dur-long) var(--ease-out) 80ms both;
+    }
+
+    /* Panels */
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule-subtle);
       padding: var(--space-lg);
-      position: relative;
     }
 
-    .editor-hero h2 {
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--gilt-rule);
+    }
+
+    .panel-title {
       font-family: var(--font-headline);
       font-size: var(--headline-size);
       font-weight: 600;
       line-height: 1.2;
-      margin: 0 0 var(--space-xs) 0;
-      color: var(--on-primary-container);
-    }
-
-    .editor-hero p {
       margin: 0;
-      font-size: 0.9375rem;
-      color: var(--on-primary-container);
-      opacity: 0.92;
+      color: var(--on-surface);
     }
 
-    .editor-body {
-      padding: var(--space-lg);
-      display: grid;
-      gap: var(--space-md);
+    .sync-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .sync-status.is-warning {
+      color: var(--warning);
+    }
+
+    /* Form controls */
+    .hint-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
     }
 
     .field-group {
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: var(--space-xs);
     }
 
     .field-label {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--on-surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .field-hint {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--secondary);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
     }
 
-    .input-control,
-    .select-control,
-    .textarea-control {
+    .field-select,
+    .field-textarea {
       width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      background-color: var(--surface-input);
-      border: var(--border-soft);
-      border-radius: var(--rounded);
+      background-color: var(--background);
       color: var(--on-surface);
-      transition:
-        border-color var(--dur-micro) var(--ease-out),
-        box-shadow var(--dur-micro) var(--ease-out),
-        background-color var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
     }
 
-    .select-control {
-      padding-right: var(--space-xl);
-      appearance: none;
-      background-image: var(--select-chevron);
-      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
-      background-size: 6px 6px, 6px 6px;
-      background-repeat: no-repeat;
+    .field-select {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
       cursor: pointer;
     }
 
-    .textarea-control {
-      min-height: 7.5rem;
+    .field-textarea {
+      min-height: 150px;
+      padding: var(--space-md);
       resize: vertical;
-      line-height: 1.55;
     }
 
-    .input-control:hover,
-    .select-control:hover,
-    .textarea-control:hover {
+    .field-select:hover,
+    .field-textarea:hover {
       border-color: var(--outline);
     }
 
-    .two-col-fields {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-sm);
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
     }
 
-    /* Inspiration quick chips */
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .chip-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
-      border: var(--border-soft);
-      background-color: var(--background);
+    .field-helper {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.9375rem;
       color: var(--on-surface-variant);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition:
-        background-color var(--dur-micro) var(--ease-out),
-        color var(--dur-micro) var(--ease-out),
-        transform var(--dur-micro) var(--ease-out);
+      min-height: 1.5em;
     }
 
-    .chip-btn:hover {
-      background-color: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-      transform: translateY(-1px);
+    .field-helper.is-saved {
+      color: var(--secondary);
+      font-weight: 500;
     }
 
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      padding-top: var(--space-xs);
-    }
-
-    .form-actions .btn-primary,
-    .form-actions .btn-festive {
-      flex: 1 1 200px;
-    }
-
-    /* Inline status / feedback banner */
+    /* Inline feedback message */
     .form-feedback {
-      display: none;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1.45;
-      animation: fade-slide-in var(--dur-short) var(--ease-out);
-    }
-
-    .form-feedback.is-visible {
-      display: flex;
-    }
-
-    .form-feedback.is-success {
-      background-color: var(--positive-container);
-      color: var(--on-primary-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: var(--body-size);
     }
 
     .form-feedback.is-error {
-      background-color: var(--festive-red-container);
-      color: var(--on-festive-red-container);
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-primary-container);
     }
 
-    .form-feedback.is-info {
-      background-color: var(--tertiary-container);
-      color: var(--on-tertiary-container);
+    .form-feedback[hidden] {
+      display: none;
     }
 
-    /* Right Panel: Family Tips Board */
-    .board-section {
-      display: grid;
-      gap: var(--space-md);
+    /* Right column: summary & participants list */
+    .ruled-stat {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+      text-align: center;
+      margin-bottom: var(--space-lg);
     }
 
-    .board-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .board-header h2 {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 600;
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .board-subtitle {
-      margin: var(--space-xs) 0 0 0;
-      font-size: 0.9rem;
-      color: var(--on-surface-variant);
-    }
-
-    .board-controls {
-      display: grid;
-      grid-template-columns: minmax(200px, 1fr) auto;
-      gap: var(--space-md);
-      align-items: end;
-      background-color: var(--surface-container-low);
-      padding: var(--space-md);
-      border-radius: var(--rounded-lg);
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .filter-pill {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      border: 0;
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-      font-size: 0.875rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition:
-        background-color var(--dur-short) var(--ease-out),
-        color var(--dur-short) var(--ease-out);
-    }
-
-    .filter-pill:hover {
-      background-color: var(--surface-container-high);
-    }
-
-    .filter-pill.is-active {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-
-    /* Tips Grid */
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-
-    .tip-card {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--space-md);
-      position: relative;
-      box-shadow: var(--shadow-soft);
-      transition:
-        transform var(--dur-short) var(--ease-out),
-        box-shadow var(--dur-short) var(--ease-out),
-        background-color var(--dur-short) var(--ease-out);
-      animation: fade-slide-in var(--dur-long) var(--ease-out) backwards;
-    }
-
-    .tip-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-soft-hover);
-    }
-
-    .tip-card.is-mine {
-      box-shadow: var(--border-festive-ring), var(--shadow-soft);
-    }
-
-    .tip-card.is-pending {
-      background-color: var(--surface-container);
-      box-shadow: none;
-    }
-
-    .tip-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .person-identity {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .avatar-ornament {
-      width: 2.625rem;
-      height: 2.625rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--primary);
-      color: var(--on-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    .tip-card.is-mine .avatar-ornament {
-      background-color: var(--festive-red);
-    }
-
-    .tip-card.is-pending .avatar-ornament {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface-variant);
-    }
-
-    .person-name {
-      font-family: var(--font-headline);
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin: 0;
-      color: var(--on-surface);
-      line-height: 1.25;
-    }
-
-    .person-time {
+    .stat-kicker {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      color: var(--secondary);
-      margin: var(--space-xs) 0 0 0;
-    }
-
-    .status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-full);
-      font-family: var(--font-label);
-      font-size: 0.6875rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .status-tag.is-ready {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .status-tag.is-mine-tag {
-      background-color: var(--festive-red-container);
-      color: var(--on-festive-red-container);
-    }
-
-    .status-tag.is-waiting {
-      background-color: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-    }
-
-    .tip-body {
-      margin: 0;
-      color: var(--on-surface);
-      font-size: 0.96875rem;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .tip-empty-text {
-      margin: 0;
-      color: var(--on-surface-variant);
-      font-style: italic;
-      font-size: 0.9375rem;
-    }
-
-    .tip-meta-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
-    .meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-full);
-      background-color: var(--background);
-      border: var(--border-soft);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--on-surface-variant);
-    }
-
-    .tip-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      padding-top: var(--space-sm);
-      border-top: var(--border-soft);
-    }
-
-    .card-action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      border: 0;
-      background-color: transparent;
       color: var(--primary);
-      font-size: 0.875rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .card-action-btn svg {
-      width: 1rem;
-      height: 1rem;
-    }
-
-    .card-action-btn:hover {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .card-action-btn.is-secondary {
-      color: var(--on-surface-variant);
-    }
-
-    .card-action-btn.is-secondary:hover {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface);
-    }
-
-    /* Empty search state */
-    .empty-board-state {
-      grid-column: 1 / -1;
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-xl);
-      text-align: center;
-      color: var(--on-surface-variant);
-    }
-
-    .empty-board-state h3 {
-      font-family: var(--font-headline);
-      margin: 0 0 var(--space-xs) 0;
-      color: var(--on-surface);
-    }
-
-    .empty-board-state p {
-      margin: 0 0 var(--space-md) 0;
-    }
-
-    /* Christmas Notepad Modal ("Quero ver todas as dicas") */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background-color: var(--backdrop-overlay);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-md);
-      animation: fade-in var(--dur-short) var(--ease-out);
-    }
-
-    .modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .notepad-dialog {
-      width: 100%;
-      max-width: 720px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      border-radius: var(--rounded-lg);
-      background-color: var(--notepad-paper);
-      box-shadow: var(--shadow-modal);
-      overflow: hidden;
-      animation: fade-slide-in var(--dur-short) var(--ease-out);
-    }
-
-    .notepad-header {
-      background-color: var(--festive-red);
-      color: var(--on-error);
-      padding: var(--space-md) var(--space-lg);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      border-bottom: 4px solid var(--festive-gold);
-    }
-
-    .notepad-rings {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
       margin-bottom: var(--space-xs);
     }
 
-    .notepad-ring {
-      width: 0.625rem;
-      height: 0.625rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--notepad-ring);
-      box-shadow: inset 0 1px 2px var(--backdrop-overlay);
-    }
-
-    .notepad-title-wrap h2 {
+    .stat-value {
       font-family: var(--font-headline);
-      font-size: var(--headline-size);
+      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem);
+      font-style: italic;
       font-weight: 600;
-      margin: 0;
-      color: var(--on-error);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
     }
 
-    .notepad-subtitle {
-      margin: var(--space-xs) 0 0 0;
-      font-size: 0.875rem;
-      color: var(--festive-gold-soft);
+    .stat-caption {
+      font-size: 0.9375rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
     }
 
-    .notepad-close-btn {
-      min-width: 44px;
+    .participant-list {
+      list-style: none;
+      margin: 0 0 var(--space-lg) 0;
+      padding: 0;
+      border-top: var(--gilt-rule-subtle);
+    }
+
+    .participant-item {
+      border-bottom: var(--gilt-rule-subtle);
+    }
+
+    .participant-btn {
+      width: 100%;
       min-height: 44px;
-      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-sm);
+      background: transparent;
       border: 0;
-      background-color: var(--notepad-binding);
-      color: var(--on-error);
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
       cursor: pointer;
-      flex-shrink: 0;
+      text-align: left;
+      color: var(--on-surface);
       transition: background-color var(--dur-micro) var(--ease-out);
     }
 
-    .notepad-close-btn:hover {
-      background-color: var(--on-festive-red-container);
+    .participant-btn:hover {
+      background-color: var(--surface-container);
     }
 
-    .notepad-paper-body {
-      overflow-y: auto;
-      padding: var(--space-lg) var(--space-lg) var(--space-lg) var(--space-xl);
-      background-color: var(--notepad-paper);
-      background-image:
-        linear-gradient(90deg, transparent 2.1rem, var(--notepad-margin) 2.1rem, var(--notepad-margin) 2.2rem, transparent 2.2rem),
-        repeating-linear-gradient(to bottom, transparent 0, transparent 2.15rem, var(--notepad-line) 2.15rem, var(--notepad-line) 2.22rem);
-      display: grid;
-      gap: var(--space-md);
+    .participant-btn.is-selected {
+      background-color: var(--primary-container);
     }
 
-    .notepad-entry {
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
+    .participant-name {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .status-pill {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
       background-color: var(--background);
-      border: var(--border-soft);
-      display: grid;
-      gap: var(--space-xs);
+      white-space: nowrap;
     }
 
-    .notepad-entry.is-ready {
-      background-color: var(--surface-input);
+    .status-pill.is-ready {
+      border-color: var(--secondary);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
     }
 
-    .notepad-entry-top {
+    /* Notebook modal view */
+    .notebook-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--scrim-backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 100;
+    }
+
+    .notebook-backdrop[hidden] {
+      display: none;
+    }
+
+    .notebook-sheet {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--background);
+      border: var(--gilt-rule);
+      padding: var(--space-lg);
+      container-type: inline-size;
+      animation: fadeSlideUp var(--dur-short) var(--ease-out) both;
+    }
+
+    .notebook-margin {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-lg);
+    }
+
+    .notebook-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--gilt-rule);
+      margin-bottom: var(--space-md);
+    }
+
+    .notebook-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .notebook-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+      font-style: italic;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .notebook-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
+      margin-bottom: var(--space-md);
     }
 
-    .notepad-person {
-      font-family: var(--font-headline);
-      font-size: 1.0625rem;
-      font-weight: 700;
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--surface-container);
       color: var(--on-surface);
-      display: inline-flex;
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .notebook-entries {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .notebook-entry {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--gilt-rule-subtle);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .entry-index {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+      padding-top: 2px;
+    }
+
+    .entry-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: var(--space-sm);
     }
 
-    .notepad-index {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.5rem;
-      height: 1.5rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
+    .entry-name {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
       font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
     }
 
-    .notepad-entry.is-waiting .notepad-index {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface-variant);
-    }
-
-    .notepad-tip-text {
+    .entry-hint {
       margin: 0;
       color: var(--on-surface);
-      line-height: 1.55;
       white-space: pre-wrap;
-      word-break: break-word;
+      max-width: 65ch;
     }
 
-    .notepad-tip-pending {
-      margin: 0;
+    .entry-hint.is-empty {
       font-style: italic;
       color: var(--on-surface-variant);
     }
 
-    .notepad-details {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      margin-top: var(--space-xs);
+    /* Exit screen */
+    .exit-screen {
+      padding-block: var(--space-xl);
+      animation: fadeSlideUp var(--dur-long) var(--ease-out) both;
     }
 
-    .notepad-footer {
-      background-color: var(--surface-container-low);
-      border-top: var(--border-soft);
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .notepad-footer-status {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--primary);
-      font-weight: 600;
-      min-height: 1.25rem;
-    }
-
-    .notepad-footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    /* Farewell Overlay ("Sair da página") */
-    .exit-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background-color: var(--background);
+    .exit-screen[hidden],
+    .portal-shell[hidden] {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-lg);
-      animation: fade-in var(--dur-short) var(--ease-out);
     }
 
-    .exit-overlay.is-open {
+    .exit-actions {
+      margin-top: var(--space-lg);
       display: flex;
-    }
-
-    .exit-card {
-      width: 100%;
-      max-width: 520px;
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-xl);
-      text-align: center;
-      box-shadow: var(--shadow-soft-hover);
-      display: grid;
-      gap: var(--space-md);
-      justify-items: center;
-    }
-
-    .exit-badge-icon {
-      width: 3.5rem;
-      height: 3.5rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-    }
-
-    .exit-card h2 {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 600;
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .exit-card p {
-      margin: 0;
-      color: var(--on-surface-variant);
-      max-width: 44ch;
     }
 
     /* Footer */
-    .portal-footer {
+    .page-footer {
+      border-top: var(--gilt-rule-subtle);
+      padding-top: var(--space-md);
       text-align: center;
-      padding: var(--space-md) 0 var(--space-lg);
+      font-style: italic;
       color: var(--on-surface-variant);
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
     }
 
-    @keyframes fade-in {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes fade-slide-in {
+    @keyframes fadeSlideUp {
       from {
         opacity: 0;
         transform: translateY(8px);
@@ -1311,39 +738,43 @@
       }
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 920px) {
-      .workspace {
-        grid-template-columns: 1fr;
+    @container (max-width: 540px) {
+      .notebook-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
       }
     }
 
     @media (max-width: 640px) {
       .page-grid {
-        grid-template-columns: 1fr;
         padding: var(--space-md);
         gap: var(--space-md);
       }
 
-      .board-controls {
-        grid-template-columns: 1fr;
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
       }
 
-      .two-col-fields {
-        grid-template-columns: 1fr;
+      .gilt-frame {
+        padding: var(--space-lg) var(--space-md);
       }
 
-      .family-strip {
+      .notebook-sheet {
         padding: var(--space-md);
       }
 
-      .portal-header {
-        align-items: flex-start;
+      .notebook-margin {
+        padding-left: var(--space-md);
       }
 
-      .notepad-paper-body {
-        padding: var(--space-md);
-        background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.15rem, var(--notepad-line) 2.15rem, var(--notepad-line) 2.22rem);
+      .top-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions {
+        justify-content: space-between;
       }
     }
 
@@ -1357,256 +788,204 @@
   </style>
 </head>
 <body>
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
-
-  <!-- Garland Lights Strip -->
-  <div class="garland-bar" aria-hidden="true">
-    <div class="garland-track" id="garland-track"></div>
-  </div>
-
-  <div class="page-grid" id="portal-root">
-    <!-- Header -->
-    <header class="portal-header">
-      <div class="title-group">
-        <p class="kicker">Natal em Família · 2026</p>
-        <h1>Portal Natalino do Amigo Secreto 2026</h1>
-        <p class="subtitle">Escolha o seu nome, deixe sua dica de presente e confira as sugestões de toda a família para acertar em cheio neste Natal.</p>
-      </div>
-
-      <div class="header-actions">
-        <div class="sync-badge" id="sync-badge" role="status" aria-live="polite">
-          <span class="sync-dot" aria-hidden="true"></span>
-          <span id="sync-text">Lista pronta</span>
+  <div class="page-grid">
+    <!-- Main Portal View -->
+    <div id="portal-shell" class="portal-shell">
+      <header class="top-nav">
+        <div class="edition-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M12 2L14.5 8.5L21 9.5L16 14L17.5 21L12 17.5L6.5 21L8 14L3 9.5L9.5 8.5L12 2Z" />
+          </svg>
+          <span>Natal em Família · 2026</span>
         </div>
-        <button type="button" class="btn btn-ghost" id="btn-refresh" onclick="atualizarListaAgora()">
-          <i data-lucide="refresh-cw" aria-hidden="true"></i>
-          <span>Atualizar</span>
-        </button>
-        <button type="button" class="btn btn-festive" id="btn-view-all-tips" onclick="abrirBlocoDeNotas()">
-          <i data-lucide="notebook-pen" aria-hidden="true"></i>
-          <span>Quero ver todas as dicas</span>
-        </button>
-        <button type="button" class="btn btn-secondary" id="btn-exit-page" onclick="sairDaPagina()">
-          <i data-lucide="log-out" aria-hidden="true"></i>
-          <span>Sair da página</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- 9-Participant Canopy Strip -->
-    <section class="family-strip" aria-label="Participantes do Amigo Secreto">
-      <div class="strip-summary">
-        <div class="strip-icon" aria-hidden="true">
-          <i data-lucide="gift"></i>
-        </div>
-        <div>
-          <p class="strip-label">Participantes da família</p>
-          <p class="strip-count" id="progress-count">0 de 9 dicas publicadas</p>
-          <div class="strip-progress-bar" aria-hidden="true">
-            <div class="strip-progress-fill" id="progress-fill"></div>
-          </div>
-        </div>
-      </div>
-      <div class="strip-cells" id="strip-cells"></div>
-    </section>
-
-    <main class="workspace">
-      <!-- Left: Participant Tip Form -->
-      <section class="editor-panel" id="editor-panel" aria-labelledby="editor-heading">
-        <div class="editor-hero">
-          <h2 id="editor-heading">Sua dica de presente</h2>
-          <p>Selecione quem você é para registrar, atualizar ou remover sua sugestão a qualquer momento.</p>
-        </div>
-
-        <form class="editor-body" id="tip-form" onsubmit="salvarMinhaDica(event)" novalidate>
-          <div class="field-group">
-            <label class="field-label" for="participant-select">
-              <span>1. Qual é o seu nome?</span>
-              <span class="field-hint" id="selected-status-hint">9 participantes</span>
-            </label>
-            <select id="participant-select" class="select-control" onchange="aoSelecionarParticipante(this.value)">
-              <option value="">Selecione seu nome na lista…</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="tip-textarea">
-              <span>2. O que você gostaria de ganhar?</span>
-              <span class="field-hint" id="char-count">0 / 280</span>
-            </label>
-            <textarea
-              id="tip-textarea"
-              class="textarea-control"
-              maxlength="280"
-              placeholder="Ex.: Um livro de culinária, camisa polo tamanho M, chocolates ou algo feito com carinho…"
-              oninput="atualizarContadorCaracteres()"
-            ></textarea>
-          </div>
-
-          <div class="field-group">
-            <span class="field-label">
-              <span>Ideias rápidas para ajudar:</span>
-            </span>
-            <div class="chips-wrap">
-              <button type="button" class="chip-btn" onclick="adicionarIdeia('Roupas ou acessórios')">+ Roupas / Acessórios</button>
-              <button type="button" class="chip-btn" onclick="adicionarIdeia('Livros ou música')">+ Livros / Música</button>
-              <button type="button" class="chip-btn" onclick="adicionarIdeia('Doces, cafés ou vinhos')">+ Doces / Café</button>
-              <button type="button" class="chip-btn" onclick="adicionarIdeia('Algo para casa ou jardim')">+ Casa / Jardim</button>
-              <button type="button" class="chip-btn" onclick="adicionarIdeia('Pode me surpreender!')">+ Surpresa</button>
-            </div>
-          </div>
-
-          <div class="two-col-fields">
-            <div class="field-group">
-              <label class="field-label" for="size-input">
-                <span>Tamanho / N.º (opcional)</span>
-              </label>
-              <input type="text" id="size-input" class="input-control" maxlength="40" placeholder="Ex.: M, 39/40">
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="style-input">
-                <span>Cor / Estilo (opcional)</span>
-              </label>
-              <input type="text" id="style-input" class="input-control" maxlength="40" placeholder="Ex.: Tons neutros">
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="avoid-input">
-              <span>Preferências ou o que evitar (opcional)</span>
-            </label>
-            <input type="text" id="avoid-input" class="input-control" maxlength="60" placeholder="Ex.: Prefiro algodão; evitar perfume doce">
-          </div>
-
-          <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-festive" id="btn-submit-tip">
-              <i data-lucide="send" aria-hidden="true"></i>
-              <span id="btn-submit-label">Publicar minha dica</span>
-            </button>
-            <button type="button" class="btn btn-secondary" id="btn-clear-form" onclick="limparCamposDica()">
-              Limpar
-            </button>
-            <button type="button" class="btn btn-danger-outline" id="btn-remove-tip" onclick="removerDicaSelecionada(this)" style="display: none;">
-              <i data-lucide="trash-2" aria-hidden="true"></i>
-              <span id="btn-remove-label">Remover dica</span>
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- Right: Family Gift Tips Board -->
-      <section class="board-section" aria-labelledby="board-heading">
-        <div class="board-header">
-          <div>
-            <h2 id="board-heading">Mural de Dicas da Família</h2>
-            <p class="board-subtitle" id="board-subtitle">Clique em qualquer cartão para editar sua sugestão ou copiar a dica para comprar o presente.</p>
-          </div>
-        </div>
-
-        <div class="board-controls">
-          <div class="field-group">
-            <label class="field-label" for="search-input">
-              <span>Procurar familiar ou sugestão</span>
-            </label>
-            <input
-              type="search"
-              id="search-input"
-              class="input-control"
-              placeholder="Digite um nome ou palavra-chave…"
-              oninput="aoMudarBusca(this.value)"
-            >
-          </div>
-
-          <div class="field-group">
-            <span class="field-label"><span>Mostrar</span></span>
-            <div class="filter-pills" role="group" aria-label="Filtrar participantes">
-              <button type="button" class="filter-pill is-active" id="filter-all" onclick="definirFiltro('todos')">Todos (9)</button>
-              <button type="button" class="filter-pill" id="filter-ready" onclick="definirFiltro('publicadas')">Com dica (0)</button>
-              <button type="button" class="filter-pill" id="filter-waiting" onclick="definirFiltro('pendentes')">Aguardando (9)</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="tips-grid" id="tips-grid"></div>
-      </section>
-    </main>
-
-    <footer class="portal-footer">
-      Boas festas e um Feliz Natal para Ian, Melissa, Nanci, Netinho, João Pedro, Marcio, Camila, Lucio e Edilene!
-    </footer>
-  </div>
-
-  <!-- Christmas Notepad Modal ("Quero ver todas as dicas") -->
-  <div
-    class="modal-backdrop"
-    id="notepad-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="notepad-title"
-    onclick="aoClicarFundoModal(event)"
-  >
-    <div class="notepad-dialog">
-      <div class="notepad-header">
-        <div class="notepad-title-wrap">
-          <div class="notepad-rings" aria-hidden="true">
-            <span class="notepad-ring"></span>
-            <span class="notepad-ring"></span>
-            <span class="notepad-ring"></span>
-            <span class="notepad-ring"></span>
-            <span class="notepad-ring"></span>
-          </div>
-          <h2 id="notepad-title">Bloco de Notas Natalino · Amigo Secreto 2026</h2>
-          <p class="notepad-subtitle" id="notepad-subtitle">Todas as sugestões de presente da família reunidas em um só lugar.</p>
-        </div>
-        <button type="button" class="notepad-close-btn" id="btn-close-notepad" onclick="fecharBlocoDeNotas()" aria-label="Fechar bloco de notas">
-          <i data-lucide="x" aria-hidden="true"></i>
-        </button>
-      </div>
-
-      <div class="notepad-paper-body" id="notepad-list"></div>
-
-      <div class="notepad-footer">
-        <span class="notepad-footer-status" id="notepad-copy-status" role="status" aria-live="polite"></span>
-        <div class="notepad-footer-actions">
-          <button type="button" class="btn btn-secondary" id="btn-copy-notepad" onclick="copiarBlocoDeNotas()">
-            <i data-lucide="copy" aria-hidden="true"></i>
-            <span>Copiar todas as dicas</span>
+        <div class="top-actions">
+          <button type="button" id="nav-notebook-btn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Quero ver todas as dicas</span>
           </button>
-          <button type="button" class="btn btn-primary" onclick="fecharBlocoDeNotas()">
-            <span>Fechar</span>
+          <button type="button" id="exit-btn" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Sair da página</span>
           </button>
         </div>
-      </div>
+      </header>
+
+      <section class="gilt-frame" aria-labelledby="main-title" style="margin-top: var(--space-lg); margin-bottom: var(--space-xl);">
+        <div class="hero-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="1.5">
+            <path d="M12 2v20M5 9l7-7 7 7M4 15l8-6 8 6" />
+            <circle cx="12" cy="3" r="1.5" fill="var(--primary)" stroke="var(--primary)" />
+          </svg>
+          <span class="ornament-line"></span>
+        </div>
+        <h1 id="main-title" class="hero-title">
+          Portal Natalino do Amigo Secreto <span class="accent-year">2026</span>
+        </h1>
+        <p class="hero-subtitle">
+          Escolha seu nome na lista, escreva sua dica de presente e acompanhe as sugestões da família no caderno de Natal.
+        </p>
+      </section>
+
+      <main class="workspace-grid">
+        <!-- Left column: Simplified Hint Form -->
+        <section class="panel" aria-labelledby="form-section-title">
+          <div class="panel-header">
+            <h2 id="form-section-title" class="panel-title">Sua Dica de Presente</h2>
+            <span id="sync-status" class="sync-status">Carregando lista…</span>
+          </div>
+
+          <form id="hint-form" class="hint-form" novalidate>
+            <div class="field-group">
+              <label for="participant-select" class="field-label">Seu nome</label>
+              <select id="participant-select" name="nome" class="field-select" required>
+                <option value="">Selecione seu nome…</option>
+                <option value="Ian">Ian</option>
+                <option value="Melissa">Melissa</option>
+                <option value="Nanci">Nanci</option>
+                <option value="Netinho">Netinho</option>
+                <option value="João Pedro">João Pedro</option>
+                <option value="Marcio">Marcio</option>
+                <option value="Camila">Camila</option>
+                <option value="Lucio">Lucio</option>
+                <option value="Edilene">Edilene</option>
+              </select>
+              <p id="participant-helper" class="field-helper">
+                Escolha um dos 9 participantes para cadastrar ou editar a dica.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="hint-textarea" class="field-label">Sua dica de presente</label>
+              <textarea
+                id="hint-textarea"
+                name="dica"
+                class="field-textarea"
+                rows="5"
+                placeholder="Escreva aqui o que você gostaria de ganhar neste Natal…"
+                required
+              ></textarea>
+            </div>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" id="save-btn" class="btn btn-primary btn-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <polyline points="20 12 20 22 4 22 4 12" />
+                <rect x="2" y="7" width="20" height="5" />
+                <line x1="12" y1="22" x2="12" y2="7" />
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+              </svg>
+              <span>Salvar Dica</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Right column: Family Group Overview & Notebook CTA -->
+        <aside class="panel" aria-labelledby="family-section-title">
+          <div class="panel-header">
+            <h2 id="family-section-title" class="panel-title">Participantes da Família</h2>
+          </div>
+
+          <div class="ruled-stat">
+            <div class="stat-kicker">Dicas no Caderno</div>
+            <div class="stat-value"><span id="progress-count">0</span> de 9</div>
+            <div id="progress-caption" class="stat-caption">familiares já registraram suas dicas</div>
+          </div>
+
+          <ul id="participant-list" class="participant-list" aria-label="Lista dos 9 participantes">
+            <!-- Populated by JS -->
+          </ul>
+
+          <button type="button" id="panel-notebook-btn" class="btn btn-outline btn-full">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Quero ver todas as dicas</span>
+          </button>
+        </aside>
+      </main>
+
+      <footer class="page-footer" style="margin-top: var(--space-xl);">
+        Amigo Secreto da Família · Natal 2026 — Boas festas e ótimas surpresas!
+      </footer>
     </div>
+
+    <!-- Exit Screen -->
+    <section id="exit-screen" class="exit-screen" aria-labelledby="exit-title" hidden>
+      <div class="gilt-frame">
+        <div class="hero-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5">
+            <path d="M12 2L14.5 8.5L21 9.5L16 14L17.5 21L12 17.5L6.5 21L8 14L3 9.5L9.5 8.5L12 2Z" />
+          </svg>
+          <span class="ornament-line"></span>
+        </div>
+        <h1 id="exit-title" class="hero-title">Boas Festas e Feliz Natal!</h1>
+        <p class="hero-subtitle">
+          Obrigado por visitar o Portal Natalino do Amigo Secreto 2026. As dicas da família permanecem guardadas para a nossa troca de presentes.
+        </p>
+        <div class="exit-actions">
+          <button type="button" id="return-btn" class="btn btn-primary">
+            Voltar ao portal
+          </button>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- Warm Farewell Screen ("Sair da página") -->
-  <div class="exit-overlay" id="exit-overlay" role="dialog" aria-modal="true" aria-labelledby="exit-title">
-    <div class="exit-card">
-      <div class="exit-badge-icon" aria-hidden="true">
-        <i data-lucide="sparkles"></i>
+  <!-- Festive Notebook Modal View -->
+  <div id="notebook-modal" class="notebook-backdrop" role="dialog" aria-modal="true" aria-labelledby="notebook-title" hidden>
+    <div class="notebook-sheet">
+      <div class="notebook-margin">
+        <div class="notebook-header">
+          <div>
+            <div class="notebook-kicker">Caderno de Natal · 9 Participantes</div>
+            <h2 id="notebook-title" class="notebook-title">Todas as Dicas da Família</h2>
+          </div>
+          <button type="button" id="close-notebook-btn" class="btn btn-ghost btn-sm">
+            Fechar caderno
+          </button>
+        </div>
+
+        <div class="notebook-toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filtrar dicas do caderno">
+            <button type="button" id="filter-all-btn" class="filter-btn is-active" onclick="setNotebookFilter('all')">
+              Todas (9)
+            </button>
+            <button type="button" id="filter-filled-btn" class="filter-btn" onclick="setNotebookFilter('filled')">
+              Com dica
+            </button>
+            <button type="button" id="filter-pending-btn" class="filter-btn" onclick="setNotebookFilter('pending')">
+              Aguardando
+            </button>
+          </div>
+          <button type="button" id="refresh-notebook-btn" class="btn btn-outline btn-sm">
+            Atualizar lista
+          </button>
+        </div>
+
+        <div id="notebook-entries" class="notebook-entries">
+          <!-- Populated by JS -->
+        </div>
       </div>
-      <h2 id="exit-title">Até logo e Feliz Natal!</h2>
-      <p>As dicas do Amigo Secreto 2026 estão guardadas com carinho. Você já pode fechar esta aba ou janela com tranquilidade.</p>
-      <button type="button" class="btn btn-primary" onclick="voltarAoPortal()">
-        <i data-lucide="arrow-left" aria-hidden="true"></i>
-        <span>Voltar ao portal</span>
-      </button>
     </div>
   </div>
 
   <api-shim></api-shim>
-
   <script>
-    // =========================================================================
-    // CONSTANTE PRINCIPAL DE INTEGRAÇÃO COM A PLANILHA GOOGLE SHEETS
-    // Cole abaixo a URL do seu script publicado (substituindo 'URL_AQUI'):
-    // =========================================================================
-    const APPS_SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxSV62Q5R6SD5d0HNdSt1EE9bfwQgjUSF6he6d1BET0F2KIjt3R7wyvd35mr4HBQMhP/exec';
+    const APPS_SCRIPT_ENDPOINT = `https://script.google.com/macros/s/AKfycbxSV62Q5R6SD5d0HNdSt1EE9bfwQgjUSF6he6d1BET0F2KIjt3R7wyvd35mr4HBQMhP/exec`;
 
-    const PARTICIPANTES = [
+    const PARTICIPANTS = [
       `Ian`,
       `Melissa`,
       `Nanci`,
@@ -1618,995 +997,521 @@
       `Edilene`
     ];
 
-    const appState = {
-      tips: {},
-      selectedName: ``,
-      filter: `todos`,
-      search: ``,
-      isSyncing: false
-    };
+    let hintsMap = {};
+    let selectedName = ``;
+    let notebookFilter = `all`;
+    let isSubmitting = false;
 
-    let snowAnimationId = null;
-
-    function endpointConfigurado() {
-      return (
-        typeof APPS_SCRIPT_ENDPOINT === `string` &&
-        APPS_SCRIPT_ENDPOINT.trim() !== `` &&
-        APPS_SCRIPT_ENDPOINT.trim() !== `URL_AQUI`
+    function isRemoteConfigured() {
+      return Boolean(
+        APPS_SCRIPT_ENDPOINT &&
+        !APPS_SCRIPT_ENDPOINT.includes(`example.com`)
       );
     }
 
-    function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
+    function normalizeParticipantName(rawName) {
+      if (!rawName) return null;
+      const clean = String(rawName).trim().toLowerCase();
+      return PARTICIPANTS.find(function(name) {
+        return name.toLowerCase() === clean;
+      }) || null;
     }
 
-    function buildGarland() {
-      const track = document.getElementById(`garland-track`);
-      if (!track) return;
-      const colors = [`is-red`, `is-gold`, `is-green`];
-      const count = 18;
-      let html = ``;
-      for (let i = 0; i < count; i++) {
-        const colorClass = colors[i % colors.length];
-        html += `<span class="light-bulb"><span class="light-cap"></span><span class="light-glow ${colorClass}"></span></span>`;
-      }
-      track.innerHTML = html;
-    }
+    function mergeRemotePayload(payload) {
+      if (!payload) return false;
+      let changed = false;
+      const nextMap = Object.assign({}, hintsMap);
 
-    function initSnowfall() {
-      const canvas = document.getElementById(`snow-canvas`);
-      if (!canvas) return;
-      const prefersReduced =
-        window.matchMedia &&
-        window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
-      if (prefersReduced) return;
-
-      const ctx = canvas.getContext(`2d`);
-      if (!ctx) return;
-
-      const rootStyles = getComputedStyle(document.documentElement);
-      const flakeColor = rootStyles.getPropertyValue(`--snow-flake`).trim() || `white`;
-      const shadowColor = rootStyles.getPropertyValue(`--snow-flake-shadow`).trim() || `transparent`;
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+      let list = null;
+      if (Array.isArray(payload)) {
+        list = payload;
+      } else if (Array.isArray(payload.dicas)) {
+        list = payload.dicas;
+      } else if (Array.isArray(payload.data)) {
+        list = payload.data;
+      } else if (Array.isArray(payload.rows)) {
+        list = payload.rows;
       }
 
-      resizeCanvas();
-      window.addEventListener(`resize`, resizeCanvas);
-
-      const flakes = [];
-      const flakeCount = 38;
-      for (let i = 0; i < flakeCount; i++) {
-        flakes.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: 1.8 + Math.random() * 2.6,
-          speedY: 0.35 + Math.random() * 0.65,
-          drift: (Math.random() - 0.5) * 0.45,
-          phase: Math.random() * Math.PI * 2
+      if (list) {
+        list.forEach(function(item) {
+          if (!item || typeof item !== `object`) return;
+          const rawName = item.nome || item.Nome || item.name || item.participante;
+          const rawHint = item.dica !== undefined ? item.dica : (item.Dica !== undefined ? item.Dica : item.hint);
+          const matched = normalizeParticipantName(rawName);
+          if (matched && typeof rawHint === `string`) {
+            nextMap[matched] = rawHint.trim();
+            changed = true;
+          }
+        });
+      } else if (typeof payload === `object`) {
+        Object.keys(payload).forEach(function(key) {
+          const matched = normalizeParticipantName(key);
+          if (matched && typeof payload[key] === `string`) {
+            nextMap[matched] = payload[key].trim();
+            changed = true;
+          }
         });
       }
 
-      if (snowAnimationId !== null) {
-        cancelAnimationFrame(snowAnimationId);
+      if (changed) {
+        hintsMap = nextMap;
       }
-
-      function renderSnow() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = flakeColor;
-        ctx.shadowColor = shadowColor;
-        ctx.shadowBlur = 4;
-
-        for (let i = 0; i < flakes.length; i++) {
-          const f = flakes[i];
-          f.y += f.speedY;
-          f.phase += 0.015;
-          f.x += f.drift + Math.sin(f.phase) * 0.25;
-
-          if (f.y > canvas.height + 8) {
-            f.y = -8;
-            f.x = Math.random() * canvas.width;
-          }
-          if (f.x > canvas.width + 8) f.x = -8;
-          if (f.x < -8) f.x = canvas.width + 8;
-
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        snowAnimationId = requestAnimationFrame(renderSnow);
-      }
-
-      renderSnow();
+      return changed;
     }
 
-    function escapeHtml(value) {
-      return String(value || ``)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`)
-        .replace(/'/g, `&#39;`);
-    }
-
-    function getInitials(name) {
-      const parts = String(name || ``).trim().split(/\s+/);
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[1][0]).toUpperCase();
-      }
-      return String(name || ``).slice(0, 2).toUpperCase();
-    }
-
-    function formatDatePtBr(isoString) {
-      if (!isoString) return ``;
-      const dt = new Date(isoString);
-      if (Number.isNaN(dt.getTime())) {
-        return String(isoString);
-      }
-      return dt.toLocaleString(`pt-BR`, {
-        day: `2-digit`,
-        month: `2-digit`,
-        hour: `2-digit`,
-        minute: `2-digit`
-      });
-    }
-
-    function setSyncStatus(mode, text) {
-      const badge = document.getElementById(`sync-badge`);
-      const label = document.getElementById(`sync-text`);
-      if (badge) {
-        badge.classList.remove(`is-loading`, `is-error`);
-        if (mode === `loading`) badge.classList.add(`is-loading`);
-        if (mode === `error`) badge.classList.add(`is-error`);
-      }
-      if (label) {
-        label.textContent = text;
+    function setSyncStatus(text, isWarning) {
+      const el = document.getElementById(`sync-status`);
+      if (!el) return;
+      el.textContent = text;
+      if (isWarning) {
+        el.classList.add(`is-warning`);
+      } else {
+        el.classList.remove(`is-warning`);
       }
     }
 
-    function showFeedback(type, message) {
+    function showFeedback(message, isError) {
       const box = document.getElementById(`form-feedback`);
       if (!box) return;
-      box.className = `form-feedback is-visible is-${type}`;
       box.textContent = message;
+      box.hidden = false;
+      if (isError) {
+        box.classList.add(`is-error`);
+      } else {
+        box.classList.remove(`is-error`);
+      }
     }
 
     function clearFeedback() {
       const box = document.getElementById(`form-feedback`);
       if (!box) return;
-      box.className = `form-feedback`;
+      box.hidden = true;
       box.textContent = ``;
+      box.classList.remove(`is-error`);
     }
 
-    function normalizeParticipantName(rawName) {
-      const clean = String(rawName || ``).trim().toLowerCase();
-      for (let i = 0; i < PARTICIPANTES.length; i++) {
-        if (PARTICIPANTES[i].toLowerCase() === clean) {
-          return PARTICIPANTES[i];
-        }
-      }
-      return ``;
+    function countFilledHints() {
+      return PARTICIPANTS.filter(function(name) {
+        return Boolean(hintsMap[name] && hintsMap[name].trim());
+      }).length;
     }
 
-    function normalizeTipEntry(rawEntry) {
-      if (!rawEntry || typeof rawEntry !== `object`) return null;
-      const tipText = String(
-        rawEntry.dica ||
-        rawEntry.tip ||
-        rawEntry.presente ||
-        rawEntry.sugestao ||
-        ``
-      ).trim();
-
-      if (!tipText) return null;
-
-      return {
-        dica: tipText.slice(0, 280),
-        tamanho: String(rawEntry.tamanho || rawEntry.size || ``).trim().slice(0, 40),
-        estilo: String(rawEntry.estilo || rawEntry.cor || rawEntry.style || ``).trim().slice(0, 40),
-        evitar: String(rawEntry.evitar || rawEntry.preferencias || rawEntry.observacoes || rawEntry.avoid || ``).trim().slice(0, 60),
-        atualizadoEm: String(rawEntry.atualizadoEm || rawEntry.updatedAt || rawEntry.timestamp || new Date().toISOString())
-      };
+    function updateProgressSummary() {
+      const countEl = document.getElementById(`progress-count`);
+      const captionEl = document.getElementById(`progress-caption`);
+      const filled = countFilledHints();
+      if (countEl) {
+        countEl.textContent = String(filled);
+      }
+      if (captionEl) {
+        if (filled === 0) {
+          captionEl.textContent = `nenhuma dica registrada ainda`;
+        } else if (filled === 1) {
+          captionEl.textContent = `familiar já registrou sua dica`;
+        } else if (filled === PARTICIPANTS.length) {
+          captionEl.textContent = `todos os familiares já registraram suas dicas!`;
+        } else {
+          captionEl.textContent = `familiares já registraram suas dicas`;
+        }
+      }
     }
 
-    function parseSheetPayload(payload) {
-      const mapped = {};
-      if (!payload) return mapped;
+    function renderParticipantList() {
+      const listEl = document.getElementById(`participant-list`);
+      if (!listEl) return;
+      listEl.innerHTML = ``;
 
-      if (Array.isArray(payload)) {
-        for (let i = 0; i < payload.length; i++) {
-          const item = payload[i];
-          if (!item || typeof item !== `object`) continue;
-          const name = normalizeParticipantName(
-            item.participante || item.nome || item.name
-          );
-          if (!name) continue;
-          const entry = normalizeTipEntry(item);
-          if (entry) {
-            mapped[name] = entry;
-          }
+      PARTICIPANTS.forEach(function(name) {
+        const hasHint = Boolean(hintsMap[name] && hintsMap[name].trim());
+        const li = document.createElement(`li`);
+        li.className = `participant-item`;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `participant-btn` + (selectedName === name ? ` is-selected` : ``);
+        btn.setAttribute(`aria-label`, `Selecionar ${name}`);
+        btn.addEventListener(`click`, function() {
+          selectParticipant(name, true);
+        });
+
+        const nameSpan = document.createElement(`span`);
+        nameSpan.className = `participant-name`;
+        nameSpan.textContent = name;
+
+        const pill = document.createElement(`span`);
+        pill.className = `status-pill` + (hasHint ? ` is-ready` : ``);
+        pill.textContent = hasHint ? `Dica salva` : `Aguardando`;
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(pill);
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+    }
+
+    function updateFormHelper() {
+      const helper = document.getElementById(`participant-helper`);
+      if (!helper) return;
+      if (!selectedName) {
+        helper.textContent = `Escolha um dos 9 participantes para cadastrar ou editar a dica.`;
+        helper.classList.remove(`is-saved`);
+        return;
+      }
+      const existing = hintsMap[selectedName];
+      if (existing && existing.trim()) {
+        helper.textContent = `${selectedName} já possui uma dica salva. Você pode atualizá-la abaixo.`;
+        helper.classList.add(`is-saved`);
+      } else {
+        helper.textContent = `Escreva a primeira dica de presente para ${selectedName}.`;
+        helper.classList.remove(`is-saved`);
+      }
+    }
+
+    function selectParticipant(name, focusTextarea) {
+      selectedName = name || ``;
+      const selectEl = document.getElementById(`participant-select`);
+      const textareaEl = document.getElementById(`hint-textarea`);
+      if (selectEl) {
+        selectEl.value = selectedName;
+      }
+      if (textareaEl) {
+        textareaEl.value = selectedName && hintsMap[selectedName] ? hintsMap[selectedName] : ``;
+        if (focusTextarea) {
+          textareaEl.focus();
         }
-        return mapped;
+      }
+      clearFeedback();
+      updateFormHelper();
+      renderParticipantList();
+      persistLocalState();
+    }
+
+    function renderNotebookEntries() {
+      const container = document.getElementById(`notebook-entries`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      const filtered = PARTICIPANTS.filter(function(name) {
+        const hasHint = Boolean(hintsMap[name] && hintsMap[name].trim());
+        if (notebookFilter === `filled`) return hasHint;
+        if (notebookFilter === `pending`) return !hasHint;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyBox = document.createElement(`div`);
+        emptyBox.className = `notebook-entry`;
+        const msg = document.createElement(`p`);
+        msg.className = `entry-hint is-empty`;
+        msg.textContent = notebookFilter === `filled`
+          ? `Nenhuma dica foi salva ainda. Volte ao formulário para registrar a primeira!`
+          : `Todos os 9 participantes já registraram suas dicas!`;
+        emptyBox.appendChild(msg);
+        container.appendChild(emptyBox);
+        return;
       }
 
-      if (typeof payload === `object`) {
-        const list = payload.tips || payload.dicas || payload.data || payload.rows || payload.items;
-        if (Array.isArray(list)) {
-          return parseSheetPayload(list);
-        }
+      filtered.forEach(function(name) {
+        const idx = PARTICIPANTS.indexOf(name) + 1;
+        const hintText = hintsMap[name] ? hintsMap[name].trim() : ``;
+        const hasHint = Boolean(hintText);
 
-        const keys = Object.keys(payload);
-        for (let i = 0; i < keys.length; i++) {
-          const name = normalizeParticipantName(keys[i]);
-          if (!name) continue;
-          const entry = normalizeTipEntry(payload[keys[i]]);
-          if (entry) {
-            mapped[name] = entry;
-          }
-        }
-      }
+        const row = document.createElement(`article`);
+        row.className = `notebook-entry`;
 
-      return mapped;
+        const indexEl = document.createElement(`div`);
+        indexEl.className = `entry-index`;
+        indexEl.textContent = idx < 10 ? `0${idx}` : String(idx);
+
+        const contentEl = document.createElement(`div`);
+        contentEl.className = `entry-content`;
+
+        const topEl = document.createElement(`div`);
+        topEl.className = `entry-top`;
+
+        const nameEl = document.createElement(`h3`);
+        nameEl.className = `entry-name`;
+        nameEl.textContent = name;
+
+        const badgeEl = document.createElement(`span`);
+        badgeEl.className = `status-pill` + (hasHint ? ` is-ready` : ``);
+        badgeEl.textContent = hasHint ? `Com dica` : `Aguardando`;
+
+        topEl.appendChild(nameEl);
+        topEl.appendChild(badgeEl);
+
+        const hintEl = document.createElement(`p`);
+        hintEl.className = `entry-hint` + (hasHint ? `` : ` is-empty`);
+        hintEl.textContent = hasHint ? hintText : `Ainda não deixou uma dica de presente.`;
+
+        contentEl.appendChild(topEl);
+        contentEl.appendChild(hintEl);
+
+        const editBtn = document.createElement(`button`);
+        editBtn.type = `button`;
+        editBtn.className = `btn btn-ghost btn-sm`;
+        editBtn.textContent = hasHint ? `Editar` : `Escrever`;
+        editBtn.addEventListener(`click`, function() {
+          closeNotebookModal();
+          selectParticipant(name, true);
+        });
+
+        row.appendChild(indexEl);
+        row.appendChild(contentEl);
+        row.appendChild(editBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function setNotebookFilter(filter) {
+      notebookFilter = filter;
+      const allBtn = document.getElementById(`filter-all-btn`);
+      const filledBtn = document.getElementById(`filter-filled-btn`);
+      const pendingBtn = document.getElementById(`filter-pending-btn`);
+
+      if (allBtn) allBtn.classList.toggle(`is-active`, filter === `all`);
+      if (filledBtn) filledBtn.classList.toggle(`is-active`, filter === `filled`);
+      if (pendingBtn) pendingBtn.classList.toggle(`is-active`, filter === `pending`);
+
+      renderNotebookEntries();
+    }
+
+    function openNotebookModal() {
+      const modal = document.getElementById(`notebook-modal`);
+      if (!modal) return;
+      renderNotebookEntries();
+      modal.hidden = false;
+      const closeBtn = document.getElementById(`close-notebook-btn`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeNotebookModal() {
+      const modal = document.getElementById(`notebook-modal`);
+      if (!modal) return;
+      modal.hidden = true;
+    }
+
+    function showExitScreen() {
+      const portal = document.getElementById(`portal-shell`);
+      const exitScreen = document.getElementById(`exit-screen`);
+      closeNotebookModal();
+      if (portal) portal.hidden = true;
+      if (exitScreen) exitScreen.hidden = false;
+    }
+
+    function returnToPortal() {
+      const portal = document.getElementById(`portal-shell`);
+      const exitScreen = document.getElementById(`exit-screen`);
+      if (exitScreen) exitScreen.hidden = true;
+      if (portal) portal.hidden = false;
     }
 
     async function persistLocalState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        try {
-          await window.notebookAppApi.setAppState({
-            tips: appState.tips,
-            selectedName: appState.selectedName
-          });
-        } catch (err) {
-          // Keeps UI responsive even if persistence is unavailable
-        }
-      }
-    }
-
-    async function loadInitialState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (saved.tips && typeof saved.tips === `object`) {
-              const keys = Object.keys(saved.tips);
-              for (let i = 0; i < keys.length; i++) {
-                const name = normalizeParticipantName(keys[i]);
-                if (!name) continue;
-                const entry = normalizeTipEntry(saved.tips[keys[i]]);
-                if (entry) {
-                  appState.tips[name] = entry;
-                }
-              }
-            }
-            if (saved.selectedName) {
-              const validSelected = normalizeParticipantName(saved.selectedName);
-              if (validSelected) {
-                appState.selectedName = validSelected;
-              }
-            }
-          }
-        } catch (err) {
-          // Proceed cleanly with empty initial state
-        }
-      }
-    }
-
-    async function fetchSheetTips(showBanner) {
-      if (!endpointConfigurado()) {
-        setSyncStatus(`ready`, `Lista pronta`);
-        return;
-      }
-
-      appState.isSyncing = true;
-      setSyncStatus(`loading`, `Atualizando lista…`);
-
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
       try {
-        const response = await fetch(APPS_SCRIPT_ENDPOINT, {
-          method: `GET`,
-          cache: `no-store`
+        await window.notebookAppApi.setAppState({
+          hints: hintsMap,
+          selectedName: selectedName
         });
-
-        if (!response.ok) {
-          throw new Error(`Falha ao carregar`);
-        }
-
-        const data = await response.json();
-        const parsedTips = parseSheetPayload(data);
-        appState.tips = parsedTips;
-        await persistLocalState();
-
-        setSyncStatus(`ready`, `Lista atualizada`);
-        if (showBanner) {
-          showFeedback(`info`, `Mural atualizado com as dicas mais recentes da família.`);
-        }
-      } catch (err) {
-        setSyncStatus(`error`, `Sem conexão no momento`);
-        if (showBanner) {
-          showFeedback(`error`, `Não foi possível atualizar a lista agora. Tente novamente em instantes.`);
-        }
-      } finally {
-        appState.isSyncing = false;
-        renderAll();
+      } catch (_) {
+        // Ignore persistence errors silently
       }
     }
 
-    async function sendTipToSheet(action, name, entry) {
-      if (!endpointConfigurado()) {
-        return true;
-      }
-
-      const bodyPayload = {
-        action: action,
-        participante: name,
-        nome: name,
-        dica: entry ? entry.dica : ``,
-        tamanho: entry ? entry.tamanho : ``,
-        estilo: entry ? entry.estilo : ``,
-        evitar: entry ? entry.evitar : ``,
-        atualizadoEm: entry ? entry.atualizadoEm : new Date().toISOString()
-      };
-
-      const response = await fetch(APPS_SCRIPT_ENDPOINT, {
-        method: `POST`,
-        headers: {
-          'Content-Type': `text/plain;charset=utf-8`
-        },
-        body: JSON.stringify(bodyPayload)
-      });
-
-      if (!response.ok) {
-        throw new Error(`Erro ao enviar`);
-      }
-
-      return true;
-    }
-
-    function populateParticipantSelect() {
-      const select = document.getElementById(`participant-select`);
-      if (!select) return;
-
-      let optionsHtml = `<option value="">Selecione seu nome na lista…</option>`;
-      for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const name = PARTICIPANTES[i];
-        const hasTip = Boolean(appState.tips[name]);
-        const suffix = hasTip ? ` (dica enviada)` : ``;
-        optionsHtml += `<option value="${escapeHtml(name)}">${escapeHtml(name)}${suffix}</option>`;
-      }
-      select.innerHTML = optionsHtml;
-      select.value = appState.selectedName || ``;
-    }
-
-    function renderStrip() {
-      const container = document.getElementById(`strip-cells`);
-      const countEl = document.getElementById(`progress-count`);
-      const fillEl = document.getElementById(`progress-fill`);
-      if (!container) return;
-
-      let doneCount = 0;
-      let html = ``;
-
-      for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const name = PARTICIPANTES[i];
-        const isDone = Boolean(appState.tips[name]);
-        const isSelected = appState.selectedName === name;
-        if (isDone) doneCount++;
-
-        const classes = [`strip-cell`];
-        if (isDone) classes.push(`is-done`);
-        if (isSelected) classes.push(`is-selected`);
-
-        html += `
-          <button
-            type="button"
-            class="${classes.join(` `)}"
-            onclick="selecionarParticipante('${escapeHtml(name)}')"
-            aria-pressed="${isSelected ? `true` : `false`}"
-            title="${escapeHtml(name)} — ${isDone ? `dica publicada` : `aguardando dica`}"
-          >
-            <span class="strip-cell-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(name)}</span>
-          </button>
-        `;
-      }
-
-      container.innerHTML = html;
-
-      if (countEl) {
-        countEl.textContent = `${doneCount} de ${PARTICIPANTES.length} dicas publicadas`;
-      }
-      if (fillEl) {
-        const pct = Math.round((doneCount / PARTICIPANTES.length) * 100);
-        fillEl.style.width = `${pct}%`;
-      }
-
-      const filterAll = document.getElementById(`filter-all`);
-      const filterReady = document.getElementById(`filter-ready`);
-      const filterWaiting = document.getElementById(`filter-waiting`);
-      const waitingCount = PARTICIPANTES.length - doneCount;
-
-      if (filterAll) filterAll.textContent = `Todos (${PARTICIPANTES.length})`;
-      if (filterReady) filterReady.textContent = `Com dica (${doneCount})`;
-      if (filterWaiting) filterWaiting.textContent = `Aguardando (${waitingCount})`;
-    }
-
-    function renderBoard() {
-      const grid = document.getElementById(`tips-grid`);
-      if (!grid) return;
-
-      const query = appState.search.trim().toLowerCase();
-      const filtered = [];
-
-      for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const name = PARTICIPANTES[i];
-        const tip = appState.tips[name] || null;
-
-        if (appState.filter === `publicadas` && !tip) continue;
-        if (appState.filter === `pendentes` && tip) continue;
-
-        if (query) {
-          const hay = [
-            name,
-            tip ? tip.dica : ``,
-            tip ? tip.tamanho : ``,
-            tip ? tip.estilo : ``,
-            tip ? tip.evitar : ``
-          ].join(` `).toLowerCase();
-
-          if (hay.indexOf(query) === -1) continue;
+    async function fetchHintsFromEndpoint() {
+      setSyncStatus(`Sincronizando…`, false);
+      try {
+        const response = await fetch(APPS_SCRIPT_ENDPOINT, { method: `GET` });
+        if (!response || !response.ok) {
+          throw new Error(`HTTP error`);
         }
-
-        filtered.push({ name: name, tip: tip });
-      }
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-board-state">
-            <h3>Nenhum resultado encontrado</h3>
-            <p>Nenhum participante ou presente corresponde ao filtro atual.</p>
-            <button type="button" class="btn btn-secondary" onclick="limparFiltrosMural()">
-              Mostrar todos os participantes
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      let html = ``;
-      for (let i = 0; i < filtered.length; i++) {
-        const item = filtered[i];
-        const name = item.name;
-        const tip = item.tip;
-        const isSelected = appState.selectedName === name;
-
-        const cardClasses = [`tip-card`];
-        if (isSelected) cardClasses.push(`is-mine`);
-        if (!tip) cardClasses.push(`is-pending`);
-
-        let statusBadge = `<span class="status-tag is-waiting">Aguardando</span>`;
-        if (isSelected && tip) {
-          statusBadge = `<span class="status-tag is-mine-tag">Selecionado</span>`;
-        } else if (tip) {
-          statusBadge = `<span class="status-tag is-ready">Dica pronta</span>`;
+        const payload = await response.json();
+        const updated = mergeRemotePayload(payload);
+        if (updated) {
+          await persistLocalState();
         }
-
-        let bodyHtml = `<p class="tip-empty-text">Ainda não escreveu a dica deste Natal.</p>`;
-        let metaHtml = ``;
-        let footerHtml = `
-          <button type="button" class="card-action-btn" onclick="selecionarParticipante('${escapeHtml(name)}')">
-            <i data-lucide="pencil" aria-hidden="true"></i>
-            <span>Escrever dica</span>
-          </button>
-        `;
-
-        if (tip) {
-          bodyHtml = `<p class="tip-body">${escapeHtml(tip.dica)}</p>`;
-
-          const metaPills = [];
-          if (tip.tamanho) {
-            metaPills.push(`<span class="meta-pill">Tamanho: ${escapeHtml(tip.tamanho)}</span>`);
-          }
-          if (tip.estilo) {
-            metaPills.push(`<span class="meta-pill">Estilo: ${escapeHtml(tip.estilo)}</span>`);
-          }
-          if (tip.evitar) {
-            metaPills.push(`<span class="meta-pill">Obs.: ${escapeHtml(tip.evitar)}</span>`);
-          }
-
-          if (metaPills.length > 0) {
-            metaHtml = `<div class="tip-meta-tags">${metaPills.join(``)}</div>`;
-          }
-
-          footerHtml = `
-            <button type="button" class="card-action-btn" onclick="selecionarParticipante('${escapeHtml(name)}')">
-              <i data-lucide="pencil" aria-hidden="true"></i>
-              <span>Editar dica</span>
-            </button>
-            <button type="button" class="card-action-btn is-secondary" onclick="copiarDicaParticipante('${escapeHtml(name)}', this)">
-              <i data-lucide="copy" aria-hidden="true"></i>
-              <span>Copiar dica</span>
-            </button>
-          `;
-        }
-
-        const timeLabel = tip && tip.atualizadoEm
-          ? `Atualizado em ${formatDatePtBr(tip.atualizadoEm)}`
-          : `Ainda sem sugestão`;
-
-        html += `
-          <article class="${cardClasses.join(` `)}" style="animation-delay: ${Math.min(i * 40, 320)}ms;">
-            <div>
-              <div class="tip-card-top">
-                <div class="person-identity">
-                  <div class="avatar-ornament" aria-hidden="true">${escapeHtml(getInitials(name))}</div>
-                  <div>
-                    <h3 class="person-name">${escapeHtml(name)}</h3>
-                    <p class="person-time">${escapeHtml(timeLabel)}</p>
-                  </div>
-                </div>
-                ${statusBadge}
-              </div>
-              <div style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);">
-                ${bodyHtml}
-                ${metaHtml}
-              </div>
-            </div>
-            <div class="tip-card-footer">
-              ${footerHtml}
-            </div>
-          </article>
-        `;
-      }
-
-      grid.innerHTML = html;
-      refreshIcons();
-    }
-
-    function syncFormWithSelection() {
-      const select = document.getElementById(`participant-select`);
-      const textarea = document.getElementById(`tip-textarea`);
-      const sizeInput = document.getElementById(`size-input`);
-      const styleInput = document.getElementById(`style-input`);
-      const avoidInput = document.getElementById(`avoid-input`);
-      const statusHint = document.getElementById(`selected-status-hint`);
-      const submitLabel = document.getElementById(`btn-submit-label`);
-      const removeBtn = document.getElementById(`btn-remove-tip`);
-      const removeLabel = document.getElementById(`btn-remove-label`);
-
-      const name = appState.selectedName;
-      if (select) select.value = name || ``;
-
-      const existing = name ? appState.tips[name] : null;
-
-      if (textarea) textarea.value = existing ? existing.dica : ``;
-      if (sizeInput) sizeInput.value = existing ? existing.tamanho : ``;
-      if (styleInput) styleInput.value = existing ? existing.estilo : ``;
-      if (avoidInput) avoidInput.value = existing ? existing.evitar : ``;
-
-      if (statusHint) {
-        if (!name) {
-          statusHint.textContent = `9 participantes`;
-        } else if (existing) {
-          statusHint.textContent = `Editando dica`;
+        setSyncStatus(`Lista atualizada`, false);
+      } catch (_) {
+        if (isRemoteConfigured()) {
+          setSyncStatus(`Modo local ativo`, true);
         } else {
-          statusHint.textContent = `Nova dica`;
+          setSyncStatus(`Salvo no portal`, false);
         }
       }
-
-      if (submitLabel) {
-        submitLabel.textContent = existing ? `Salvar alterações` : `Publicar minha dica`;
+      updateProgressSummary();
+      renderParticipantList();
+      updateFormHelper();
+      const selectEl = document.getElementById(`participant-select`);
+      const textareaEl = document.getElementById(`hint-textarea`);
+      if (selectEl && textareaEl && selectedName && !textareaEl.value.trim() && hintsMap[selectedName]) {
+        textareaEl.value = hintsMap[selectedName];
       }
-
-      if (removeBtn) {
-        removeBtn.style.display = existing ? `inline-flex` : `none`;
-        removeBtn.dataset.armed = `false`;
-      }
-      if (removeLabel) {
-        removeLabel.textContent = `Remover dica`;
-      }
-
-      atualizarContadorCaracteres();
+      renderNotebookEntries();
     }
 
-    function renderNotepadContent() {
-      const listEl = document.getElementById(`notepad-list`);
-      const subtitleEl = document.getElementById(`notepad-subtitle`);
-      if (!listEl) return;
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      if (isSubmitting) return;
 
-      let readyCount = 0;
-      let html = ``;
+      const selectEl = document.getElementById(`participant-select`);
+      const textareaEl = document.getElementById(`hint-textarea`);
+      const saveBtn = document.getElementById(`save-btn`);
 
-      for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const name = PARTICIPANTES[i];
-        const tip = appState.tips[name] || null;
-        if (tip) readyCount++;
+      const nome = selectEl ? selectEl.value.trim() : ``;
+      const dica = textareaEl ? textareaEl.value.trim() : ``;
 
-        const entryClass = tip ? `notepad-entry is-ready` : `notepad-entry is-waiting`;
-        const statusText = tip
-          ? `<span class="status-tag is-ready">Anotado</span>`
-          : `<span class="status-tag is-waiting">Aguardando</span>`;
-
-        let contentHtml = `<p class="notepad-tip-pending">Ainda não registrou nenhuma dica de presente.</p>`;
-        if (tip) {
-          const extras = [];
-          if (tip.tamanho) extras.push(`<span class="meta-pill">Tamanho: ${escapeHtml(tip.tamanho)}</span>`);
-          if (tip.estilo) extras.push(`<span class="meta-pill">Cor / Estilo: ${escapeHtml(tip.estilo)}</span>`);
-          if (tip.evitar) extras.push(`<span class="meta-pill">Preferências: ${escapeHtml(tip.evitar)}</span>`);
-
-          contentHtml = `
-            <p class="notepad-tip-text">${escapeHtml(tip.dica)}</p>
-            ${extras.length > 0 ? `<div class="notepad-details">${extras.join(``)}</div>` : ``}
-          `;
-        }
-
-        html += `
-          <div class="${entryClass}">
-            <div class="notepad-entry-top">
-              <span class="notepad-person">
-                <span class="notepad-index">${i + 1}</span>
-                <span>${escapeHtml(name)}</span>
-              </span>
-              ${statusText}
-            </div>
-            ${contentHtml}
-          </div>
-        `;
+      if (!nome) {
+        showFeedback(`Por favor, selecione o seu nome na lista antes de salvar.`, true);
+        if (selectEl) selectEl.focus();
+        return;
       }
 
-      listEl.innerHTML = html;
-
-      if (subtitleEl) {
-        subtitleEl.textContent = `${readyCount} de ${PARTICIPANTES.length} participantes já deixaram suas dicas de presente.`;
+      if (!dica) {
+        showFeedback(`Escreva sua dica de presente no campo acima antes de salvar.`, true);
+        if (textareaEl) textareaEl.focus();
+        return;
       }
-    }
 
-    function renderAll() {
-      populateParticipantSelect();
-      renderStrip();
-      renderBoard();
-      renderNotepadContent();
-    }
-
-    function selecionarParticipante(name) {
-      const valid = normalizeParticipantName(name);
-      appState.selectedName = valid;
+      isSubmitting = true;
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = `Salvando…`;
+      }
       clearFeedback();
-      syncFormWithSelection();
-      renderStrip();
-      renderBoard();
-      persistLocalState();
 
-      const editor = document.getElementById(`editor-panel`);
-      const textarea = document.getElementById(`tip-textarea`);
-      if (editor && window.innerWidth <= 920) {
-        editor.scrollIntoView({ behavior: `smooth`, block: `start` });
-      }
-      if (textarea && valid) {
-        textarea.focus();
-      }
-    }
-
-    function aoSelecionarParticipante(value) {
-      selecionarParticipante(value);
-    }
-
-    function atualizarContadorCaracteres() {
-      const textarea = document.getElementById(`tip-textarea`);
-      const counter = document.getElementById(`char-count`);
-      if (!textarea || !counter) return;
-      counter.textContent = `${textarea.value.length} / 280`;
-    }
-
-    function adicionarIdeia(texto) {
-      const textarea = document.getElementById(`tip-textarea`);
-      if (!textarea) return;
-      const current = textarea.value.trim();
-      const next = current ? `${current}; ${texto}` : texto;
-      textarea.value = next.slice(0, 280);
-      atualizarContadorCaracteres();
-      textarea.focus();
-    }
-
-    function limparCamposDica() {
-      const textarea = document.getElementById(`tip-textarea`);
-      const sizeInput = document.getElementById(`size-input`);
-      const styleInput = document.getElementById(`style-input`);
-      const avoidInput = document.getElementById(`avoid-input`);
-
-      if (textarea) textarea.value = ``;
-      if (sizeInput) sizeInput.value = ``;
-      if (styleInput) styleInput.value = ``;
-      if (avoidInput) avoidInput.value = ``;
-
-      atualizarContadorCaracteres();
-      clearFeedback();
-    }
-
-    async function salvarMinhaDica(event) {
-      if (event) event.preventDefault();
-
-      const select = document.getElementById(`participant-select`);
-      const textarea = document.getElementById(`tip-textarea`);
-      const sizeInput = document.getElementById(`size-input`);
-      const styleInput = document.getElementById(`style-input`);
-      const avoidInput = document.getElementById(`avoid-input`);
-      const submitBtn = document.getElementById(`btn-submit-tip`);
-
-      const name = normalizeParticipantName(select ? select.value : appState.selectedName);
-      if (!name) {
-        showFeedback(`error`, `Por favor, selecione o seu nome antes de publicar a dica.`);
-        if (select) select.focus();
-        return;
-      }
-
-      const tipText = textarea ? textarea.value.trim() : ``;
-      if (tipText.length < 2) {
-        showFeedback(`error`, `Escreva pelo menos uma ideia de presente para ajudar seu amigo secreto.`);
-        if (textarea) textarea.focus();
-        return;
-      }
-
-      const newEntry = {
-        dica: tipText.slice(0, 280),
-        tamanho: sizeInput ? sizeInput.value.trim().slice(0, 40) : ``,
-        estilo: styleInput ? styleInput.value.trim().slice(0, 40) : ``,
-        evitar: avoidInput ? avoidInput.value.trim().slice(0, 60) : ``,
-        atualizadoEm: new Date().toISOString()
-      };
-
-      if (submitBtn) submitBtn.disabled = true;
-      setSyncStatus(`loading`, `Salvando dica…`);
-
-      appState.selectedName = name;
-      appState.tips[name] = newEntry;
+      hintsMap[nome] = dica;
+      selectedName = nome;
       await persistLocalState();
+      updateProgressSummary();
+      renderParticipantList();
+      updateFormHelper();
+      renderNotebookEntries();
 
+      let remoteSaved = false;
       try {
-        await sendTipToSheet(`upsert`, name, newEntry);
-        setSyncStatus(`ready`, endpointConfigurado() ? `Lista atualizada` : `Lista pronta`);
-        showFeedback(`success`, `Dica de ${name} publicada com sucesso!`);
-      } catch (err) {
-        setSyncStatus(`error`, `Salvo no portal`);
-        showFeedback(`info`, `Dica de ${name} salva aqui no portal. Tente clicar em Atualizar mais tarde para sincronizar.`);
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-        syncFormWithSelection();
-        renderAll();
-      }
-    }
-
-    async function removerDicaSelecionada(btn) {
-      const name = normalizeParticipantName(appState.selectedName);
-      if (!name || !appState.tips[name]) return;
-
-      if (btn && btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        const label = document.getElementById(`btn-remove-label`);
-        if (label) label.textContent = `Confirmar remoção?`;
-        return;
-      }
-
-      if (btn) btn.disabled = true;
-      setSyncStatus(`loading`, `Removendo dica…`);
-
-      delete appState.tips[name];
-      await persistLocalState();
-
-      try {
-        await sendTipToSheet(`delete`, name, null);
-        setSyncStatus(`ready`, endpointConfigurado() ? `Lista atualizada` : `Lista pronta`);
-        showFeedback(`info`, `A dica de ${name} foi removida do mural.`);
-      } catch (err) {
-        setSyncStatus(`error`, `Removida no portal`);
-        showFeedback(`info`, `A dica de ${name} foi removida aqui no portal.`);
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.dataset.armed = `false`;
+        const res = await fetch(APPS_SCRIPT_ENDPOINT, {
+          method: `POST`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify({ nome: nome, dica: dica })
+        });
+        if (res && res.ok) {
+          remoteSaved = true;
         }
-        syncFormWithSelection();
-        renderAll();
-      }
-    }
-
-    function aoMudarBusca(value) {
-      appState.search = String(value || ``);
-      renderBoard();
-    }
-
-    function definirFiltro(filterKey) {
-      appState.filter = filterKey;
-
-      const pills = {
-        todos: document.getElementById(`filter-all`),
-        publicadas: document.getElementById(`filter-ready`),
-        pendentes: document.getElementById(`filter-waiting`)
-      };
-
-      const keys = Object.keys(pills);
-      for (let i = 0; i < keys.length; i++) {
-        const el = pills[keys[i]];
-        if (el) {
-          el.classList.toggle(`is-active`, keys[i] === filterKey);
-        }
+      } catch (_) {
+        remoteSaved = false;
       }
 
-      renderBoard();
-    }
-
-    function limparFiltrosMural() {
-      const searchInput = document.getElementById(`search-input`);
-      if (searchInput) searchInput.value = ``;
-      appState.search = ``;
-      definirFiltro(`todos`);
-    }
-
-    async function copiarTexto(texto) {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-        await navigator.clipboard.writeText(texto);
-        return true;
-      }
-      const temp = document.createElement(`textarea`);
-      temp.value = texto;
-      temp.setAttribute(`readonly`, `true`);
-      temp.style.position = `fixed`;
-      temp.style.opacity = `0`;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand(`copy`);
-      document.body.removeChild(temp);
-      return true;
-    }
-
-    async function copiarDicaParticipante(name, btnEl) {
-      const tip = appState.tips[name];
-      if (!tip) return;
-
-      const lines = [`Amigo Secreto 2026 — ${name}`, `Presente: ${tip.dica}`];
-      if (tip.tamanho) lines.push(`Tamanho / N.º: ${tip.tamanho}`);
-      if (tip.estilo) lines.push(`Cor / Estilo: ${tip.estilo}`);
-      if (tip.evitar) lines.push(`Preferências: ${tip.evitar}`);
-
-      try {
-        await copiarTexto(lines.join(`\n`));
-        if (btnEl) {
-          const span = btnEl.querySelector(`span`);
-          if (span) {
-            const old = span.textContent;
-            span.textContent = `Copiado!`;
-            setTimeout(function () {
-              span.textContent = old;
-            }, 1800);
-          }
-        }
-      } catch (err) {
-        showFeedback(`info`, `Dica pronta para leitura no cartão de ${name}.`);
-      }
-    }
-
-    function abrirBlocoDeNotas() {
-      renderNotepadContent();
-      const modal = document.getElementById(`notepad-modal`);
-      const statusEl = document.getElementById(`notepad-copy-status`);
-      if (statusEl) statusEl.textContent = ``;
-      if (modal) {
-        modal.classList.add(`is-open`);
-      }
-      const closeBtn = document.getElementById(`btn-close-notepad`);
-      if (closeBtn) closeBtn.focus();
-      refreshIcons();
-    }
-
-    function fecharBlocoDeNotas() {
-      const modal = document.getElementById(`notepad-modal`);
-      if (modal) {
-        modal.classList.remove(`is-open`);
-      }
-      const triggerBtn = document.getElementById(`btn-view-all-tips`);
-      if (triggerBtn) triggerBtn.focus();
-    }
-
-    function aoClicarFundoModal(event) {
-      const modal = document.getElementById(`notepad-modal`);
-      if (modal && event.target === modal) {
-        fecharBlocoDeNotas();
-      }
-    }
-
-    async function copiarBlocoDeNotas() {
-      const statusEl = document.getElementById(`notepad-copy-status`);
-      const lines = [`=== BLOCO DE NOTAS NATALINO · AMIGO SECRETO 2026 ===`, ``];
-
-      for (let i = 0; i < PARTICIPANTES.length; i++) {
-        const name = PARTICIPANTES[i];
-        const tip = appState.tips[name];
-        lines.push(`${i + 1}. ${name}`);
-        if (tip) {
-          lines.push(`   Dica: ${tip.dica}`);
-          if (tip.tamanho) lines.push(`   Tamanho/N.º: ${tip.tamanho}`);
-          if (tip.estilo) lines.push(`   Cor/Estilo: ${tip.estilo}`);
-          if (tip.evitar) lines.push(`   Preferências: ${tip.evitar}`);
-        } else {
-          lines.push(`   (Ainda sem dica publicada)`);
-        }
-        lines.push(``);
-      }
-
-      try {
-        await copiarTexto(lines.join(`\n`));
-        if (statusEl) statusEl.textContent = `Lista copiada para a área de transferência!`;
-      } catch (err) {
-        if (statusEl) statusEl.textContent = `Não foi possível copiar automaticamente neste navegador.`;
-      }
-    }
-
-    async function atualizarListaAgora() {
-      const btn = document.getElementById(`btn-refresh`);
-      if (btn) btn.disabled = true;
-      if (endpointConfigurado()) {
-        await fetchSheetTips(true);
+      if (remoteSaved && isRemoteConfigured()) {
+        setSyncStatus(`Lista atualizada`, false);
+        showFeedback(`Dica de ${nome} salva na planilha da família!`, false);
       } else {
-        await loadInitialState();
-        renderAll();
-        syncFormWithSelection();
-        setSyncStatus(`ready`, `Lista atualizada`);
-        showFeedback(`info`, `Lista atualizada com as dicas salvas.`);
+        showFeedback(`Dica de ${nome} salva no portal natalino!`, false);
       }
-      if (btn) btn.disabled = false;
-    }
 
-    async function sairDaPagina() {
-      await persistLocalState();
-      try {
-        window.close();
-      } catch (err) {
-        // Ignora caso o navegador impeça o fechamento automático da aba
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <polyline points="20 12 20 22 4 22 4 12" />
+            <rect x="2" y="7" width="20" height="5" />
+            <line x1="12" y1="22" x2="12" y2="7" />
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+          </svg>
+          <span>Salvar Dica</span>
+        `;
       }
-      const exitOverlay = document.getElementById(`exit-overlay`);
-      if (exitOverlay) {
-        exitOverlay.classList.add(`is-open`);
-      }
-      refreshIcons();
+      isSubmitting = false;
     }
-
-    function voltarAoPortal() {
-      const exitOverlay = document.getElementById(`exit-overlay`);
-      if (exitOverlay) {
-        exitOverlay.classList.remove(`is-open`);
-      }
-    }
-
-    document.addEventListener(`keydown`, function (event) {
-      if (event.key === `Escape`) {
-        const modal = document.getElementById(`notepad-modal`);
-        if (modal && modal.classList.contains(`is-open`)) {
-          fecharBlocoDeNotas();
-        }
-      }
-    });
 
     async function initPortal() {
-      buildGarland();
-      initSnowfall();
-      await loadInitialState();
-      renderAll();
-      syncFormWithSelection();
-      refreshIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const savedState = await window.notebookAppApi.getAppState();
+          if (savedState && typeof savedState === `object`) {
+            if (savedState.hints && typeof savedState.hints === `object`) {
+              hintsMap = Object.assign({}, savedState.hints);
+            }
+            if (typeof savedState.selectedName === `string`) {
+              selectedName = normalizeParticipantName(savedState.selectedName) || ``;
+            }
+          }
+        } catch (_) {
+          // Proceed with empty state
+        }
+      }
+
+      const selectEl = document.getElementById(`participant-select`);
+      if (selectEl) {
+        selectEl.addEventListener(`change`, function(e) {
+          selectParticipant(e.target.value, false);
+        });
+      }
+
+      const formEl = document.getElementById(`hint-form`);
+      if (formEl) {
+        formEl.addEventListener(`submit`, handleFormSubmit);
+      }
+
+      const navNotebookBtn = document.getElementById(`nav-notebook-btn`);
+      if (navNotebookBtn) {
+        navNotebookBtn.addEventListener(`click`, openNotebookModal);
+      }
+
+      const panelNotebookBtn = document.getElementById(`panel-notebook-btn`);
+      if (panelNotebookBtn) {
+        panelNotebookBtn.addEventListener(`click`, openNotebookModal);
+      }
+
+      const closeNotebookBtn = document.getElementById(`close-notebook-btn`);
+      if (closeNotebookBtn) {
+        closeNotebookBtn.addEventListener(`click`, closeNotebookModal);
+      }
+
+      const refreshNotebookBtn = document.getElementById(`refresh-notebook-btn`);
+      if (refreshNotebookBtn) {
+        refreshNotebookBtn.addEventListener(`click`, fetchHintsFromEndpoint);
+      }
+
+      const notebookModal = document.getElementById(`notebook-modal`);
+      if (notebookModal) {
+        notebookModal.addEventListener(`click`, function(e) {
+          if (e.target === notebookModal) {
+            closeNotebookModal();
+          }
+        });
+      }
+
+      const exitBtn = document.getElementById(`exit-btn`);
+      if (exitBtn) {
+        exitBtn.addEventListener(`click`, showExitScreen);
+      }
+
+      const returnBtn = document.getElementById(`return-btn`);
+      if (returnBtn) {
+        returnBtn.addEventListener(`click`, returnToPortal);
+      }
+
+      document.addEventListener(`keydown`, function(e) {
+        if (e.key === `Escape`) {
+          closeNotebookModal();
+        }
+      });
+
+      if (selectedName) {
+        selectParticipant(selectedName, false);
+      } else {
+        updateProgressSummary();
+        renderParticipantList();
+        updateFormHelper();
+      }
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
 
-      if (endpointConfigurado()) {
-        await fetchSheetTips(false);
-        syncFormWithSelection();
-      } else {
-        setSyncStatus(`ready`, `Lista pronta`);
-      }
+      await fetchHintsFromEndpoint();
     }
 
     initPortal();
