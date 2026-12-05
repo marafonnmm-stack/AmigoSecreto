@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="sonnet">
-  <title>Portal Natalino do Amigo Secreto 2026</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <title>Amigo Secreto da Família — Dicas de Presente</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -25,54 +25,51 @@
       --outline: #a8843f;
       --outline-variant: #d8c7a3;
 
-      /* Accents: Christmas cranberry red, pine green, antique gold */
+      /* Accents */
       --primary: #6b1424;
       --primary-hover: #530e1b;
       --on-primary: #f5efe0;
       --primary-container: #efe0dc;
       --on-primary-container: #4a0d18;
-
       --secondary: #2f4a3a;
-      --secondary-hover: #23382c;
+      --secondary-hover: #23382b;
       --on-secondary: #f5efe0;
-      --secondary-container: #dce5df;
-      --on-secondary-container: #1e3327;
-
       --tertiary: #a8843f;
-      --tertiary-container: #efe3c8;
       --error: #9b2c1f;
-      --error-container: #f5dfdc;
       --on-error: #f5efe0;
+
+      /* Semantic */
+      --positive: #2f4a3a;
+      --warning: #8f5822;
+      --focus: #6b1424;
 
       /* Fonts */
       --font-headline: 'Cormorant Garamond', Georgia, serif;
       --font-body: 'Crimson Pro', Georgia, serif;
       --font-label: 'Cormorant Garamond', Georgia, serif;
 
-      /* Shape (Sonnet: crisp bookbinding corners) */
-      --rounded: 0px;
-      --rounded-lg: 0px;
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
       --rounded-full: 9999px;
 
       /* Style effects */
       --gilt-rule: 1px solid var(--outline);
-      --gilt-rule-subtle: 1px solid var(--outline-variant);
-      --gilt-frame-inset: 5px;
-      --scrim-backdrop: rgb(31 26 23 / 0.58);
+      --gilt-rule-soft: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 6px;
+      --paper-vignette: inset 0 0 90px rgb(120 90 40 / 0.16);
+      --modal-backdrop: rgb(31 26 23 / 0.62);
 
-      /* Shared semantic tokens */
-      --positive: #2f4a3a;
-      --warning: #7a4b00;
-      --focus: #6b1424;
+      /* Accessible Type Scale (elderly-friendly) */
+      --display-size: clamp(2.15rem, 1.5rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.55rem, 1.25rem + 1vw, 2rem);
+      --subhead-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem);
+      --body-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+      --name-size: clamp(1.25rem, 1.2rem + 0.35vw, 1.45rem);
+      --tip-size: clamp(1.2rem, 1.15rem + 0.3vw, 1.375rem);
+      --label-size: 0.95rem;
 
-      /* Type scale (Focused Tool + Cormorant stepped up slightly for legibility) */
-      --display-size: clamp(2rem, 1.45rem + 2vw, 3rem);
-      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
-      --subhead-size: clamp(1.125rem, 1.04rem + 0.3vw, 1.3125rem);
-      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
-      --label-size: 0.8125rem;
-
-      /* Spacing scale */
+      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -90,10 +87,7 @@
     }
 
     /* Base reset */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
       margin: 0;
@@ -105,10 +99,7 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-
-    header {
-      position: static !important;
-    }
+    header { position: static !important; }
 
     button, input, select, textarea {
       font-family: inherit;
@@ -119,81 +110,257 @@
       outline-offset: 2px;
     }
 
+    .page-shell {
+      min-height: 100vh;
+      box-shadow: var(--paper-vignette);
+      padding-block: var(--space-lg) var(--space-2xl);
+    }
+
     .page-grid {
       display: grid;
-      gap: var(--space-lg);
-      padding: var(--space-lg);
-      max-width: 1080px;
+      gap: var(--space-xl);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 1040px;
       margin: 0 auto;
       overflow: hidden;
     }
+    .page-grid * { min-width: 0; }
 
-    .page-grid * {
-      min-width: 0;
-    }
-
-    /* Top bar */
-    .top-nav {
+    /* Festive Gilt Double-Frame Header */
+    .hero-frame {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--gilt-rule-subtle);
+      gap: var(--space-sm);
     }
 
-    .edition-mark {
+    .festive-emblem {
+      width: 54px;
+      height: 54px;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .emblem-holly {
+      stroke: var(--secondary);
+    }
+
+    .notebook-emblem {
+      color: var(--primary);
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .hero-kicker {
       font-family: var(--font-label);
+      font-weight: 700;
       font-size: var(--label-size);
-      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--secondary);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 52ch;
+      margin: var(--space-xs) 0 0;
+      line-height: 1.45;
+    }
+
+    .progress-pill {
+      margin-top: var(--space-sm);
       display: inline-flex;
       align-items: center;
       gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 1.05rem;
     }
 
-    .top-actions {
+    /* Main Form Panel */
+    .entry-panel {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      border-bottom: var(--gilt-rule-soft);
+      padding-bottom: var(--space-sm);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: baseline;
+      justify-content: space-between;
       gap: var(--space-sm);
     }
 
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 1.05rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .field-label {
+      font-size: var(--name-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .field-hint {
+      font-size: 1.0625rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .select-wrapper {
+      position: relative;
+      display: block;
+    }
+
+    .participant-select {
+      width: 100%;
+      min-height: 58px;
+      padding: var(--space-sm) var(--space-2xl) var(--space-sm) var(--space-md);
+      font-size: var(--name-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      appearance: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .participant-select:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .participant-select option {
+      font-size: var(--name-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      background-color: var(--background);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: var(--space-md);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      color: var(--primary);
+      pointer-events: none;
+    }
+
+    .tip-textarea {
+      width: 100%;
+      min-height: 152px;
+      padding: var(--space-md);
+      font-size: var(--tip-size);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--primary);
+      background-color: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      resize: vertical;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .tip-textarea::placeholder {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      opacity: 0.78;
+    }
+
+    .tip-textarea:focus {
+      background-color: var(--surface-container-low);
+    }
+
     /* Buttons */
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: var(--space-sm);
-      min-height: 44px;
+      min-height: 54px;
       padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
       border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      border: 2px solid transparent;
       cursor: pointer;
-      border: 1px solid transparent;
-      text-decoration: none;
-      transition: background-color var(--dur-short) var(--ease-in-out),
-                  color var(--dur-short) var(--ease-in-out),
-                  border-color var(--dur-short) var(--ease-in-out),
-                  opacity var(--dur-micro) var(--ease-out);
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
     }
 
     .btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
+      transform: none;
     }
 
     .btn-primary {
       background-color: var(--primary);
       color: var(--on-primary);
       border-color: var(--primary);
+      flex: 1 1 260px;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -201,14 +368,11 @@
       border-color: var(--primary-hover);
     }
 
-    .btn-primary:active:not(:disabled) {
-      background-color: var(--on-primary-container);
-    }
-
     .btn-secondary {
       background-color: var(--secondary);
       color: var(--on-secondary);
       border-color: var(--secondary);
+      flex: 1 1 280px;
     }
 
     .btn-secondary:hover:not(:disabled) {
@@ -224,563 +388,339 @@
 
     .btn-outline:hover:not(:disabled) {
       background-color: var(--primary-container);
-      color: var(--on-primary-container);
     }
 
-    .btn-ghost {
-      background-color: transparent;
-      color: var(--on-surface-variant);
-      border-color: var(--outline-variant);
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-      border-color: var(--outline);
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .btn-sm {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-    }
-
-    /* Gilt double frame hero (one per view) */
-    .gilt-frame {
-      background-color: var(--surface-container-low);
-      border: var(--gilt-rule);
-      outline: var(--gilt-rule);
-      outline-offset: calc(-1 * var(--gilt-frame-inset));
-      padding: var(--space-xl) var(--space-lg);
-      text-align: center;
-      animation: fadeSlideUp var(--dur-long) var(--ease-out) both;
-    }
-
-    .hero-ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-md);
-      margin-bottom: var(--space-sm);
-    }
-
-    .ornament-line {
-      height: 1px;
-      width: 56px;
-      background-color: var(--outline);
-    }
-
-    .hero-title {
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
-      font-weight: 500;
-      font-style: italic;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      margin: 0 0 var(--space-sm) 0;
-      color: var(--on-surface);
-    }
-
-    .hero-title .accent-year {
-      color: var(--primary);
-      font-style: normal;
-      font-weight: 600;
-    }
-
-    .hero-subtitle {
-      font-size: var(--subhead-size);
-      color: var(--on-surface-variant);
-      max-width: 58ch;
-      margin: 0 auto;
-      line-height: 1.5;
-    }
-
-    /* Asymmetric two-column workspace */
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: var(--space-xl);
-      align-items: start;
-      animation: fadeSlideUp var(--dur-long) var(--ease-out) 80ms both;
-    }
-
-    /* Panels */
-    .panel {
-      background-color: var(--surface-container-low);
-      border: var(--gilt-rule-subtle);
-      padding: var(--space-lg);
-    }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      padding-bottom: var(--space-sm);
-      margin-bottom: var(--space-lg);
-      border-bottom: var(--gilt-rule);
-    }
-
-    .panel-title {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 600;
-      line-height: 1.2;
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .sync-status {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-    }
-
-    .sync-status.is-warning {
-      color: var(--warning);
-    }
-
-    /* Form controls */
-    .hint-form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .field-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--primary);
-    }
-
-    .field-select,
-    .field-textarea {
-      width: 100%;
+    .btn-ghost-dark {
       background-color: var(--background);
       color: var(--on-surface);
-      border: 1px solid var(--outline-variant);
-      border-bottom: 2px solid var(--on-surface-variant);
-      border-radius: var(--rounded);
-      font-size: var(--body-size);
-      line-height: 1.5;
-      transition: border-color var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .field-select {
-     min-height: 52px;
-  padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
-  cursor: pointer;
-  font-size: 1.25rem; /* Fonte maior para facilitar aos idosos */
-  font-weight: bold;  /* Nome em destaque */
-  color: #1f1a17;
-    }
-
-    .field-textarea {
-      min-height: 150px;
-  padding: var(--space-md);
-  resize: vertical;
-  font-size: 1.2rem; /* Texto maior para boa leitura */
-  font-weight: bold; /* Dica em negrito */
-  color: #6b1424;    /* Cor vinho/vermelho natalino bem forte e destacado */
-    }
-
-    .field-select:hover,
-    .field-textarea:hover {
       border-color: var(--outline);
     }
 
-    .field-select:focus,
-    .field-textarea:focus {
-      border-color: var(--primary);
-      background-color: var(--surface-container-low);
+    .btn-ghost-dark:hover:not(:disabled) {
+      background-color: var(--surface-container);
     }
 
-    .field-helper {
-      margin: var(--space-xs) 0 0 0;
-      font-size: 0.9375rem;
-      color: var(--on-surface-variant);
-      min-height: 1.5em;
+    .btn-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
     }
 
-    .field-helper.is-saved {
-      color: var(--secondary);
-      font-weight: 500;
-    }
-
-    /* Inline feedback message */
-    .form-feedback {
+    /* Inline Form Feedback */
+    .feedback-box {
       padding: var(--space-md);
-      border-left: 3px solid var(--secondary);
-      background-color: var(--secondary-container);
-      color: var(--on-secondary-container);
-      font-size: var(--body-size);
-    }
-
-    .form-feedback.is-error {
-      border-left-color: var(--error);
-      background-color: var(--error-container);
-      color: var(--on-primary-container);
-    }
-
-    .form-feedback[hidden] {
+      border-left: 4px solid var(--secondary);
+      background-color: var(--surface-container);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
       display: none;
     }
 
-    /* Right column: summary & participants list */
-    .ruled-stat {
-      border-block: var(--gilt-rule);
+    .feedback-box.is-visible {
+      display: block;
+    }
+
+    .feedback-box.is-error {
+      border-left-color: var(--error);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-box.is-success {
+      border-left-color: var(--secondary);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Portal Navigation Action Bar */
+    .portal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
       padding-block: var(--space-md);
-      text-align: center;
-      margin-bottom: var(--space-lg);
+      border-block: var(--gilt-rule);
     }
 
-    .stat-kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: var(--space-xs);
+    /* Family List Section */
+    .family-section {
+      display: grid;
+      gap: var(--space-lg);
     }
 
-    .stat-value {
-      font-family: var(--font-headline);
-      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem);
-      font-style: italic;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--on-surface);
-      font-variant-numeric: lining-nums tabular-nums;
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
     }
 
-    .stat-caption {
-      font-size: 0.9375rem;
-      font-style: italic;
-      color: var(--on-surface-variant);
-      margin-top: var(--space-xs);
+    .family-card {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
     }
 
-    .participant-list {
-      list-style: none;
-      margin: 0 0 var(--space-lg) 0;
-      padding: 0;
-      border-top: var(--gilt-rule-subtle);
+    .family-card.has-tip {
+      border-top: 4px solid var(--primary);
     }
 
-    .participant-item {
-      border-bottom: var(--gilt-rule-subtle);
-    }
-
-    .participant-btn {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-sm);
-      background: transparent;
-      border: 0;
+    .family-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
-      cursor: pointer;
-      text-align: left;
-      color: var(--on-surface);
-      transition: background-color var(--dur-micro) var(--ease-out);
+      border-bottom: var(--gilt-rule-soft);
+      padding-bottom: var(--space-sm);
     }
 
-    .participant-btn:hover {
-      background-color: var(--surface-container);
-    }
-
-    .participant-btn.is-selected {
-      background-color: var(--primary-container);
-    }
-
-    .participant-name {
+    .family-name {
       font-family: var(--font-headline);
-      font-size: 1.1875rem;
-      font-weight: 600;
+      font-size: var(--name-size);
+      font-weight: 700;
       color: var(--on-surface);
+      margin: 0;
+      line-height: 1.2;
     }
 
-    .status-pill {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .status-tag {
+      font-size: 0.9rem;
+      font-weight: 700;
       padding: var(--space-xs) var(--space-sm);
       border-radius: var(--rounded-full);
-      border: 1px solid var(--outline-variant);
-      color: var(--on-surface-variant);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
       background-color: var(--background);
       white-space: nowrap;
     }
 
-    .status-pill.is-ready {
-      border-color: var(--secondary);
-      background-color: var(--secondary-container);
-      color: var(--on-secondary-container);
+    .status-tag.is-empty {
+      border-color: var(--outline);
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container);
     }
 
-    /* Notebook modal view */
-    .notebook-backdrop {
+    .family-tip-text {
+      font-size: var(--tip-size);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.45;
+      margin: 0;
+      overflow-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .family-empty-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .card-edit-btn {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background-color: transparent;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .card-edit-btn:hover {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Christmas Notepad Modal */
+    .notebook-overlay {
       position: fixed;
       inset: 0;
-      background-color: var(--scrim-backdrop);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-md);
       z-index: 100;
-    }
-
-    .notebook-backdrop[hidden] {
+      background-color: var(--modal-backdrop);
       display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: var(--space-lg);
+      overflow-y: auto;
     }
 
-    .notebook-sheet {
+    .notebook-overlay.is-open {
+      display: flex;
+    }
+
+    .notebook-paper {
       width: 100%;
       max-width: 820px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background-color: var(--background);
+      margin-block: var(--space-md);
+      background-color: var(--surface-container-low);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 35px,
+        var(--outline-variant) 35px,
+        var(--outline-variant) 36px
+      );
       border: var(--gilt-rule);
-      padding: var(--space-lg);
-      container-type: inline-size;
-      animation: fadeSlideUp var(--dur-short) var(--ease-out) both;
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl) var(--space-xl) var(--space-xl) var(--space-2xl);
+      position: relative;
     }
 
-    .notebook-margin {
-      border-left: 3px solid var(--primary);
-      padding-left: var(--space-lg);
+    .notebook-paper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--space-xl);
+      width: 3px;
+      border-left: 1px solid var(--primary);
+      border-right: 1px solid var(--primary);
+      opacity: 0.45;
+      pointer-events: none;
     }
 
     .notebook-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-bottom: 2px solid var(--primary);
       padding-bottom: var(--space-md);
-      border-bottom: var(--gilt-rule);
-      margin-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
     }
 
-    .notebook-kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: var(--space-xs);
+    .notebook-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
     .notebook-title {
       font-family: var(--font-headline);
-      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
-      font-style: italic;
-      font-weight: 600;
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
       margin: 0;
-      line-height: 1.15;
-      color: var(--on-surface);
     }
 
-    .notebook-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
-    .filter-btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      background-color: transparent;
-      border: 1px solid var(--outline-variant);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: 0.75rem;
+    .notebook-count {
+      margin: var(--space-xs) 0 0;
+      font-size: 1.1rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
+      color: var(--secondary);
     }
 
-    .filter-btn:hover {
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-    }
-
-    .filter-btn.is-active {
-      background-color: var(--secondary);
-      border-color: var(--secondary);
-      color: var(--on-secondary);
-    }
-
-    .notebook-entries {
+    .notebook-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-sm);
+      gap: var(--space-md);
     }
 
     .notebook-entry {
-      background-color: var(--surface-container-low);
-      border-bottom: var(--gilt-rule-subtle);
-      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--gilt-rule-soft);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: var(--space-md);
-      align-items: start;
-    }
-
-    .entry-index {
-      font-family: var(--font-headline);
-      font-size: 1.25rem;
-      font-style: italic;
-      font-weight: 600;
-      color: var(--primary);
-      font-variant-numeric: lining-nums tabular-nums;
-      padding-top: 2px;
-    }
-
-    .entry-content {
-      display: flex;
-      flex-direction: column;
       gap: var(--space-xs);
     }
 
-    .entry-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
+    .notebook-entry.is-empty {
+      border-left-color: var(--outline);
+      background-color: var(--surface-container-low);
     }
 
-    .entry-name {
+    .notebook-name {
       font-family: var(--font-headline);
-      font-size: 1.25rem;
-      font-weight: 600;
+      font-size: var(--name-size);
+      font-weight: 700;
       color: var(--on-surface);
       margin: 0;
     }
 
-    .entry-hint {
+    .notebook-tip-text {
+      font-size: var(--tip-size);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.45;
       margin: 0;
-      color: var(--on-surface);
+      overflow-wrap: break-word;
       white-space: pre-wrap;
-      max-width: 65ch;
     }
 
-    .entry-hint.is-empty {
+    .notebook-empty-tip {
+      font-size: 1.125rem;
       font-style: italic;
       color: var(--on-surface-variant);
+      margin: 0;
     }
 
-    /* Exit screen */
-    .exit-screen {
-      padding-block: var(--space-xl);
-      animation: fadeSlideUp var(--dur-long) var(--ease-out) both;
-    }
-
-    .exit-screen[hidden],
-    .portal-shell[hidden] {
-      display: none;
-    }
-
-    .exit-actions {
-      margin-top: var(--space-lg);
-      display: flex;
-      justify-content: center;
-    }
-
-    /* Footer */
-    .page-footer {
-      border-top: var(--gilt-rule-subtle);
+    .notebook-footer {
+      margin-top: var(--space-xl);
       padding-top: var(--space-md);
+      border-top: var(--gilt-rule);
+      display: flex;
+      justify-content: flex-end;
+      background-color: var(--surface-container-low);
+    }
+
+    /* Farewell View ("Sair da página") */
+    .farewell-panel {
+      display: none;
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-2xl) var(--space-xl);
       text-align: center;
-      font-style: italic;
-      color: var(--on-surface-variant);
-      font-size: 0.9375rem;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
     }
 
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .farewell-panel.is-visible {
+      display: flex;
     }
 
-    @container (max-width: 540px) {
-      .notebook-entry {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-sm);
-      }
+    .main-content.is-hidden {
+      display: none;
     }
 
     @media (max-width: 640px) {
       .page-grid {
-        padding: var(--space-md);
-        gap: var(--space-md);
-      }
-
-      .workspace-grid {
-        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm);
         gap: var(--space-lg);
       }
-
-      .gilt-frame {
+      .hero-frame {
         padding: var(--space-lg) var(--space-md);
       }
-
-      .notebook-sheet {
-        padding: var(--space-md);
+      .entry-panel {
+        padding: var(--space-lg) var(--space-md);
       }
-
-      .notebook-margin {
-        padding-left: var(--space-md);
+      .notebook-overlay {
+        padding: var(--space-xs);
       }
-
-      .top-nav {
-        flex-direction: column;
-        align-items: stretch;
+      .notebook-paper {
+        padding: var(--space-lg) var(--space-md) var(--space-lg) var(--space-lg);
       }
-
-      .top-actions {
-        justify-content: space-between;
+      .notebook-paper::before {
+        left: var(--space-sm);
+      }
+      .btn {
+        width: 100%;
       }
     }
 
@@ -794,65 +734,36 @@
   </style>
 </head>
 <body>
-  <div class="page-grid">
-    <!-- Main Portal View -->
-    <div id="portal-shell" class="portal-shell">
-      <header class="top-nav">
-        <div class="edition-mark">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path d="M12 2L14.5 8.5L21 9.5L16 14L17.5 21L12 17.5L6.5 21L8 14L3 9.5L9.5 8.5L12 2Z" />
+  <div class="page-shell">
+    <main class="page-grid">
+      <div id="main-portal-view" class="main-content">
+        <header class="hero-frame">
+          <svg class="festive-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6L35.8 18.2L48.5 18.2L38.2 25.6L42.1 37.8L32 30.3L21.9 37.8L25.8 25.6L15.5 18.2L28.2 18.2L32 6Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path class="emblem-holly" d="M18 46C22 41 28 41 32 45C36 41 42 41 46 46C41 51 35 51 32 47C29 51 23 51 18 46Z" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="32" cy="46" r="3.5" fill="currentColor"/>
+            <circle cx="27" cy="49" r="2.5" fill="currentColor"/>
+            <circle cx="37" cy="49" r="2.5" fill="currentColor"/>
           </svg>
-          <span>Natal em Família · 2026</span>
-        </div>
-        <div class="top-actions">
-          <button type="button" id="nav-notebook-btn" class="btn btn-secondary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-            </svg>
-            <span>Quero ver todas as dicas</span>
-          </button>
-          <button type="button" id="exit-btn" class="btn btn-ghost">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <polyline points="16 17 21 12 16 7" />
-              <line x1="21" y1="12" x2="9" y2="12" />
-            </svg>
-            <span>Sair da página</span>
-          </button>
-        </div>
-      </header>
+          <p class="hero-kicker">Natal em Família · 2026</p>
+          <h1 class="hero-title">Amigo Secreto da Família</h1>
+          <p class="hero-subtitle">Escolha seu nome, escreva sua dica de presente e confira o caderno natalino com as dicas de todos.</p>
+          <div id="progress-pill" class="progress-pill">
+            <span id="progress-text">0 de 9 participantes já deixaram dica</span>
+          </div>
+        </header>
 
-      <section class="gilt-frame" aria-labelledby="main-title" style="margin-top: var(--space-lg); margin-bottom: var(--space-xl);">
-        <div class="hero-ornament" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="1.5">
-            <path d="M12 2v20M5 9l7-7 7 7M4 15l8-6 8 6" />
-            <circle cx="12" cy="3" r="1.5" fill="var(--primary)" stroke="var(--primary)" />
-          </svg>
-          <span class="ornament-line"></span>
-        </div>
-        <h1 id="main-title" class="hero-title">
-          Portal Natalino do Amigo Secreto <span class="accent-year">2026</span>
-        </h1>
-        <p class="hero-subtitle">
-          Escolha seu nome na lista, escreva sua dica de presente e acompanhe as sugestões da família no caderno de Natal.
-        </p>
-      </section>
-
-      <main class="workspace-grid">
-        <!-- Left column: Simplified Hint Form -->
-        <section class="panel" aria-labelledby="form-section-title">
-          <div class="panel-header">
-            <h2 id="form-section-title" class="panel-title">Sua Dica de Presente</h2>
-            <span id="sync-status" class="sync-status">Carregando lista…</span>
+        <section class="entry-panel" aria-labelledby="form-section-title">
+          <div class="section-header">
+            <h2 id="form-section-title" class="section-title">Deixe a sua dica de presente</h2>
+            <p class="section-note">Simples e rápido</p>
           </div>
 
-          <form id="hint-form" class="hint-form" novalidate>
-            <div class="field-group">
-              <label for="participant-select" class="field-label">Seu nome</label>
-              <select id="participant-select" name="nome" class="field-select" required>
-                <option value="">Selecione seu nome…</option>
+          <div class="field-group">
+            <label for="participant-select" class="field-label">1. Quem é você? (Escolha seu nome)</label>
+            <div class="select-wrapper">
+              <select id="participant-select" class="participant-select">
+                <option value="">Toque aqui para escolher seu nome…</option>
                 <option value="Ian">Ian</option>
                 <option value="Melissa">Melissa</option>
                 <option value="Nanci">Nanci</option>
@@ -863,133 +774,112 @@
                 <option value="Lucio">Lucio</option>
                 <option value="Edilene">Edilene</option>
               </select>
-              <p id="participant-helper" class="field-helper">
-                Escolha um dos 9 participantes para cadastrar ou editar a dica.
-              </p>
-            </div>
-
-            <div class="field-group">
-              <label for="hint-textarea" class="field-label">Sua dica de presente</label>
-              <textarea
-                id="hint-textarea"
-                name="dica"
-                class="field-textarea"
-                rows="5"
-                placeholder="Escreva aqui o que você gostaria de ganhar neste Natal…"
-                required
-              ></textarea>
-            </div>
-
-            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
-
-            <button type="submit" id="save-btn" class="btn btn-primary btn-full">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                <polyline points="20 12 20 22 4 22 4 12" />
-                <rect x="2" y="7" width="20" height="5" />
-                <line x1="12" y1="22" x2="12" y2="7" />
-                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>Salvar Dica</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="tip-input" class="field-label">2. Escreva a sua dica de presente</label>
+            <p class="field-hint">Pode colocar tamanho, cor preferida, livro, perfume ou o que gostaria de ganhar.</p>
+            <textarea
+              id="tip-input"
+              class="tip-textarea"
+              rows="4"
+              placeholder="Digite aqui a sua dica de presente…"
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="save-tip-btn" class="btn btn-primary" onclick="handleSaveTip()">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="save-btn-label">Salvar minha dica</span>
             </button>
-          </form>
+            <button type="button" id="clear-form-btn" class="btn btn-ghost-dark" onclick="handleClearForm()">
+              Limpar campo
+            </button>
+          </div>
+
+          <div id="form-feedback" class="feedback-box" role="status" aria-live="polite"></div>
         </section>
 
-        <!-- Right column: Family Group Overview & Notebook CTA -->
-        <aside class="panel" aria-labelledby="family-section-title">
-          <div class="panel-header">
-            <h2 id="family-section-title" class="panel-title">Participantes da Família</h2>
-          </div>
-
-          <div class="ruled-stat">
-            <div class="stat-kicker">Dicas no Caderno</div>
-            <div class="stat-value"><span id="progress-count">0</span> de 9</div>
-            <div id="progress-caption" class="stat-caption">familiares já registraram suas dicas</div>
-          </div>
-
-          <ul id="participant-list" class="participant-list" aria-label="Lista dos 9 participantes">
-            <!-- Populated by JS -->
-          </ul>
-
-          <button type="button" id="panel-notebook-btn" class="btn btn-outline btn-full">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        <nav class="portal-actions" aria-label="Ações principais do portal">
+          <button type="button" id="open-notebook-btn" class="btn btn-secondary" onclick="openNotebookModal()">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 4H18C19.1 4 20 4.9 20 6V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V6C4 4.9 4.9 4 6 4Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 9H16M8 13H16M8 17H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
             <span>Quero ver todas as dicas</span>
           </button>
-        </aside>
-      </main>
 
-      <footer class="page-footer" style="margin-top: var(--space-xl);">
-        Amigo Secreto da Família · Natal 2026 — Boas festas e ótimas surpresas!
-      </footer>
-    </div>
-
-    <!-- Exit Screen -->
-    <section id="exit-screen" class="exit-screen" aria-labelledby="exit-title" hidden>
-      <div class="gilt-frame">
-        <div class="hero-ornament" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5">
-            <path d="M12 2L14.5 8.5L21 9.5L16 14L17.5 21L12 17.5L6.5 21L8 14L3 9.5L9.5 8.5L12 2Z" />
-          </svg>
-          <span class="ornament-line"></span>
-        </div>
-        <h1 id="exit-title" class="hero-title">Boas Festas e Feliz Natal!</h1>
-        <p class="hero-subtitle">
-          Obrigado por visitar o Portal Natalino do Amigo Secreto 2026. As dicas da família permanecem guardadas para a nossa troca de presentes.
-        </p>
-        <div class="exit-actions">
-          <button type="button" id="return-btn" class="btn btn-primary">
-            Voltar ao portal
+          <button type="button" id="exit-page-btn" class="btn btn-outline" onclick="handleExitPage()">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 17L21 12L16 7M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Sair da página</span>
           </button>
-        </div>
+        </nav>
+
+        <section class="family-section" aria-labelledby="family-list-title">
+          <div class="section-header">
+            <h2 id="family-list-title" class="section-title">Lista da Família</h2>
+            <p class="section-note">Toque em um nome para escrever ou alterar a dica</p>
+          </div>
+          <div id="family-cards-grid" class="card-grid"></div>
+        </section>
       </div>
-    </section>
+
+      <!-- Tela de Saída ("Sair da página") -->
+      <section id="farewell-view" class="farewell-panel" aria-labelledby="farewell-title">
+        <svg class="festive-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 8L36 20L48 20L38 27L42 39L32 32L22 39L26 27L16 20L28 20L32 8Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path class="emblem-holly" d="M20 48C26 43 38 43 44 48" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h2 id="farewell-title" class="hero-title">Feliz Natal!</h2>
+        <p class="hero-subtitle">As dicas da família estão guardadas com carinho. Você já pode fechar esta janela ou voltar ao portal.</p>
+        <button type="button" id="return-portal-btn" class="btn btn-primary" onclick="handleReturnToPortal()">
+          Voltar ao portal de dicas
+        </button>
+      </section>
+    </main>
   </div>
 
-  <!-- Festive Notebook Modal View -->
-  <div id="notebook-modal" class="notebook-backdrop" role="dialog" aria-modal="true" aria-labelledby="notebook-title" hidden>
-    <div class="notebook-sheet">
-      <div class="notebook-margin">
-        <div class="notebook-header">
-          <div>
-            <div class="notebook-kicker">Caderno de Natal · 9 Participantes</div>
-            <h2 id="notebook-title" class="notebook-title">Todas as Dicas da Família</h2>
+  <!-- Janela Estilizada de Bloco de Notas Natalino -->
+  <div id="notebook-modal" class="notebook-overlay" role="dialog" aria-modal="true" aria-labelledby="notebook-title" onclick="handleModalBackdropClick(event)">
+    <div class="notebook-paper">
+      <div class="notebook-header">
+        <div>
+          <div class="notebook-title-group">
+            <svg class="notebook-emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L14.5 7.5L20.5 8.2L16 12.2L17.2 18.2L12 15.2L6.8 18.2L8 12.2L3.5 8.2L9.5 7.5L12 2Z" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <h2 id="notebook-title" class="notebook-title">Bloco de Notas do Amigo Secreto</h2>
           </div>
-          <button type="button" id="close-notebook-btn" class="btn btn-ghost btn-sm">
-            Fechar caderno
-          </button>
+          <p id="notebook-count" class="notebook-count">0 de 9 dicas anotadas</p>
         </div>
+        <button type="button" id="close-notebook-top-btn" class="btn btn-outline" onclick="closeNotebookModal()">
+          Fechar caderno
+        </button>
+      </div>
 
-        <div class="notebook-toolbar">
-          <div class="filter-group" role="tablist" aria-label="Filtrar dicas do caderno">
-            <button type="button" id="filter-all-btn" class="filter-btn is-active" onclick="setNotebookFilter('all')">
-              Todas (9)
-            </button>
-            <button type="button" id="filter-filled-btn" class="filter-btn" onclick="setNotebookFilter('filled')">
-              Com dica
-            </button>
-            <button type="button" id="filter-pending-btn" class="filter-btn" onclick="setNotebookFilter('pending')">
-              Aguardando
-            </button>
-          </div>
-          <button type="button" id="refresh-notebook-btn" class="btn btn-outline btn-sm">
-            Atualizar lista
-          </button>
-        </div>
+      <ul id="notebook-entries-list" class="notebook-list"></ul>
 
-        <div id="notebook-entries" class="notebook-entries">
-          <!-- Populated by JS -->
-        </div>
+      <div class="notebook-footer">
+        <button type="button" id="close-notebook-bottom-btn" class="btn btn-primary" onclick="closeNotebookModal()">
+          Fechar caderno
+        </button>
       </div>
     </div>
   </div>
 
   <api-shim></api-shim>
   <script>
-    const APPS_SCRIPT_ENDPOINT = `https://script.google.com/macros/s/AKfycbxSV62Q5R6SD5d0HNdSt1EE9bfwQgjUSF6he6d1BET0F2KIjt3R7wyvd35mr4HBQMhP/exec`;
+    // Cole aqui entre as aspas o link da API do Google Apps Script (URL do Web App publicado)
+    const APPS_SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxSV62Q5R6SD5d0HNdSt1EE9bfwQgjUSF6he6d1BET0F2KIjt3R7wyvd35mr4HBQMhP/exec';
 
     const PARTICIPANTS = [
       `Ian`,
@@ -1003,521 +893,391 @@
       `Edilene`
     ];
 
-    let hintsMap = {};
-    let selectedName = ``;
-    let notebookFilter = `all`;
-    let isSubmitting = false;
+    let tipsMap = {};
+    let isSaving = false;
 
-    function isRemoteConfigured() {
-      return Boolean(
-        APPS_SCRIPT_ENDPOINT &&
-        !APPS_SCRIPT_ENDPOINT.includes(`example.com`)
-      );
+    function createEmptyTipsMap() {
+      const map = {};
+      for (let i = 0; i < PARTICIPANTS.length; i += 1) {
+        map[PARTICIPANTS[i]] = ``;
+      }
+      return map;
     }
 
-    function normalizeParticipantName(rawName) {
-      if (!rawName) return null;
-      const clean = String(rawName).trim().toLowerCase();
-      return PARTICIPANTS.find(function(name) {
-        return name.toLowerCase() === clean;
-      }) || null;
+    function normalizeTipsMap(raw) {
+      const normalized = createEmptyTipsMap();
+      if (!raw || typeof raw !== `object`) {
+        return normalized;
+      }
+      for (let i = 0; i < PARTICIPANTS.length; i += 1) {
+        const name = PARTICIPANTS[i];
+        if (typeof raw[name] === `string`) {
+          normalized[name] = raw[name];
+        }
+      }
+      return normalized;
     }
 
-    function mergeRemotePayload(payload) {
-      if (!payload) return false;
-      let changed = false;
-      const nextMap = Object.assign({}, hintsMap);
-
-      let list = null;
-      if (Array.isArray(payload)) {
-        list = payload;
-      } else if (Array.isArray(payload.dicas)) {
-        list = payload.dicas;
-      } else if (Array.isArray(payload.data)) {
-        list = payload.data;
-      } else if (Array.isArray(payload.rows)) {
-        list = payload.rows;
+    function countFilledTips() {
+      let count = 0;
+      for (let i = 0; i < PARTICIPANTS.length; i += 1) {
+        const tip = tipsMap[PARTICIPANTS[i]];
+        if (tip && tip.trim().length > 0) {
+          count += 1;
+        }
       }
-
-      if (list) {
-        list.forEach(function(item) {
-          if (!item || typeof item !== `object`) return;
-          const rawName = item.nome || item.Nome || item.name || item.participante;
-          const rawHint = item.dica !== undefined ? item.dica : (item.Dica !== undefined ? item.Dica : item.hint);
-          const matched = normalizeParticipantName(rawName);
-          if (matched && typeof rawHint === `string`) {
-            nextMap[matched] = rawHint.trim();
-            changed = true;
-          }
-        });
-      } else if (typeof payload === `object`) {
-        Object.keys(payload).forEach(function(key) {
-          const matched = normalizeParticipantName(key);
-          if (matched && typeof payload[key] === `string`) {
-            nextMap[matched] = payload[key].trim();
-            changed = true;
-          }
-        });
-      }
-
-      if (changed) {
-        hintsMap = nextMap;
-      }
-      return changed;
-    }
-
-    function setSyncStatus(text, isWarning) {
-      const el = document.getElementById(`sync-status`);
-      if (!el) return;
-      el.textContent = text;
-      if (isWarning) {
-        el.classList.add(`is-warning`);
-      } else {
-        el.classList.remove(`is-warning`);
-      }
+      return count;
     }
 
     function showFeedback(message, isError) {
       const box = document.getElementById(`form-feedback`);
       if (!box) return;
       box.textContent = message;
-      box.hidden = false;
-      if (isError) {
-        box.classList.add(`is-error`);
-      } else {
-        box.classList.remove(`is-error`);
-      }
+      box.classList.remove(`is-error`, `is-success`);
+      box.classList.add(`is-visible`, isError ? `is-error` : `is-success`);
     }
 
     function clearFeedback() {
       const box = document.getElementById(`form-feedback`);
       if (!box) return;
-      box.hidden = true;
       box.textContent = ``;
-      box.classList.remove(`is-error`);
+      box.classList.remove(`is-visible`, `is-error`, `is-success`);
     }
 
-    function countFilledHints() {
-      return PARTICIPANTS.filter(function(name) {
-        return Boolean(hintsMap[name] && hintsMap[name].trim());
-      }).length;
-    }
-
-    function updateProgressSummary() {
-      const countEl = document.getElementById(`progress-count`);
-      const captionEl = document.getElementById(`progress-caption`);
-      const filled = countFilledHints();
-      if (countEl) {
-        countEl.textContent = String(filled);
+    function updateProgressCounter() {
+      const filled = countFilledTips();
+      const total = PARTICIPANTS.length;
+      const progressText = document.getElementById(`progress-text`);
+      if (progressText) {
+        progressText.textContent = `${filled} de ${total} participantes já deixaram dica`;
       }
-      if (captionEl) {
-        if (filled === 0) {
-          captionEl.textContent = `nenhuma dica registrada ainda`;
-        } else if (filled === 1) {
-          captionEl.textContent = `familiar já registrou sua dica`;
-        } else if (filled === PARTICIPANTS.length) {
-          captionEl.textContent = `todos os familiares já registraram suas dicas!`;
-        } else {
-          captionEl.textContent = `familiares já registraram suas dicas`;
-        }
+      const notebookCount = document.getElementById(`notebook-count`);
+      if (notebookCount) {
+        notebookCount.textContent = `${filled} de ${total} dicas anotadas`;
       }
     }
 
-    function renderParticipantList() {
-      const listEl = document.getElementById(`participant-list`);
-      if (!listEl) return;
-      listEl.innerHTML = ``;
-
-      PARTICIPANTS.forEach(function(name) {
-        const hasHint = Boolean(hintsMap[name] && hintsMap[name].trim());
-        const li = document.createElement(`li`);
-        li.className = `participant-item`;
-
-        const btn = document.createElement(`button`);
-        btn.type = `button`;
-        btn.className = `participant-btn` + (selectedName === name ? ` is-selected` : ``);
-        btn.setAttribute(`aria-label`, `Selecionar ${name}`);
-        btn.addEventListener(`click`, function() {
-          selectParticipant(name, true);
-        });
-
-        const nameSpan = document.createElement(`span`);
-        nameSpan.className = `participant-name`;
-        nameSpan.textContent = name;
-
-        const pill = document.createElement(`span`);
-        pill.className = `status-pill` + (hasHint ? ` is-ready` : ``);
-        pill.textContent = hasHint ? `Dica salva` : `Aguardando`;
-
-        btn.appendChild(nameSpan);
-        btn.appendChild(pill);
-        li.appendChild(btn);
-        listEl.appendChild(li);
-      });
-    }
-
-    function updateFormHelper() {
-      const helper = document.getElementById(`participant-helper`);
-      if (!helper) return;
-      if (!selectedName) {
-        helper.textContent = `Escolha um dos 9 participantes para cadastrar ou editar a dica.`;
-        helper.classList.remove(`is-saved`);
-        return;
-      }
-      const existing = hintsMap[selectedName];
-      if (existing && existing.trim()) {
-        helper.textContent = `${selectedName} já possui uma dica salva. Você pode atualizá-la abaixo.`;
-        helper.classList.add(`is-saved`);
+    function updateSaveButtonLabel() {
+      const select = document.getElementById(`participant-select`);
+      const label = document.getElementById(`save-btn-label`);
+      if (!select || !label) return;
+      const selected = select.value;
+      if (selected && tipsMap[selected] && tipsMap[selected].trim().length > 0) {
+        label.textContent = `Atualizar minha dica`;
       } else {
-        helper.textContent = `Escreva a primeira dica de presente para ${selectedName}.`;
-        helper.classList.remove(`is-saved`);
+        label.textContent = `Salvar minha dica`;
       }
     }
 
-    function selectParticipant(name, focusTextarea) {
-      selectedName = name || ``;
-      const selectEl = document.getElementById(`participant-select`);
-      const textareaEl = document.getElementById(`hint-textarea`);
-      if (selectEl) {
-        selectEl.value = selectedName;
-      }
-      if (textareaEl) {
-        textareaEl.value = selectedName && hintsMap[selectedName] ? hintsMap[selectedName] : ``;
-        if (focusTextarea) {
-          textareaEl.focus();
-        }
-      }
-      clearFeedback();
-      updateFormHelper();
-      renderParticipantList();
-      persistLocalState();
-    }
+    function renderFamilyCards() {
+      const grid = document.getElementById(`family-cards-grid`);
+      if (!grid) return;
+      grid.textContent = ``;
 
-    function renderNotebookEntries() {
-      const container = document.getElementById(`notebook-entries`);
-      if (!container) return;
-      container.innerHTML = ``;
+      for (let i = 0; i < PARTICIPANTS.length; i += 1) {
+        const name = PARTICIPANTS[i];
+        const tip = (tipsMap[name] || ``).trim();
+        const hasTip = tip.length > 0;
 
-      const filtered = PARTICIPANTS.filter(function(name) {
-        const hasHint = Boolean(hintsMap[name] && hintsMap[name].trim());
-        if (notebookFilter === `filled`) return hasHint;
-        if (notebookFilter === `pending`) return !hasHint;
-        return true;
-      });
+        const card = document.createElement(`article`);
+        card.className = hasTip ? `family-card has-tip` : `family-card`;
 
-      if (filtered.length === 0) {
-        const emptyBox = document.createElement(`div`);
-        emptyBox.className = `notebook-entry`;
-        const msg = document.createElement(`p`);
-        msg.className = `entry-hint is-empty`;
-        msg.textContent = notebookFilter === `filled`
-          ? `Nenhuma dica foi salva ainda. Volte ao formulário para registrar a primeira!`
-          : `Todos os 9 participantes já registraram suas dicas!`;
-        emptyBox.appendChild(msg);
-        container.appendChild(emptyBox);
-        return;
-      }
-
-      filtered.forEach(function(name) {
-        const idx = PARTICIPANTS.indexOf(name) + 1;
-        const hintText = hintsMap[name] ? hintsMap[name].trim() : ``;
-        const hasHint = Boolean(hintText);
-
-        const row = document.createElement(`article`);
-        row.className = `notebook-entry`;
-
-        const indexEl = document.createElement(`div`);
-        indexEl.className = `entry-index`;
-        indexEl.textContent = idx < 10 ? `0${idx}` : String(idx);
-
-        const contentEl = document.createElement(`div`);
-        contentEl.className = `entry-content`;
-
-        const topEl = document.createElement(`div`);
-        topEl.className = `entry-top`;
+        const topRow = document.createElement(`div`);
+        topRow.className = `family-card-top`;
 
         const nameEl = document.createElement(`h3`);
-        nameEl.className = `entry-name`;
+        nameEl.className = `family-name`;
         nameEl.textContent = name;
 
-        const badgeEl = document.createElement(`span`);
-        badgeEl.className = `status-pill` + (hasHint ? ` is-ready` : ``);
-        badgeEl.textContent = hasHint ? `Com dica` : `Aguardando`;
+        const statusEl = document.createElement(`span`);
+        statusEl.className = hasTip ? `status-tag` : `status-tag is-empty`;
+        statusEl.textContent = hasTip ? `Dica pronta` : `Sem dica`;
 
-        topEl.appendChild(nameEl);
-        topEl.appendChild(badgeEl);
+        topRow.appendChild(nameEl);
+        topRow.appendChild(statusEl);
+        card.appendChild(topRow);
 
-        const hintEl = document.createElement(`p`);
-        hintEl.className = `entry-hint` + (hasHint ? `` : ` is-empty`);
-        hintEl.textContent = hasHint ? hintText : `Ainda não deixou uma dica de presente.`;
-
-        contentEl.appendChild(topEl);
-        contentEl.appendChild(hintEl);
+        if (hasTip) {
+          const tipEl = document.createElement(`p`);
+          tipEl.className = `family-tip-text`;
+          tipEl.textContent = tip;
+          card.appendChild(tipEl);
+        } else {
+          const emptyEl = document.createElement(`p`);
+          emptyEl.className = `family-empty-text`;
+          emptyEl.textContent = `Ainda não deixou dica.`;
+          card.appendChild(emptyEl);
+        }
 
         const editBtn = document.createElement(`button`);
         editBtn.type = `button`;
-        editBtn.className = `btn btn-ghost btn-sm`;
-        editBtn.textContent = hasHint ? `Editar` : `Escrever`;
-        editBtn.addEventListener(`click`, function() {
-          closeNotebookModal();
-          selectParticipant(name, true);
+        editBtn.className = `card-edit-btn`;
+        editBtn.textContent = hasTip ? `Alterar dica` : `Escrever dica`;
+        editBtn.setAttribute(`aria-label`, `${hasTip ? `Alterar` : `Escrever`} dica de ${name}`);
+        editBtn.addEventListener(`click`, function () {
+          selectParticipantFromCard(name);
         });
+        card.appendChild(editBtn);
 
-        row.appendChild(indexEl);
-        row.appendChild(contentEl);
-        row.appendChild(editBtn);
-        container.appendChild(row);
-      });
+        grid.appendChild(card);
+      }
     }
 
-    function setNotebookFilter(filter) {
-      notebookFilter = filter;
-      const allBtn = document.getElementById(`filter-all-btn`);
-      const filledBtn = document.getElementById(`filter-filled-btn`);
-      const pendingBtn = document.getElementById(`filter-pending-btn`);
+    function renderNotebookEntries() {
+      const list = document.getElementById(`notebook-entries-list`);
+      if (!list) return;
+      list.textContent = ``;
 
-      if (allBtn) allBtn.classList.toggle(`is-active`, filter === `all`);
-      if (filledBtn) filledBtn.classList.toggle(`is-active`, filter === `filled`);
-      if (pendingBtn) pendingBtn.classList.toggle(`is-active`, filter === `pending`);
+      for (let i = 0; i < PARTICIPANTS.length; i += 1) {
+        const name = PARTICIPANTS[i];
+        const tip = (tipsMap[name] || ``).trim();
+        const hasTip = tip.length > 0;
 
+        const item = document.createElement(`li`);
+        item.className = hasTip ? `notebook-entry` : `notebook-entry is-empty`;
+
+        const nameEl = document.createElement(`h3`);
+        nameEl.className = `notebook-name`;
+        nameEl.textContent = name;
+        item.appendChild(nameEl);
+
+        if (hasTip) {
+          const tipEl = document.createElement(`p`);
+          tipEl.className = `notebook-tip-text`;
+          tipEl.textContent = tip;
+          item.appendChild(tipEl);
+        } else {
+          const emptyEl = document.createElement(`p`);
+          emptyEl.className = `notebook-empty-tip`;
+          emptyEl.textContent = `Nenhuma dica anotada ainda.`;
+          item.appendChild(emptyEl);
+        }
+
+        list.appendChild(item);
+      }
+    }
+
+    function renderAll() {
+      updateProgressCounter();
+      updateSaveButtonLabel();
+      renderFamilyCards();
       renderNotebookEntries();
+    }
+
+    function selectParticipantFromCard(name) {
+      const select = document.getElementById(`participant-select`);
+      const textarea = document.getElementById(`tip-input`);
+      if (!select || !textarea) return;
+
+      select.value = name;
+      textarea.value = tipsMap[name] || ``;
+      clearFeedback();
+      updateSaveButtonLabel();
+
+      const entryPanel = document.querySelector(`.entry-panel`);
+      if (entryPanel && typeof entryPanel.scrollIntoView === `function`) {
+        entryPanel.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      textarea.focus();
+    }
+
+    function handleParticipantChange() {
+      const select = document.getElementById(`participant-select`);
+      const textarea = document.getElementById(`tip-input`);
+      if (!select || !textarea) return;
+
+      const selected = select.value;
+      textarea.value = selected ? (tipsMap[selected] || ``) : ``;
+      clearFeedback();
+      updateSaveButtonLabel();
+    }
+
+    async function persistStateToHost() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({ tips: tipsMap });
+        } catch (err) {
+          // Keeps UI responsive even if host storage rejects
+        }
+      }
+    }
+
+    async function syncTipToAppsScript(name, tip) {
+      const endpoint = typeof APPS_SCRIPT_ENDPOINT === `string` ? APPS_SCRIPT_ENDPOINT.trim() : ``;
+      if (!endpoint) return;
+      try {
+        await fetch(endpoint, {
+          method: `POST`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify({ nome: name, dica: tip })
+        });
+      } catch (err) {
+        // Silent fallback when offline or CORS-restricted
+      }
+    }
+
+    async function loadTipsFromAppsScript() {
+      const endpoint = typeof APPS_SCRIPT_ENDPOINT === `string` ? APPS_SCRIPT_ENDPOINT.trim() : ``;
+      if (!endpoint) return null;
+      try {
+        const response = await fetch(endpoint);
+        if (!response.ok) return null;
+        const data = await response.json();
+        if (data && data.tips && typeof data.tips === `object`) {
+          return normalizeTipsMap(data.tips);
+        }
+        if (data && typeof data === `object`) {
+          return normalizeTipsMap(data);
+        }
+      } catch (err) {
+        return null;
+      }
+      return null;
+    }
+
+    async function handleSaveTip() {
+      if (isSaving) return;
+
+      const select = document.getElementById(`participant-select`);
+      const textarea = document.getElementById(`tip-input`);
+      const saveBtn = document.getElementById(`save-tip-btn`);
+      if (!select || !textarea || !saveBtn) return;
+
+      const selectedName = select.value.trim();
+      const tipText = textarea.value.trim();
+
+      if (!selectedName) {
+        showFeedback(`Por favor, escolha o seu nome na lista antes de salvar.`, true);
+        select.focus();
+        return;
+      }
+
+      if (!tipText) {
+        showFeedback(`Por favor, escreva a sua dica de presente antes de salvar.`, true);
+        textarea.focus();
+        return;
+      }
+
+      isSaving = true;
+      saveBtn.disabled = true;
+
+      tipsMap[selectedName] = tipText;
+      renderAll();
+
+      await persistStateToHost();
+      await syncTipToAppsScript(selectedName, tipText);
+
+      isSaving = false;
+      saveBtn.disabled = false;
+
+      showFeedback(`Dica de ${selectedName} salva com sucesso! Feliz Natal!`, false);
+    }
+
+    function handleClearForm() {
+      const select = document.getElementById(`participant-select`);
+      const textarea = document.getElementById(`tip-input`);
+      if (textarea) {
+        textarea.value = ``;
+        textarea.focus();
+      }
+      if (select && !select.value) {
+        clearFeedback();
+      }
+      updateSaveButtonLabel();
     }
 
     function openNotebookModal() {
       const modal = document.getElementById(`notebook-modal`);
       if (!modal) return;
       renderNotebookEntries();
-      modal.hidden = false;
-      const closeBtn = document.getElementById(`close-notebook-btn`);
-      if (closeBtn) closeBtn.focus();
+      updateProgressCounter();
+      modal.classList.add(`is-open`);
+      const closeBtn = document.getElementById(`close-notebook-top-btn`);
+      if (closeBtn) {
+        closeBtn.focus();
+      }
     }
 
     function closeNotebookModal() {
       const modal = document.getElementById(`notebook-modal`);
       if (!modal) return;
-      modal.hidden = true;
-    }
-
-    function showExitScreen() {
-      const portal = document.getElementById(`portal-shell`);
-      const exitScreen = document.getElementById(`exit-screen`);
-      closeNotebookModal();
-      if (portal) portal.hidden = true;
-      if (exitScreen) exitScreen.hidden = false;
-    }
-
-    function returnToPortal() {
-      const portal = document.getElementById(`portal-shell`);
-      const exitScreen = document.getElementById(`exit-screen`);
-      if (exitScreen) exitScreen.hidden = true;
-      if (portal) portal.hidden = false;
-    }
-
-    async function persistLocalState() {
-      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
-      try {
-        await window.notebookAppApi.setAppState({
-          hints: hintsMap,
-          selectedName: selectedName
-        });
-      } catch (_) {
-        // Ignore persistence errors silently
+      modal.classList.remove(`is-open`);
+      const openBtn = document.getElementById(`open-notebook-btn`);
+      if (openBtn) {
+        openBtn.focus();
       }
     }
 
-    async function fetchHintsFromEndpoint() {
-      setSyncStatus(`Sincronizando…`, false);
-      try {
-        const response = await fetch(APPS_SCRIPT_ENDPOINT, { method: `GET` });
-        if (!response || !response.ok) {
-          throw new Error(`HTTP error`);
-        }
-        const payload = await response.json();
-        const updated = mergeRemotePayload(payload);
-        if (updated) {
-          await persistLocalState();
-        }
-        setSyncStatus(`Lista atualizada`, false);
-      } catch (_) {
-        if (isRemoteConfigured()) {
-          setSyncStatus(`Modo local ativo`, true);
-        } else {
-          setSyncStatus(`Salvo no portal`, false);
-        }
+    function handleModalBackdropClick(event) {
+      const modal = document.getElementById(`notebook-modal`);
+      if (modal && event.target === modal) {
+        closeNotebookModal();
       }
-      updateProgressSummary();
-      renderParticipantList();
-      updateFormHelper();
-      const selectEl = document.getElementById(`participant-select`);
-      const textareaEl = document.getElementById(`hint-textarea`);
-      if (selectEl && textareaEl && selectedName && !textareaEl.value.trim() && hintsMap[selectedName]) {
-        textareaEl.value = hintsMap[selectedName];
-      }
-      renderNotebookEntries();
     }
 
-    async function handleFormSubmit(event) {
-      event.preventDefault();
-      if (isSubmitting) return;
+    function handleExitPage() {
+      const modal = document.getElementById(`notebook-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+      const mainView = document.getElementById(`main-portal-view`);
+      const farewellView = document.getElementById(`farewell-view`);
+      if (mainView) mainView.classList.add(`is-hidden`);
+      if (farewellView) farewellView.classList.add(`is-visible`);
+      const returnBtn = document.getElementById(`return-portal-btn`);
+      if (returnBtn) returnBtn.focus();
+    }
 
-      const selectEl = document.getElementById(`participant-select`);
-      const textareaEl = document.getElementById(`hint-textarea`);
-      const saveBtn = document.getElementById(`save-btn`);
-
-      const nome = selectEl ? selectEl.value.trim() : ``;
-      const dica = textareaEl ? textareaEl.value.trim() : ``;
-
-      if (!nome) {
-        showFeedback(`Por favor, selecione o seu nome na lista antes de salvar.`, true);
-        if (selectEl) selectEl.focus();
-        return;
-      }
-
-      if (!dica) {
-        showFeedback(`Escreva sua dica de presente no campo acima antes de salvar.`, true);
-        if (textareaEl) textareaEl.focus();
-        return;
-      }
-
-      isSubmitting = true;
-      if (saveBtn) {
-        saveBtn.disabled = true;
-        saveBtn.textContent = `Salvando…`;
-      }
-      clearFeedback();
-
-      hintsMap[nome] = dica;
-      selectedName = nome;
-      await persistLocalState();
-      updateProgressSummary();
-      renderParticipantList();
-      updateFormHelper();
-      renderNotebookEntries();
-
-      let remoteSaved = false;
-      try {
-        const res = await fetch(APPS_SCRIPT_ENDPOINT, {
-          method: `POST`,
-          headers: { 'Content-Type': `text/plain;charset=utf-8` },
-          body: JSON.stringify({ nome: nome, dica: dica })
-        });
-        if (res && res.ok) {
-          remoteSaved = true;
-        }
-      } catch (_) {
-        remoteSaved = false;
-      }
-
-      if (remoteSaved && isRemoteConfigured()) {
-        setSyncStatus(`Lista atualizada`, false);
-        showFeedback(`Dica de ${nome} salva na planilha da família!`, false);
-      } else {
-        showFeedback(`Dica de ${nome} salva no portal natalino!`, false);
-      }
-
-      if (saveBtn) {
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = `
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <polyline points="20 12 20 22 4 22 4 12" />
-            <rect x="2" y="7" width="20" height="5" />
-            <line x1="12" y1="22" x2="12" y2="7" />
-            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
-          </svg>
-          <span>Salvar Dica</span>
-        `;
-      }
-      isSubmitting = false;
+    function handleReturnToPortal() {
+      const mainView = document.getElementById(`main-portal-view`);
+      const farewellView = document.getElementById(`farewell-view`);
+      if (farewellView) farewellView.classList.remove(`is-visible`);
+      if (mainView) mainView.classList.remove(`is-hidden`);
+      const select = document.getElementById(`participant-select`);
+      if (select) select.focus();
     }
 
     async function initPortal() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          const savedState = await window.notebookAppApi.getAppState();
-          if (savedState && typeof savedState === `object`) {
-            if (savedState.hints && typeof savedState.hints === `object`) {
-              hintsMap = Object.assign({}, savedState.hints);
-            }
-            if (typeof savedState.selectedName === `string`) {
-              selectedName = normalizeParticipantName(savedState.selectedName) || ``;
-            }
-          }
-        } catch (_) {
-          // Proceed with empty state
-        }
+      tipsMap = createEmptyTipsMap();
+
+      const select = document.getElementById(`participant-select`);
+      if (select) {
+        select.addEventListener(`change`, handleParticipantChange);
       }
 
-      const selectEl = document.getElementById(`participant-select`);
-      if (selectEl) {
-        selectEl.addEventListener(`change`, function(e) {
-          selectParticipant(e.target.value, false);
-        });
-      }
-
-      const formEl = document.getElementById(`hint-form`);
-      if (formEl) {
-        formEl.addEventListener(`submit`, handleFormSubmit);
-      }
-
-      const navNotebookBtn = document.getElementById(`nav-notebook-btn`);
-      if (navNotebookBtn) {
-        navNotebookBtn.addEventListener(`click`, openNotebookModal);
-      }
-
-      const panelNotebookBtn = document.getElementById(`panel-notebook-btn`);
-      if (panelNotebookBtn) {
-        panelNotebookBtn.addEventListener(`click`, openNotebookModal);
-      }
-
-      const closeNotebookBtn = document.getElementById(`close-notebook-btn`);
-      if (closeNotebookBtn) {
-        closeNotebookBtn.addEventListener(`click`, closeNotebookModal);
-      }
-
-      const refreshNotebookBtn = document.getElementById(`refresh-notebook-btn`);
-      if (refreshNotebookBtn) {
-        refreshNotebookBtn.addEventListener(`click`, fetchHintsFromEndpoint);
-      }
-
-      const notebookModal = document.getElementById(`notebook-modal`);
-      if (notebookModal) {
-        notebookModal.addEventListener(`click`, function(e) {
-          if (e.target === notebookModal) {
+      document.addEventListener(`keydown`, function (event) {
+        if (event.key === `Escape`) {
+          const modal = document.getElementById(`notebook-modal`);
+          if (modal && modal.classList.contains(`is-open`)) {
             closeNotebookModal();
           }
-        });
-      }
-
-      const exitBtn = document.getElementById(`exit-btn`);
-      if (exitBtn) {
-        exitBtn.addEventListener(`click`, showExitScreen);
-      }
-
-      const returnBtn = document.getElementById(`return-btn`);
-      if (returnBtn) {
-        returnBtn.addEventListener(`click`, returnToPortal);
-      }
-
-      document.addEventListener(`keydown`, function(e) {
-        if (e.key === `Escape`) {
-          closeNotebookModal();
         }
       });
 
-      if (selectedName) {
-        selectParticipant(selectedName, false);
-      } else {
-        updateProgressSummary();
-        renderParticipantList();
-        updateFormHelper();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const savedState = await window.notebookAppApi.getAppState();
+          if (savedState && savedState.tips) {
+            tipsMap = normalizeTipsMap(savedState.tips);
+          }
+        } catch (err) {
+          // Continue with empty tips map
+        }
       }
+
+      const remoteTips = await loadTipsFromAppsScript();
+      if (remoteTips) {
+        for (let i = 0; i < PARTICIPANTS.length; i += 1) {
+          const name = PARTICIPANTS[i];
+          if (remoteTips[name] && remoteTips[name].trim().length > 0) {
+            tipsMap[name] = remoteTips[name];
+          }
+        }
+      }
+
+      renderAll();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
-
-      await fetchHintsFromEndpoint();
     }
 
     initPortal();
